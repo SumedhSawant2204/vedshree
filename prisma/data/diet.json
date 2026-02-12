@@ -1,0 +1,2885 @@
+{
+  "diets": [
+    {
+      "title": "Anti-Vata Diet",
+      "condition": "Vata",
+      "type": "WHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Wheat",
+            "Jowar",
+            "Roasted rice",
+            "Boiled rice",
+            "Rice flakes",
+            "Old rice",
+            "Sago (not in pulao form)"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Green gram",
+            "Black gram",
+            "Horse gram",
+            "Sesame seeds",
+            "Linseed",
+            "Soyabean"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Bottle gourd",
+            "Smooth gourd",
+            "French beans",
+            "Mint",
+            "Drumstick",
+            "Carrot",
+            "Tender radish",
+            "Fenugreek",
+            "Elephant’s foot",
+            "Kartoli",
+            "Onion",
+            "Flowering head of plantain",
+            "Wood sorrel",
+            "Sea fish (reddish white)",
+            "Chakwath",
+            "Poi (Mayal)",
+            "Wet peas",
+            "Tomato",
+            "Cucumber",
+            "Shepu",
+            "Ambuti",
+            "Tandulja",
+            "Tender brinjal",
+            "Pumpkin",
+            "Hadga phul",
+            "Alibanam",
+            "Konphal",
+            "Dingrya"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Pomegranate",
+            "Mango",
+            "Banana",
+            "Apple",
+            "Sweet lime",
+            "Amla",
+            "Berry / jujube",
+            "Gondabi",
+            "Ripe jackfruit",
+            "Almond",
+            "Date",
+            "Walnut",
+            "Fig",
+            "Cashew nut",
+            "Pistachio",
+            "Currant / raisins",
+            "Charoli",
+            "Naspathi",
+            "Melon",
+            "Water melon",
+            "Black berry",
+            "Raw fruit of bel tree",
+            "Tamarind",
+            "Guava",
+            "Phalsa",
+            "Wood apple",
+            "Lemon",
+            "Palm fruit (less)",
+            "Black grapes",
+            "Coconut"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Cow’s milk",
+            "Ghee",
+            "Butter",
+            "Cream",
+            "Kharwas",
+            "Buttermilk with dry ginger and saindhav salt"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Sunflower oil",
+            "Sesame oil",
+            "Castor oil",
+            "Mustard oil",
+            "Coconut oil",
+            "Linseed oil",
+            "Rice bran oil"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "Chicken soup",
+            "Mutton soup",
+            "Boiled eggs"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "Coriander seeds",
+            "Cumin seeds",
+            "Black pepper",
+            "Mustard seeds",
+            "Coriander leaves",
+            "Curry leaves",
+            "Onion",
+            "Garlic",
+            "Ginger",
+            "Dry ginger",
+            "Ajwain",
+            "Asafoetida",
+            "Anise",
+            "Cardamom",
+            "Roots of pipal tree",
+            "Nutmeg",
+            "Dill seed",
+            "Fenugreek",
+            "Saffron",
+            "Cinnamon",
+            "Turmeric",
+            "Cassia leaf",
+            "Mace",
+            "Tamarind (clove less)",
+            "Saindhav salt",
+            "Mint"
+          ]
+        }
+      ],
+      "instructions": [
+        "Meals should be fresh and hot",
+        "Add 1–2 teaspoons of cow ghee while eating",
+        "Avoid TV, phone or chatting while eating",
+        "Drink boiled water cooled to normal temperature",
+        "Lunch before 1 PM, dinner before 8 PM",
+        "Avoid daytime sleep and late nights",
+        "Have tea with ginger and dry ginger",
+        "Have mixed-flour thalipeeth, upma, puffed rice chivda, wheat/rava/haliva kheer 1–2 times a week",
+        "Use coconut, garlic, sesame, mint, linseed chutneys",
+        "Have gum (dink) and haliva ladoos",
+        "Chew betel leaves",
+        "Take sago without groundnut"
+      ]
+    },
+    {
+      "title": "Anti-Vata Diet",
+      "condition": "Vata",
+      "type": "UNWHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Millet",
+            "Maize",
+            "Barley",
+            "Vari",
+            "Ragi"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Black gram",
+            "White gram",
+            "Kabuli gram",
+            "Peas",
+            "Kidney beans",
+            "Vaal",
+            "Pavta",
+            "Cow peas",
+            "Lentil",
+            "Pigeon pea",
+            "Alasunda"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Cluster beans",
+            "Potato",
+            "Cauliflower",
+            "Cabbage",
+            "Ladies finger",
+            "Sweet potato",
+            "Beetroot",
+            "Capsicum",
+            "Kardai",
+            "Alibanam",
+            "Harbhara leaves",
+            "Spinach",
+            "Makhane",
+            "French beans",
+            "Old brinjal"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Custard apple",
+            "Palm fruit",
+            "Strawberry",
+            "Black plum / jamun",
+            "Chickoo",
+            "Raw mango",
+            "Pineapple",
+            "Raw jackfruit",
+            "Water plant fruit",
+            "Grapes",
+            "Papaya",
+            "Kokum"
+          ]
+        },
+        {
+          "name": "Milk Products",
+          "items": [
+            "Curd",
+            "Stale buttermilk",
+            "Paneer",
+            "Cheese"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Groundnut oil",
+            "Olive oil",
+            "Unrefined oils",
+            "Unfiltered oils"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "Spicy chicken curry",
+            "Spicy mutton curry",
+            "Salted fish",
+            "Dry fish"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "Black chilli powder",
+            "Green chilli powder"
+          ]
+        }
+      ],
+      "instructions": [
+        "Avoid stale, salted and fermented foods",
+        "Avoid deep-fried and airtight packed foods",
+        "Avoid baked foods",
+        "Avoid farsan, shev and other dry snacks",
+        "Avoid refrigerated water",
+        "Do not drink water when about to sleep at night",
+        "Keep 1–1.5 hours gap between dinner and sleep",
+        "Do not drink water immediately on waking",
+        "Sip small amounts of water during meals",
+        "Drink water 30–45 minutes after meals"
+      ]
+    },
+    {
+      "title": "Anti-Pitta Diet",
+      "condition": "Pitta",
+      "type": "WHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Wheat",
+            "Jowar",
+            "Rice",
+            "Parched barley flour (small quantity)"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Green gram",
+            "Lentil",
+            "Linseed",
+            "Sesame",
+            "Pigeon pea (small quantity)",
+            "Grams (small quantity)",
+            "Kidney beans (small quantity)"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Bottle gourd",
+            "French beans",
+            "Alibanam",
+            "Snake gourd",
+            "Ridged gourd",
+            "Celery",
+            "Dhemse",
+            "Smooth gourd",
+            "Cabbage",
+            "Beans",
+            "Tender radish",
+            "Tandulja",
+            "Carrot",
+            "Cluster beans",
+            "Chakwat",
+            "Poi (Mayal)",
+            "Spinach",
+            "Ghol",
+            "Bitter gourd",
+            "Kardai",
+            "Cauliflower",
+            "Harbhara leaves",
+            "Flowering head of plantain",
+            "Kartoli",
+            "Hadga phul",
+            "Kohla",
+            "Drumstick",
+            "Wet peas",
+            "Potato (small quantity)",
+            "Onion (small quantity)",
+            "Fenugreek (small quantity)",
+            "Ladies finger (small quantity)"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Papaya",
+            "Pomegranate",
+            "Fig",
+            "Kokum",
+            "Oranges",
+            "Tender coconut",
+            "Apple",
+            "Grapes",
+            "Dry raisins",
+            "Amla",
+            "Dates",
+            "Sweet lime",
+            "Melon",
+            "Mango",
+            "Almonds",
+            "Naspathi",
+            "Makhane",
+            "Charoli",
+            "Wood apple",
+            "Ripe jackfruit",
+            "Banana",
+            "Wet coconut",
+            "Rai amla",
+            "Chikoo",
+            "Godambi",
+            "Shingada",
+            "Phalsa",
+            "Palm fruit",
+            "Custard apple",
+            "Lemon",
+            "Black grapes",
+            "Guava (small quantity)",
+            "Pineapple (small quantity)"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Cow’s milk",
+            "Ghee",
+            "Butter",
+            "Kharwas",
+            "Fresh sweet buttermilk",
+            "Sugar"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Coconut oil",
+            "Sunflower oil",
+            "Rice bran oil",
+            "Triple-filtered oil"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "Chicken soup",
+            "Mutton soup"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "Coriander seeds",
+            "Cumin seeds",
+            "Coriander leaves",
+            "Turmeric",
+            "Ginger",
+            "Curry leaves",
+            "Cardamom",
+            "Cloves",
+            "Wet coconut",
+            "Cinnamon",
+            "Saffron"
+          ]
+        }
+      ],
+      "instructions": [
+        "Use amla, kokum, vala, and lemon juice regularly",
+        "Drink tender coconut water",
+        "Use wet coconut chutney without garlic",
+        "Take sugar candy",
+        "Have gulkand and amla morabba",
+        "Fix strict meal timings and follow them",
+        "Avoid sun exposure and late nights",
+        "Avoid fasting; if unavoidable, take fruit juices and avoid daytime sleep"
+      ]
+    },
+    {
+      "title": "Anti-Pitta Diet",
+      "condition": "Pitta",
+      "type": "UNWHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Millet"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Horse gram",
+            "Black gram",
+            "Rajma",
+            "Linseed",
+            "Peas",
+            "White gram",
+            "Black gram (again)",
+            "Kabuli gram",
+            "Cow pea",
+            "Sago",
+            "Groundnut",
+            "Soyabean"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Capsicum",
+            "Cluster beans",
+            "Tomato",
+            "Brinjal",
+            "Shepu",
+            "Chuka (wood sorrel)",
+            "Green chilli",
+            "Vaal",
+            "Pavta",
+            "Fenugreek leaves",
+            "Cucumber",
+            "Ambuti",
+            "Fruit of bel tree",
+            "Sweet potato"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Cashew nut",
+            "Pistachio",
+            "Raw mango",
+            "Walnut",
+            "Mulberry (Thuthi)",
+            "Watermelon",
+            "Dry coconut",
+            "Raw jackfruit"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Stale buttermilk",
+            "Curd",
+            "Paneer",
+            "Cheese",
+            "Paneer sweets",
+            "Stale milk"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Groundnut oil",
+            "Mustard oil",
+            "Kardai oil",
+            "Palm oil",
+            "Sesame oil",
+            "Castor oil",
+            "Mustard (sarso) oil",
+            "Linseed oil"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "Chicken meat",
+            "Mutton meat",
+            "Spicy meat curries"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "Mustard",
+            "Garlic",
+            "Black pepper",
+            "Ajwain",
+            "Mint",
+            "Black chilli powder",
+            "Raw onion",
+            "Groundnut",
+            "Dill seed",
+            "Anise",
+            "Cassia leaf",
+            "Nutmeg",
+            "Asafoetida",
+            "Fenugreek",
+            "Tamarind"
+          ]
+        }
+      ],
+      "instructions": [
+        "Avoid farsan, shev chivda and hot spicy food",
+        "Avoid fermented foods like idli, dosa, dhokla",
+        "Avoid deep fried food and stale food",
+        "Avoid packed, stored and preserved food",
+        "Avoid samosa, kachori, Chinese food and noodles",
+        "Avoid baked food",
+        "Avoid betel leaves during this period"
+      ]
+    },
+    {
+      "title": "Urticaria Diet",
+      "condition": "Urticaria / Sheetapitta",
+      "type": "WHOLESOME",
+      "categories": [
+        {
+          "name": "Items",
+          "items": [
+            "Wet turmeric",
+            "Kokum juice",
+            "Horse gram",
+            "Old rice grains",
+            "Bitter gourd",
+            "Dry raisins"
+          ]
+        }
+      ],
+      "instructions": [
+        "Use eating soda mixed in water for local application on affected areas",
+        "Apply marigold leaf juice locally",
+        "Apply basil leaf juice locally",
+        "Apply neem leaf juice locally",
+        "Use camphor mixed in mustard oil for local application",
+        "Always bathe in hot water"
+      ]
+    },
+    {
+      "title": "Sheetapitta Diet",
+      "condition": "Urticaria / Sheetapitta",
+      "type": "UNWHOLESOME",
+      "categories": [
+        {
+          "name": "Items",
+          "items": [
+            "Brinjal",
+            "Potato",
+            "Tomato",
+            "Grams",
+            "Sweet potato"
+          ]
+        }
+      ],
+      "instructions": [
+        "Avoid exposure to strong sun rays",
+        "Avoid listed vegetables and grams"
+      ]
+    },
+    {
+      "title": "Anti-Kapha Diet",
+      "condition": "Kapha",
+      "type": "WHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Jowar",
+            "Millet",
+            "Barley",
+            "Ragi",
+            "Rice (small quantity)",
+            "Wheat (small quantity)"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Green gram",
+            "Pigeon pea",
+            "Horse gram",
+            "Lentil",
+            "Harbhara (gram)",
+            "Linseed",
+            "Wet peas",
+            "Pavta",
+            "Sesame",
+            "Soyabean",
+            "Kidney beans (small quantity)"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Bottle gourd",
+            "Snake gourd",
+            "Bitter gourd",
+            "Tomato",
+            "Cabbage",
+            "Cauliflower",
+            "Kartoli",
+            "Tender radish",
+            "Shepu",
+            "Pumpkin",
+            "Carrot",
+            "Ambuti",
+            "Chakwat",
+            "Ghol",
+            "Fenugreek leaves",
+            "Tender brinjal",
+            "Drumstick",
+            "Spinach",
+            "Hadgayache flowers",
+            "Dhemse",
+            "Cucumber",
+            "Kardai",
+            "Smooth gourd",
+            "Tandulja",
+            "Capsicum (small quantity)",
+            "Elephant’s foot / yam",
+            "Konphal"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Pomegranate",
+            "Fig",
+            "Kokum",
+            "Amla",
+            "Black plum / jamun",
+            "Black raisins",
+            "Cashew nuts",
+            "Walnuts",
+            "Betel nut",
+            "Raw fruit of bel tree",
+            "Idalimbu",
+            "Lemon",
+            "Naspathi",
+            "Rai amla",
+            "Black grapes",
+            "Tamarind",
+            "Guava (small quantity)"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Cow’s milk with dry ginger",
+            "Buttermilk with dry ginger, black pepper and long pepper"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Mustard (sarso) oil",
+            "Sesame oil",
+            "Sunflower oil"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "Dry ginger",
+            "Black pepper",
+            "Long pepper (pimpali)",
+            "Cumin seeds",
+            "Ajwain",
+            "Cloves",
+            "Onion",
+            "Garlic",
+            "Coriander seeds",
+            "Coriander leaves",
+            "Cassia leaf",
+            "Cardamom",
+            "Cinnamon",
+            "Lichen",
+            "Mustard seeds",
+            "Nutmeg",
+            "Turmeric",
+            "Asafoetida",
+            "Poppy seeds",
+            "Haliv",
+            "Sesame seeds",
+            "Anise",
+            "Ginger",
+            "Saffron",
+            "Mace",
+            "Dill seed",
+            "Mint",
+            "Sesame powder",
+            "Tamarind"
+          ]
+        }
+      ],
+      "instructions": [
+        "Have parched rice chivda",
+        "Drink dry ginger decoction through the day",
+        "Avoid sleeping in day and staying awake at night",
+        "Have hot and fresh meals always"
+      ]
+    },
+    {
+      "title": "Anti-Kapha Diet",
+      "condition": "Kapha",
+      "type": "UNWHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Black gram"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Cow pea",
+            "Peas",
+            "Rajma"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Walnut",
+            "Makhane",
+            "Jackfruit",
+            "Melon",
+            "Berry / jujube",
+            "Black berry",
+            "Charoli",
+            "Water plant fruit",
+            "Grapes",
+            "Phalsa",
+            "Chickoo",
+            "Tamarind",
+            "Banana",
+            "Pineapple",
+            "Almonds",
+            "Papaya",
+            "Guava",
+            "Wood apple",
+            "Godambi",
+            "Dates",
+            "Apples"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Cluster beans",
+            "Ladies finger",
+            "Elephant’s ear (arbi leaves)",
+            "Tomato",
+            "Sweet potato",
+            "Potato",
+            "Vaal",
+            "Poi (Mayalu)",
+            "Celery",
+            "Spinach",
+            "Chuka (wood sorrel)",
+            "Onion",
+            "Pavta",
+            "Ridged gourd",
+            "French beans"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Ghee",
+            "Buffalo milk",
+            "Curd",
+            "Paneer",
+            "Butter",
+            "Cheese",
+            "Shrikhand",
+            "Basundi",
+            "Kharwas",
+            "Khava"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Castor oil",
+            "Coconut oil",
+            "Linseed oil"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "Meat"
+          ]
+        }
+      ],
+      "instructions": [
+        "Avoid stale and salted food",
+        "Avoid fermented foods like idli, dosa, dhokla, uttapa",
+        "Avoid airtight packed food",
+        "Avoid sweets and heavy-to-digest foods",
+        "Avoid milk at night",
+        "Avoid rice and wheat products at night",
+        "Avoid oily, sour and salty foods"
+      ]
+    },
+    {
+      "title": "Female Infertility Diet",
+      "condition": "Female infertility",
+      "type": "WHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Wheat",
+            "Jowar",
+            "Rice",
+            "Barley"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Green gram",
+            "Black gram",
+            "Pigeon pea",
+            "Soyabean",
+            "Lentil",
+            "Black sesame seed",
+            "Horse gram"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Bottle gourd",
+            "Snake gourd",
+            "Alibanam",
+            "Ghevda (beans)",
+            "Tender radish",
+            "Ridged gourd",
+            "Ladies finger",
+            "Smooth gourd",
+            "Brinjal",
+            "Drumstick",
+            "French beans",
+            "Cabbage",
+            "Cauliflower",
+            "Fenugreek leaves",
+            "Tandulja",
+            "Chakwat",
+            "Cucumber",
+            "Carrot",
+            "Spinach",
+            "Poi (Mayalu)",
+            "Pumpkin",
+            "Onion",
+            "Ghol"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Apple",
+            "Fig",
+            "Wood apple",
+            "Pomegranate",
+            "Grapes",
+            "Papaya",
+            "Black plum",
+            "Sweet lime",
+            "Banana",
+            "Beetroot",
+            "Dates",
+            "Almonds",
+            "Amla",
+            "Guava",
+            "Mango",
+            "Charoli",
+            "Walnut",
+            "Melon",
+            "Shingada",
+            "Naspathi",
+            "Makhane",
+            "Palm fruit",
+            "Godambi",
+            "Custard apple",
+            "Pistachio",
+            "Dried date",
+            "Wet coconut",
+            "Dry fig"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Milk",
+            "Ghee",
+            "Butter",
+            "Curd",
+            "Buttermilk",
+            "Shrikhand",
+            "Khava",
+            "Kharwas"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "Chicken soup",
+            "Mutton soup",
+            "Eggs",
+            "Fish"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "White onion",
+            "Coriander seeds",
+            "Cumin seeds",
+            "Dry ginger",
+            "Coriander leaves",
+            "Curry leaves",
+            "Garlic",
+            "Poppy seeds",
+            "Ajwain",
+            "Saffron",
+            "Nutmeg",
+            "Cardamom",
+            "Cloves",
+            "Dill seed",
+            "Anise"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Coconut oil",
+            "Sunflower oil"
+          ]
+        }
+      ],
+      "instructions": [
+        "Take black sesame chutney regularly",
+        "Have sweet sesame laddoos (tilgul)",
+        "Have black gram varan, laddoo, kheer or vada",
+        "Use haliva, wheat and rava kheer",
+        "Take fenugreek laddoos",
+        "Use ghee, sugar and boiled rice",
+        "Eat pumpkin petha",
+        "Have mint and garlic chutneys",
+        "Drink horse gram decoction once or twice weekly",
+        "Eat ripe papaya after meals",
+        "Take dill seed 1 teaspoon twice daily before meals",
+        "For follicle development: take ghee, milk, black and green gram, pigeon pea, leafy vegetables, pomegranate, fig, sweet lime, guava, aliva porridge, dried dates, coconut, almonds, walnuts, charoli and dried fig",
+        "For hypo plastic uterus: both meals should include varan, boiled rice, chapati, vegetables, chutney, salad and buttermilk with recommended vegetables, pulses, milk products, fish, fruits and black sesame plus jaggery",
+        "For tubal block: use aliva porridge, dried dates, coconut, turmeric, black sesame seed, jaggery, horse gram and curd",
+        "For menorrhagia: take elaichi banana, dates, ghee on empty stomach, two velchi bananas after meals, pomegranate juice, gulkand, amla morabba, soft rice with ghee, kelphul vegetable and sweet, cooling foods",
+        "Daily diet: morning upma or shira with sprouted green gram and milk; afternoon full meal with varan, rice, chapati, vegetables, ghee, salad, buttermilk, kadhi, sesame/garlic/mint chutney; night similar but avoid curd, horse gram and heavy food, and take milk"
+      ]
+    },
+    {
+      "title": "Female Infertility Diet",
+      "condition": "Female infertility",
+      "type": "UNWHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Maize",
+            "Millet"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Lentil",
+            "Harbhara (gram)",
+            "Kidney beans",
+            "Peas",
+            "Vaal",
+            "Pavta"
+          ]
+        },
+        {
+          "name": "Fruits",
+          "items": [
+            "Pineapple",
+            "Watermelon"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Cauliflower",
+            "Cluster beans",
+            "Capsicum",
+            "Brinjal (spicy)",
+            "Potato"
+          ]
+        },
+        {
+          "name": "Milk Products",
+          "items": [
+            "Paneer",
+            "Cheese (limited quantity)"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "Salted meat / fish"
+          ]
+        }
+      ],
+      "instructions": [
+        "Avoid stale, sour and too pungent foods",
+        "Avoid spicy, dry snacks like chivda and farsan",
+        "Avoid baked food",
+        "Avoid maida products",
+        "Avoid dry chutneys",
+        "Avoid sago and cold drinks",
+        "Avoid fermented and deep-fried food"
+      ]
+    },
+    {
+      "title": "Male Infertility Diet",
+      "condition": "Male infertility",
+      "type": "WHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Wheat",
+            "Jowar",
+            "Rice"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Green gram",
+            "Black gram",
+            "Soyabean",
+            "Pigeon pea",
+            "Sesame"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Snake gourd",
+            "Pumpkin",
+            "Bottle gourd",
+            "Tender radish",
+            "Ridged gourd",
+            "Bitter gourd",
+            "Smooth gourd",
+            "Brinjal bharta",
+            "Tender brinjal",
+            "Drumstick",
+            "French beans",
+            "Cabbage",
+            "Fenugreek leaves",
+            "Tandulja",
+            "Chakwat",
+            "Carrot",
+            "Cucumber",
+            "Poi (Mayal)",
+            "Onion",
+            "Pathri",
+            "Konphal"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Banana",
+            "Apple",
+            "Fig",
+            "Pomegranate",
+            "Grapes",
+            "Black plum",
+            "Sweet lime",
+            "Dates",
+            "Almond",
+            "Chickoo",
+            "Umbar",
+            "Palm fruit",
+            "Gondabi",
+            "Makhane",
+            "Naspathi",
+            "Coconut",
+            "Mango",
+            "Jackfruit",
+            "Melon",
+            "Charoli",
+            "Shingada",
+            "Currant",
+            "Raisins",
+            "Dried fig",
+            "Walnut",
+            "Pistachio"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Milk",
+            "Curd",
+            "Buttermilk",
+            "Ghee",
+            "Butter",
+            "Shrikhand",
+            "Kharwas",
+            "Khava"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "White onion",
+            "Garlic",
+            "Cloves",
+            "Cumin seeds",
+            "Coriander seeds",
+            "Nutmeg",
+            "Dry ginger",
+            "Turmeric",
+            "Cardamom",
+            "Ajwain",
+            "Dill seed",
+            "Curry leaves"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Sunflower oil"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "Chicken soup",
+            "Mutton soup",
+            "Eggs"
+          ]
+        }
+      ],
+      "instructions": [
+        "Every morning eat a banana dipped in ghee and then cardamom",
+        "Soak a small bowl of black gram overnight and eat in morning",
+        "Lunch should include ghee, boiled rice and sugar",
+        "Every night before sleep chew betel leaves with gulkand, cloves, nutmeg and saffron 2–3 times a week",
+        "Have black gram as vade, kheer, laddoo, varan etc.",
+        "Have shrikhand once or twice weekly with amla powder over it",
+        "Have pumpkin, pumpkin petha, wheat, rava and rice kheer weekly",
+        "Daily diet: breakfast plus sprouted green gram and milk; full lunch with varan, rice, chapati, vegetables, ghee, sugar, salad, kheer, kadhi, buttermilk, soup; one fruit in the evening; similar dinner avoiding curd and heavy foods; avoid day sleep and night waking"
+      ]
+    },
+    {
+      "title": "Male Infertility Diet",
+      "condition": "Male infertility",
+      "type": "UNWHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Maize",
+            "Millet"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Lentil",
+            "Kidney beans",
+            "Harbhara (gram)",
+            "Peas",
+            "Horse gram",
+            "Vaal"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Cauliflower",
+            "Cluster beans",
+            "Capsicum",
+            "Potato",
+            "Spinach",
+            "Shepu",
+            "Spicy brinjal",
+            "Pavta"
+          ]
+        },
+        {
+          "name": "Fruits",
+          "items": [
+            "Pineapple",
+            "Watermelon",
+            "Sour fruits",
+            "Astringent fruits"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "Pickles",
+            "Kshar",
+            "Anise",
+            "Coriander seeds",
+            "Black chilli powder",
+            "Cinnamon"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "Meat",
+            "Beef"
+          ]
+        }
+      ],
+      "instructions": [
+        "Avoid stale, sour, pungent and spicy food",
+        "Avoid dry food, farsan, chivda",
+        "Avoid maida products",
+        "Avoid sago, papad and kshar",
+        "Avoid cold drinks and hard drinks",
+        "Avoid fermented foods and airtight packed foods",
+        "Take astringent, bitter and pungent food only in small quantity"
+      ]
+    },
+    {
+      "title": "Heart Disease Diet",
+      "condition": "Heart disease",
+      "type": "WHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Wheat",
+            "Jowar",
+            "Old rice"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Green gram",
+            "Lentil",
+            "Unflaked pigeon pea"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Bottle gourd",
+            "Snake gourd",
+            "Drumstick",
+            "Cabbage",
+            "Carrot",
+            "Parvar",
+            "Cucumber"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Pomegranate",
+            "Mango",
+            "Pumpkin",
+            "Black raisins",
+            "Wet coconut",
+            "Dates",
+            "Charoli",
+            "Custard apple",
+            "Apple",
+            "Pineapple",
+            "Kokum",
+            "Rayali",
+            "Papaya",
+            "Phalsa",
+            "Lemon"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Cow’s milk",
+            "Ghee",
+            "Kharwas",
+            "Butter"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Groundnut oil",
+            "Sesame oil",
+            "Safola",
+            "Coconut oil",
+            "Mustard oil",
+            "Sunflower oil",
+            "Soyabean oil"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "Chicken soup",
+            "Mutton soup"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "Garlic",
+            "Turmeric",
+            "Sesame seeds",
+            "Saindhav salt",
+            "Ginger",
+            "Cloves",
+            "Mint",
+            "Coriander seeds",
+            "Cumin seeds",
+            "Onion",
+            "Anise",
+            "Dry ginger"
+          ]
+        }
+      ],
+      "instructions": [
+        "Avoid TV, phone and distractions during meals",
+        "Eat hot and fresh food",
+        "Do not eat when not hungry",
+        "Walk after both meals",
+        "Sleep only after 1.5–2 hours after meals",
+        "Use saindhav salt instead of common salt",
+        "Walk 3–4 km morning and evening on empty stomach",
+        "Have fruit juices regularly",
+        "Avoid day sleep and night waking",
+        "Drink boiled and cooled water",
+        "Use gomutra and old jaggery if advised",
+        "Have unflaked parched rice",
+        "Take 1 teaspoon ghee with both meals and 20 g of mixed oils daily",
+        "Follow detailed daily plan of tea, breakfast, lunch and dinner as in document"
+      ]
+    },
+    {
+      "title": "Heart Disease Diet",
+      "condition": "Heart disease",
+      "type": "UNWHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Maize",
+            "Millet",
+            "Vari",
+            "Ragi"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Vaal",
+            "Peas",
+            "White peas",
+            "Cow pea",
+            "Black gram",
+            "Sago"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Fenugreek leaves",
+            "Elephant ear (alu)",
+            "Onion (alu)",
+            "Potato",
+            "Sweet potato",
+            "Navalkol"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Black plum",
+            "Watermelon",
+            "Palm fruit",
+            "Jackfruit",
+            "Strawberry",
+            "Berry / jujube"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Curd",
+            "Paneer",
+            "Cheese",
+            "Cold and creamed milk"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Dalda oil"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "Meat",
+            "Beef",
+            "Jalchar fish",
+            "Dried salted fish"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "Black chilli powder",
+            "Green chilli"
+          ]
+        }
+      ],
+      "instructions": [
+        "Avoid stale food and impure water",
+        "Avoid rich, spicy, deep-fried, fermented and pungent foods",
+        "Avoid baked food",
+        "Do not suppress natural urges",
+        "Avoid extreme hot and cold exposure"
+      ]
+    },
+    {
+      "title": "Anti-Diabetes Diet",
+      "condition": "Diabetes",
+      "type": "WHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Jowar",
+            "Ragi",
+            "Barley",
+            "Bamboo seeds",
+            "Wheat (small quantity)",
+            "Roasted rice (small quantity)"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Green gram",
+            "Pigeon pea",
+            "Lentil (small quantity)",
+            "Kidney beans (small quantity)",
+            "Harbhara (small quantity)",
+            "Horse gram (small quantity)"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Bitter gourd",
+            "Fenugreek leaves",
+            "Smooth gourd",
+            "Chakwat",
+            "Ridged gourd",
+            "Bottle gourd",
+            "Snake gourd",
+            "Parvar",
+            "Drumstick",
+            "Tender radish",
+            "Ghol",
+            "Navalkol",
+            "Carrot",
+            "Cabbage",
+            "Pathri",
+            "Cucumber",
+            "Flowering head of plantain"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Fig",
+            "Black plum seed",
+            "Black plum",
+            "Amla",
+            "Pomegranate",
+            "Watermelon",
+            "Phalsa",
+            "Wood apple",
+            "Melon",
+            "Dates",
+            "Orange",
+            "Sweet lime",
+            "Ripe banana"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Cow’s milk with dry ginger",
+            "Fresh sweet buttermilk",
+            "Skimmed milk"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Sunflower oil",
+            "Coconut oil",
+            "Soyabean oil",
+            "Groundnut oil",
+            "Sesame oil",
+            "Safola oil"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "Chicken soup",
+            "Mutton soup"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "Cinnamon",
+            "Cloves",
+            "Coriander",
+            "Cumin seeds",
+            "Coriander leaves",
+            "Ova",
+            "Curry leaves",
+            "Mustard seeds",
+            "Fenugreek seeds",
+            "Cardamom",
+            "Cassia leaf",
+            "Vala",
+            "Lichen",
+            "Wet turmeric",
+            "Onion",
+            "Garlic",
+            "Ginger",
+            "Poppy seeds"
+          ]
+        }
+      ],
+      "instructions": [
+        "Split meals into four small portions instead of two large ones",
+        "Drink only boiled and cooled water",
+        "Avoid day sleep and night waking",
+        "Walk at least 100 steps after dinner",
+        "Practice Surya Namaskar 11 times daily",
+        "Walk 1 hour morning and evening",
+        "Do recommended asanas (Halasana, Vajrasana, Tadasana, Naukasana, Chakrasana, Vakrasana, Shavasana)",
+        "Take amla or wet turmeric juice every morning",
+        "Use thalipeeth, upma, thin rava kheer, parched rice chivda, fenugreek laddoos for breakfast",
+        "Use turmeric/ginger pickles",
+        "Take 1 teaspoon amla powder with water after sweets",
+        "Avoid sleeping immediately after dinner",
+        "Take 1 teaspoon ghee with both meals and 20 g oils daily in recommended combinations",
+        "Follow detailed daily menu for morning, afternoon, evening and night"
+      ]
+    },
+    {
+      "title": "Anti-Diabetes Diet",
+      "condition": "Diabetes",
+      "type": "UNWHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Maize",
+            "New rice"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Black gram",
+            "Cow pea",
+            "Soyabean",
+            "Double bean",
+            "Sago"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Cauliflower",
+            "Capsicum",
+            "Cluster beans",
+            "Brinjal",
+            "Potato",
+            "Sweet potato",
+            "Beetroot",
+            "Elephant’s foot",
+            "Alibanam",
+            "Ladies finger",
+            "Red gourd"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Custard apple",
+            "Papaya",
+            "Chickoo",
+            "Grapes",
+            "Banana",
+            "Palm fruit",
+            "Pumpkin",
+            "Apples",
+            "Mango",
+            "Sweet and sour fruits"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Shrikhand",
+            "Paneer",
+            "Cheese",
+            "Mava",
+            "Curd",
+            "Khava products"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Groundnut oil"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "Spicy egg curry",
+            "Spicy chicken",
+            "Spicy mutton",
+            "Other meats"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "Raw onion",
+            "Garlic"
+          ]
+        }
+      ],
+      "instructions": [
+        "Avoid fermented, stale and salted foods",
+        "Avoid baked and deep-fried food",
+        "Avoid airtight and tinned foods",
+        "Avoid salty and sweet foods",
+        "Avoid milk products and heavy sweets at night",
+        "Eat fruits 1–1.5 hours after meals",
+        "Avoid cakes, biscuits, chocolates and maida foods",
+        "Avoid sugarcane juice",
+        "Avoid new jaggery",
+        "Avoid refrigerated food",
+        "Do not drink excess water",
+        "Follow detailed daily plan (tea, soups, phulkas, salad, buttermilk etc.)"
+      ]
+    },
+    {
+      "title": "Rheumatoid Arthritis Diet",
+      "condition": "Rheumatoid arthritis",
+      "type": "WHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Jowar",
+            "Millet",
+            "Vari",
+            "Barley",
+            "Ragi",
+            "Roasted rice (small quantity)",
+            "Boiled rice (small quantity)"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Pigeon pea",
+            "Green gram",
+            "Lentil",
+            "Horse gram"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Bottle gourd",
+            "Bitter gourd",
+            "Drumstick",
+            "Punarnava",
+            "Carrot (steamed)",
+            "Pumpkin",
+            "Radish",
+            "Tandulja",
+            "Smooth gourd",
+            "Shirali (veiny ridged gourd)",
+            "French beans"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Almonds",
+            "Papaya",
+            "Pomegranate",
+            "Black raisins",
+            "Amla",
+            "Tender coconut"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Buttermilk (thin, spiced with coriander and cumin)"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "Ginger",
+            "Wet turmeric",
+            "Dry ginger",
+            "Asafoetida",
+            "Ajwain",
+            "Anise",
+            "Garlic",
+            "Onion"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "Chicken soup",
+            "Mutton soup"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Sunflower oil",
+            "Castor oil"
+          ]
+        }
+      ],
+      "instructions": [
+        "Every morning take dry ginger decoction with 2–4 teaspoons of castor oil",
+        "Use gomutra if prescribed",
+        "Eat bhakri or phulka prepared with castor oil",
+        "Drink hot or boiled water all day",
+        "Avoid day sleep and night waking",
+        "Use sand fomentation on joints 1–2 times daily",
+        "Do not suppress natural urges",
+        "Use horse gram decoction as specified"
+      ]
+    },
+    {
+      "title": "Rheumatoid Arthritis Diet",
+      "condition": "Rheumatoid arthritis",
+      "type": "UNWHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Maize",
+            "New grains"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Black gram",
+            "Vaal",
+            "Peas",
+            "Sago"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Bottle gourd (when incompatible)",
+            "Alibanam",
+            "Sweet potato",
+            "Elephant’s ear (alu)",
+            "Onion (alu)",
+            "Potato",
+            "Brinjal",
+            "Tomato"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Palm fruit",
+            "Banana",
+            "Custard apple",
+            "Jackfruit",
+            "Pineapple",
+            "Grapes",
+            "Black plum",
+            "Walnut",
+            "Cashew"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Milk",
+            "Curd",
+            "Cheese",
+            "Paneer"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Groundnut oil",
+            "Soyabean oil"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "Meat",
+            "Pork"
+          ]
+        }
+      ],
+      "instructions": [
+        "Avoid heavy, indigestible foods",
+        "Avoid incompatible combinations such as milk with fruits, milk with pulao, milk with non-veg",
+        "Avoid jaggery and kakvi",
+        "Avoid fried, fermented, spicy foods",
+        "Avoid strenuous exercise and wind exposure",
+        "Avoid stale food and do not eat without hunger"
+      ]
+    },
+    {
+      "title": "Gout Diet",
+      "condition": "Gout",
+      "type": "WHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Jowar bhakri",
+            "Ragi bhakri",
+            "Old barley",
+            "Wheat",
+            "Roasted rice"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Green gram",
+            "Pigeon pea",
+            "Lentil",
+            "Kidney beans (small quantity)",
+            "Grams (small quantity)"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Bottle gourd",
+            "Snake gourd",
+            "Carrot",
+            "Gourd",
+            "Smooth gourd",
+            "Spinach",
+            "Alibanam",
+            "Chakwat",
+            "Tandulja",
+            "Bitter gourd",
+            "Old pumpkin"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Amla",
+            "Walnut",
+            "Grapes",
+            "Raisins"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Goat’s milk",
+            "Cow’s milk",
+            "Ghee",
+            "Butter"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Sunflower oil"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "Cloves",
+            "Mustard",
+            "Turmeric",
+            "Asafoetida",
+            "Anise",
+            "Coriander seeds"
+          ]
+        }
+      ],
+      "instructions": [
+        "Drink unflaked parched rice water",
+        "Drink boiled and cooled water",
+        "Use coriander–cumin decoction",
+        "Every morning take 4 dates with 2 teaspoons castor oil on empty stomach",
+        "Avoid day sleep and night waking",
+        "Avoid sexual activity during acute phase",
+        "Take soup of tandulja, chakwat and spinach"
+      ]
+    },
+    {
+      "title": "Gout Diet",
+      "condition": "Gout",
+      "type": "UNWHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Millet",
+            "Maize"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Harbhara (gram)",
+            "Vaal",
+            "Black gram",
+            "Horse gram",
+            "Pavta"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Raw brinjal",
+            "Tomato",
+            "Elephant’s foot",
+            "Radish",
+            "Cluster beans",
+            "Sweet potato",
+            "Potato",
+            "Pavta",
+            "Chuka (wood sorrel)",
+            "Drumstick",
+            "Ambadi",
+            "Kardai",
+            "Red gourd"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Orange",
+            "Sweet lime",
+            "Pineapple",
+            "Lemon",
+            "Banana",
+            "Custard apple",
+            "Papaya",
+            "Guava",
+            "Other sour fruits"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Paneer",
+            "Cheese",
+            "Shrikhand",
+            "Sour buttermilk",
+            "Curd"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Groundnut oil"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "All non-vegetarian food (avoid completely)"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "Black pepper",
+            "Mint",
+            "Green chilli",
+            "Garam masala",
+            "Garlic",
+            "Tamarind"
+          ]
+        }
+      ],
+      "instructions": [
+        "Avoid fermented foods like idli, dosa, dhokla",
+        "Avoid dry snacks like farsan and chivda",
+        "Avoid baked and deep-fried food",
+        "Avoid groundnut, jaggery and sugarcane juice",
+        "Avoid pickles and papad",
+        "Avoid hard drinks",
+        "Avoid rajgira laddoos",
+        "Avoid exercise and sun exposure"
+      ]
+    },
+    {
+      "title": "Osteoporosis Diet",
+      "condition": "Osteoporosis",
+      "type": "WHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Wheat",
+            "Rice",
+            "Jowar",
+            "Ragi (small quantity)"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Green gram",
+            "Pigeon pea",
+            "Black gram (small quantity)",
+            "Horse gram (small quantity)"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Almond",
+            "Mango",
+            "Cashew",
+            "Guava",
+            "Amla",
+            "Berry / jujube",
+            "Naspathi",
+            "Apple",
+            "Phalsa",
+            "Sweet lime",
+            "Lemon"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Bottle gourd",
+            "Spinach",
+            "Cabbage",
+            "Tomato (small quantity)",
+            "Potato (small quantity)"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Milk",
+            "Buttermilk",
+            "Paneer",
+            "Ghee",
+            "Butter"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "Garlic",
+            "Coriander seeds",
+            "Cumin seeds",
+            "Ginger",
+            "Turmeric",
+            "Saindhav salt",
+            "Asafoetida",
+            "Dry ginger",
+            "Black pepper",
+            "Cloves",
+            "Dill seeds",
+            "Fenugreek seeds",
+            "Curry leaves",
+            "Wet coconut",
+            "Tamarind"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Sunflower oil",
+            "Sesame oil"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "Chicken soup",
+            "Mutton soup",
+            "Eggs"
+          ]
+        }
+      ],
+      "instructions": [
+        "Take haliva kheer regularly",
+        "Walk 2–3 km daily",
+        "Use ragi kheer and laddoos",
+        "Have rajgira laddoos with milk",
+        "Avoid day sleep and night waking"
+      ]
+    },
+    {
+      "title": "Osteoporosis Diet",
+      "condition": "Osteoporosis",
+      "type": "UNWHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Millet",
+            "Barley",
+            "Maize"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Vaal",
+            "Peas",
+            "Harbhara (gram)",
+            "Pavta",
+            "Kidney beans",
+            "Cow peas",
+            "Lentil"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Oranges",
+            "Watermelon",
+            "Jackfruit",
+            "Pineapple",
+            "Raw mango",
+            "Grapes",
+            "Dates",
+            "Custard apple",
+            "Papaya",
+            "Black plum",
+            "Shingada",
+            "Chickoo"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Brinjal",
+            "Sweet potato",
+            "Elephant’s ear (alu)",
+            "Onions",
+            "Bitter gourd",
+            "Cluster beans",
+            "Capsicum"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Curd",
+            "Sweets made from stale milk"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "Spicy chicken",
+            "Spicy mutton"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "Black chilli powder",
+            "Kokum"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Groundnut oil",
+            "Unfiltered oils"
+          ]
+        }
+      ],
+      "instructions": [
+        "Avoid fermented, deep-fried and salted foods",
+        "Avoid baked products",
+        "Avoid farsan, shev, chivda and other dry foods",
+        "Avoid day sleep and night waking",
+        "Eat bitter and sour foods sparingly"
+      ]
+    },
+    {
+      "title": "Diet During Ghee Intake",
+      "condition": "Panchakarma – Ghee intake",
+      "type": "WHOLESOME",
+      "categories": [
+        {
+          "name": "Allowed Items",
+          "items": [
+            "Double-boiled ghee at 6 AM",
+            "Hot clove decoction after ghee",
+            "Hot tea/coffee/milk after 1 hour",
+            "Hot water through the day",
+            "Vegetables like spinach, kardai, bottle gourd, snake gourd, French beans, radish, smooth gourd, ridged gourd",
+            "Pulses like green gram, pigeon pea, lentil",
+            "Satvik foods"
+          ]
+        }
+      ],
+      "instructions": [
+        "Take double-boiled ghee at 6 AM with hot clove decoction",
+        "After 1 hour have hot tea, coffee or milk",
+        "Drink hot water throughout the day",
+        "Do not eat unless hungry",
+        "Consult doctor for BP, diabetes and thyroid medicines",
+        "Take Sanyukta upchar treatment by 10 AM",
+        "Avoid day sleep and night waking",
+        "Have only satvik food; avoid fried, spicy, fermented and baked products",
+        "Avoid non-veg, onion, garlic, garam masala, heavy or stale food",
+        "Use only specified vegetables and pulses",
+        "Tea, coffee or milk can continue as usual"
+      ]
+    },
+    {
+      "title": "Sansarjan Kram Diet",
+      "condition": "Post Vaman/Virechan",
+      "type": "WHOLESOME",
+      "categories": [
+        {
+          "name": "Items by Day",
+          "items": [
+            "Day 1: Afternoon/evening – lajaman (parched rice water), night – same rice with water",
+            "Day 2: Morning and evening – thin rice kanji",
+            "Day 3: Morning – thick rice kanji, evening – soft rice",
+            "Day 4: Morning – soft rice, evening – soft rice plus light green gram varan",
+            "Day 5: Morning and evening – soft rice plus light green gram varan",
+            "Day 6: Morning and evening – thin khichdi of rice and green gram with turmeric and saindhav",
+            "Day 7: Simple vegetarian food with roasted rice"
+          ]
+        }
+      ],
+      "instructions": [
+        "Continue BP medicines as usual",
+        "Adjust diabetes medicines only with doctor’s advice",
+        "Take complete rest for first 2 days",
+        "Avoid AC, fan, wind and sun exposure",
+        "Drink boiled water throughout",
+        "Avoid day sleep and night waking",
+        "Avoid exercise and strain",
+        "Avoid travel",
+        "Abstain from sex during this period",
+        "Resume regular treatment after normal diet restarts"
+      ]
+    },
+    {
+      "title": "Psoriasis Diet",
+      "condition": "Psoriasis",
+      "type": "WHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Jowar bhakri",
+            "Wheat phulka",
+            "Daliya",
+            "Ragi (small quantity)",
+            "Millet (small quantity)",
+            "Barley (small quantity)",
+            "Old rice (small quantity)",
+            "Vari (small quantity)"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Green gram",
+            "Lentil",
+            "Pigeon pea (small quantity)"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Bottle gourd",
+            "Snake gourd",
+            "Parvar",
+            "Smooth gourd",
+            "Chakwat",
+            "Bitter gourd",
+            "Cauliflower",
+            "Carrot",
+            "Drumstick",
+            "Pumpkin",
+            "Pathri",
+            "Takla",
+            "Ambuti",
+            "Ridged gourd",
+            "Kartoli",
+            "Cucumber",
+            "Bamboo seed"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Pomegranate",
+            "Lemon",
+            "Raisins",
+            "Currants (bedane)",
+            "Amla",
+            "Melon",
+            "Grapes",
+            "Mango",
+            "Charoli"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Cow’s milk (small quantity)",
+            "Ghee (small quantity)",
+            "Butter (small quantity)",
+            "Fresh buttermilk (small quantity)"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Soyabean oil",
+            "Sunflower oil"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "Mutton soup (small quantity)",
+            "Chicken soup (small quantity)"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "Coriander seeds",
+            "Cumin seeds",
+            "Turmeric",
+            "Curry leaves",
+            "Ginger",
+            "Saffron",
+            "Coriander leaves",
+            "Mint leaves",
+            "Cardamom",
+            "Onion",
+            "Nutmeg"
+          ]
+        }
+      ],
+      "instructions": [
+        "Use saindhav salt instead of common salt",
+        "Every morning take half cup bitter gourd juice with lemon juice",
+        "Use shev kheer as indicated",
+        "Drink pomegranate, amla, kokum, vala and lemon juices",
+        "Take sugar candy and honey",
+        "Drink tender coconut water",
+        "Use wet coconut chutney",
+        "Avoid soaps; bathe with besan or lentil flour",
+        "Sit in early morning sun for 1 hour",
+        "If possible bathe in sea water",
+        "Take gulkand and amla morabba",
+        "Practice yogasanas and pranayama",
+        "Avoid day sleep and night waking"
+      ]
+    },
+    {
+      "title": "Psoriasis Diet",
+      "condition": "Psoriasis",
+      "type": "UNWHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "All new grains"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Black gram",
+            "Double beans",
+            "Soyabean",
+            "Harbhara (gram)",
+            "Rajma",
+            "Linseed",
+            "Wet white peas",
+            "Vaal",
+            "Black gram",
+            "White gram",
+            "Kabuli gram",
+            "Sago"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Leafy vegetables (all)",
+            "Stale vegetables",
+            "Brinjal",
+            "Potato",
+            "Tomato",
+            "Sweet potato",
+            "Cluster beans",
+            "Radish",
+            "Capsicum",
+            "Elephant’s foot"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Pineapple",
+            "Orange",
+            "Banana",
+            "Custard apple",
+            "Strawberry",
+            "Lichi",
+            "Papaya",
+            "Cashew",
+            "Chickoo",
+            "Guava",
+            "Pistachio",
+            "Shingada"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Curd",
+            "Stale buttermilk",
+            "Paneer",
+            "Cheese",
+            "Paneer sweets",
+            "Khava products",
+            "Stale milk"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "Meat",
+            "Beef",
+            "Dry meat"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Groundnut oil",
+            "Olive oil",
+            "Unfiltered oils"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "Dry ginger",
+            "Cloves",
+            "Garlic",
+            "Black chilli powder",
+            "Green chillies",
+            "Cassia leaves"
+          ]
+        }
+      ],
+      "instructions": [
+        "Avoid stale, salted, fermented foods",
+        "Avoid baked and stale foods",
+        "Avoid farsan, shev, chivda and other dry foods",
+        "Avoid deep-fried, airtight and packed food",
+        "Avoid incompatible foods like milk with pulao, milk with fruits, milk with meat, sugarcane juice with jaggery, kakvi, sesame",
+        "Avoid day sleep and night waking",
+        "Avoid sun exposure",
+        "Avoid mental tension and sleeplessness",
+        "Maintain respectful behaviour towards elders and gurus"
+      ]
+    },
+    {
+      "title": "Hyperacidity Diet",
+      "condition": "Hyperacidity",
+      "type": "WHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Wheat",
+            "Jowar",
+            "Barley",
+            "Ragi",
+            "Old rice"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Green gram",
+            "Lentil",
+            "Kidney peas (small quantity)"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Bottle gourd",
+            "Snake gourd",
+            "Pumpkin",
+            "Tender radish",
+            "Cabbage",
+            "Red gourd",
+            "Ghevda (beans)",
+            "Kardai",
+            "Kartoli",
+            "Flowering head of plantain",
+            "Tandulja",
+            "Smooth gourd",
+            "Chakwat",
+            "French beans",
+            "Celery",
+            "Dhemse"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Pomegranate",
+            "Mango",
+            "Dry figs",
+            "Kokum",
+            "Tender coconut",
+            "Apple",
+            "Raisins",
+            "Amla",
+            "Dates",
+            "Melon",
+            "Charoli",
+            "Kavat",
+            "Wet coconut",
+            "Ripe banana",
+            "Shingada",
+            "Phalsa",
+            "Kharbuj (melon)",
+            "Godambi",
+            "Custard apple",
+            "Chickoo",
+            "Guava (small quantity)",
+            "Pineapple (small quantity)",
+            "Orange (small quantity)"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Cow’s milk",
+            "Ghee",
+            "Butter",
+            "Fresh and sweet buttermilk",
+            "Kharwas"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Coconut oil",
+            "Sunflower oil",
+            "Rice bran oil",
+            "Triple-filtered oils"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "Coriander seeds",
+            "Cumin seeds",
+            "Coriander leaves",
+            "Turmeric",
+            "Ginger",
+            "Dry ginger",
+            "Curry leaves",
+            "Cardamom",
+            "Cloves",
+            "Wet coconut",
+            "Nutmeg"
+          ]
+        }
+      ],
+      "instructions": [
+        "Use amla, kokum, vala and lemon juice",
+        "Drink tender coconut water",
+        "Use wet coconut chutney without garlic",
+        "Use gulkand, amla morabba and sugar candy",
+        "Fix meal times and follow strictly",
+        "Avoid fasting or if unavoidable drink fruit juices",
+        "Avoid day sleep and night waking",
+        "Use sago kheer, coconut sweets, petha, shingada dishes and parched rajgira",
+        "Every morning on empty stomach drink bottle gourd juice with cumin powder"
+      ]
+    },
+    {
+      "title": "Hyperacidity Diet",
+      "condition": "Hyperacidity",
+      "type": "UNWHOLESOME",
+      "categories": [
+        {
+          "name": "Grains",
+          "items": [
+            "Millet",
+            "Maize"
+          ]
+        },
+        {
+          "name": "Pulses",
+          "items": [
+            "Pigeon pea",
+            "Black gram",
+            "Horse gram",
+            "Sesame"
+          ]
+        },
+        {
+          "name": "Vegetables",
+          "items": [
+            "Shepu",
+            "Fenugreek leaves",
+            "Drumstick",
+            "Ambadi",
+            "Cauliflower",
+            "Chuka",
+            "Tomato"
+          ]
+        },
+        {
+          "name": "Fruits and Dry Fruits",
+          "items": [
+            "Pineapple",
+            "Lemon",
+            "Palm fruit",
+            "Tamarind",
+            "Orange"
+          ]
+        },
+        {
+          "name": "Milk and Milk Products",
+          "items": [
+            "Curd",
+            "Stale buttermilk"
+          ]
+        },
+        {
+          "name": "Oils",
+          "items": [
+            "Groundnut oil"
+          ]
+        },
+        {
+          "name": "Non-Vegetarian",
+          "items": [
+            "Chicken",
+            "Mutton",
+            "Beef"
+          ]
+        },
+        {
+          "name": "Spices",
+          "items": [
+            "Fenugreek seeds",
+            "Garlic",
+            "Onion",
+            "Black chilli powder",
+            "Green chillies",
+            "Asafoetida",
+            "Mustard seeds",
+            "Mint leaves",
+            "Nutmeg",
+            "Tamarind",
+            "Groundnuts",
+            "Dill seeds",
+            "Cassia leaves"
+          ]
+        }
+      ],
+      "instructions": [
+        "Avoid baked foods",
+        "Avoid fermented, deep-fried and burnt foods",
+        "Avoid pungent, sour and salted foods",
+        "Avoid sago pulao and vade",
+        "Avoid over-exercising, sun exposure and anger",
+        "Avoid sleeping immediately after heavy meals"
+      ]
+    },
+    {
+      "title": "Anti-Obesity Diet",
+      "condition": "Obesity",
+      "type": "WHOLESOME",
+      "categories": [
+        {
+          "name": "Breakfast Options",
+          "items": [
+            "1–2 wheat phulkas with green gram dal",
+            "Upma (1 plate)",
+            "1 rajgira laddoo with milk plus dry ginger",
+            "Bottle gourd juice with black pepper",
+            "Bhajniche thalipeeth",
+            "Parched rice (saliche lahya)",
+            "Roasted poha chivda",
+            "Shingada sheera",
+            "Mixed vegetable soup (1 bowl)",
+            "Soft rice with roasted rice and green gram soup",
+            "Fruits: pomegranate, figs, papaya, oranges, sweet lime, carrots, grapes",
+            "If not hungry: milk with dry ginger"
+          ]
+        },
+        {
+          "name": "Lunch",
+          "items": [
+            "2–3 wheat phulkas / jowar bhakri / 1–2 bhajniche thalipeeth",
+            "Vegetables: bottle gourd, snake gourd, radish, drumstick, ladies finger, alibanam, brinjal, ridged gourd, bitter gourd, smooth gourd, vaal, red gourd, fenugreek leaves, spinach, tandulja",
+            "Salad: carrot, cabbage, beetroot, onion, salad leaves",
+            "Roasted and boiled red rice (1 bowl)",
+            "Horse gram / lentil / green gram varan (1 bowl)",
+            "Buttermilk with cumin, asafoetida, black salt and coriander tadka"
+          ]
+        },
+        {
+          "name": "Evening",
+          "items": [
+            "Any one fruit",
+            "Juices of black plum, kokum, amla, sweet lime"
+          ]
+        },
+        {
+          "name": "Dinner",
+          "items": [
+            "Any one of breakfast items",
+            "Barley flour thalipeeth",
+            "Shira"
+          ]
+        }
+      ],
+      "instructions": [
+        "Every morning drink warm water with 2 teaspoons honey",
+        "Avoid milk and boiled rice at night",
+        "For hunger between meals, take rajgira laddoo or parched rice chivda",
+        "Use dry ginger decoction as drinking water if possible",
+        "If having non-veg, skip dinner and take only chicken soup",
+        "Keep 1–2 hours between dinner and sleep",
+        "Walk 100 steps after dinner",
+        "Avoid day sleep",
+        "Walk 1 hour in the morning and evening",
+        "Take salt, sugar and oil in limited quantities"
+      ]
+    },
+    {
+      "title": "800 Kcal Diet",
+      "condition": "Obesity / calorie-restricted",
+      "type": "WHOLESOME",
+      "categories": [
+        {
+          "name": "Allowed Items",
+          "items": [
+            "Thin sugarless tea in the morning",
+            "Skimmed sugarless milk for breakfast",
+            "10 AM fruit: apple, papaya, orange or sweet lime",
+            "Lunch: vegetable soup, salad, 2–3 phulkas, boiled rice, vegetable, varan, buttermilk",
+            "Evening: sugarless tea, 1 bread slice, 2 biscuits",
+            "Dinner: soup, 2 thin phulkas, boiled vegetables, varan"
+          ]
+        }
+      ],
+      "instructions": [
+        "Follow strict portions as per schedule",
+        "Use low-spice, low-salt, low-oil cooking"
+      ]
+    }
+  ]
+}

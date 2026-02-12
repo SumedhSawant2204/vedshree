@@ -1,8 +1,75 @@
 @import "tailwindcss";
 
+/* Light Theme - Default */
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  
+  /* Primary colors */
+  --primary-50: #ecfdf5;
+  --primary-100: #d1fae5;
+  --primary-200: #a7f3d0;
+  --primary-300: #6ee7b7;
+  --primary-400: #34d399;
+  --primary-500: #10b981;
+  --primary-600: #059669;
+  --primary-700: #047857;
+  --primary-800: #065f46;
+  --primary-900: #064e3b;
+  --primary-950: #022c22;
+  
+  /* Secondary colors */
+  --secondary-50: #f0fdfa;
+  --secondary-100: #ccfbf1;
+  --secondary-200: #99f6e4;
+  --secondary-300: #5eead4;
+  --secondary-400: #2dd4bf;
+  --secondary-500: #14b8a6;
+  --secondary-600: #0d9488;
+  --secondary-700: #0f766e;
+  --secondary-800: #115e59;
+  --secondary-900: #134e4a;
+  
+  /* Card and container colors */
+  --card-bg: #ffffff;
+  --card-border: rgba(0, 0, 0, 0.1);
+  --hover-bg: #f9fafb;
+  
+  /* Text colors */
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --text-white: #ffffff;
+  
+  /* Border colors */
+  --border-color: rgba(0, 0, 0, 0.1);
+  --border-hover: rgba(0, 0, 0, 0.2);
+}
+
+/* Dark Theme */
+.dark {
+  --background: linear-gradient(to bottom right, #064e3b, #14532d, #022c22);
+  --foreground: #ededed;
+  
+  /* Card and container colors */
+  --card-bg: rgba(31, 41, 55, 0.5);
+  --card-border: rgba(75, 85, 99, 0.5);
+  --hover-bg: rgba(31, 41, 55, 0.8);
+  
+  /* Text colors */
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+  --text-white: #ffffff;
+  
+  /* Border colors */
+  --border-color: rgba(75, 85, 99, 0.5);
+  --border-hover: rgba(107, 114, 128, 0.5);
+}
+
+/* Light theme gradient */
+:root:not(.dark) {
+  --background: linear-gradient(to bottom right, #ecfdf5, #d1fae5, #a7f3d0);
 }
 
 @theme inline {
@@ -12,15 +79,40 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Theme classes for components */
+.theme-card {
+  background: var(--card-bg);
+  border-color: var(--card-border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.theme-card:hover {
+  background: var(--hover-bg);
+}
+
+.theme-text-primary {
+  color: var(--text-primary);
+}
+
+.theme-text-secondary {
+  color: var(--text-secondary);
+}
+
+.theme-text-muted {
+  color: var(--text-muted);
+}
+
+.theme-border {
+  border-color: var(--border-color);
+}
+
+.theme-border:hover {
+  border-color: var(--border-hover);
 }

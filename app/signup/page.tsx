@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 
-type RoleOption = "ADMIN" | "RECEPTION" | "EMPLOYEE";
+type RoleOption = "ADMIN" | "RECEPTION" | "EMPLOYEE" | "PATIENT";
 
 export default function SignUpPage() {
   const [name, setName] = useState("");
@@ -28,7 +28,7 @@ export default function SignUpPage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error || "Failed to sign up");
-      setMessage("Account created successfully. You can log in now.");
+      setMessage(data?.message || "Account created successfully. Your account is pending admin approval. You will be notified once approved.");
       setName(""); setEmail(""); setPhone(""); setPassword(""); setRole("RECEPTION");
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Something went wrong";
@@ -104,6 +104,7 @@ export default function SignUpPage() {
                 >
                   <option value="RECEPTION">Reception</option>
                   <option value="EMPLOYEE">Employee / Doctor</option>
+                  <option value="PATIENT">Patient</option>
                   <option value="ADMIN">Admin</option>
                 </select>
               </div>

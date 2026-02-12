@@ -16,10 +16,25 @@ export default function DoctorDashboardClient() {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   useEffect(() => {
     fetchPatients();
   }, []);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (openDropdown) {
+        const target = event.target as Element;
+        if (!target.closest('.dropdown-container')) {
+          setOpenDropdown(null);
+        }
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [openDropdown]);
 
   async function fetchPatients() {
     try {
@@ -44,7 +59,17 @@ export default function DoctorDashboardClient() {
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Something went wrong";
       alert(msg);
+    } finally {
+      setOpenDropdown(null);
     }
+  }
+
+  function toggleDropdown(patientId: string) {
+    setOpenDropdown(openDropdown === patientId ? null : patientId);
+  }
+
+  function closeDropdown() {
+    setOpenDropdown(null);
   }
 
   const filteredPatients = patients.filter(patient =>
@@ -125,26 +150,32 @@ export default function DoctorDashboardClient() {
                         >
                           Case Study
                         </Link>
-                        <div className="relative group">
-                          <button className="p-1 hover:bg-emerald-500/20 rounded transition-colors">
+                        <div className="relative dropdown-container">
+                          <button 
+                            onClick={() => toggleDropdown(patient.id)}
+                            className="p-1 hover:bg-emerald-500/20 rounded transition-colors"
+                          >
                             <svg className="w-4 h-4 text-emerald-300" fill="currentColor" viewBox="0 0 20 20">
                               <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
                             </svg>
                           </button>
-                          <div className="absolute right-0 top-8 w-32 bg-emerald-900/95 backdrop-blur-sm border border-emerald-400/20 rounded-md shadow-lg opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                            <Link
-                              href={`/doctor/patients/${patient.id}/edit`}
-                              className="block px-3 py-2 text-sm text-emerald-200 hover:bg-emerald-500/20 transition-colors"
-                            >
-                              Edit
-                            </Link>
-                            <button
-                              onClick={() => deletePatient(patient.id)}
-                              className="block w-full text-left px-3 py-2 text-sm text-red-300 hover:bg-red-500/20 transition-colors"
-                            >
-                              Delete
-                            </button>
-                          </div>
+                          {openDropdown === patient.id && (
+                            <div className="absolute right-0 top-8 w-32 bg-emerald-900/95 backdrop-blur-sm border border-emerald-400/20 rounded-md shadow-lg z-50">
+                              <Link
+                                href={`/doctor/patients/${patient.id}/edit`}
+                                onClick={closeDropdown}
+                                className="block px-3 py-2 text-sm text-emerald-200 hover:bg-emerald-500/20 transition-colors"
+                              >
+                                Edit
+                              </Link>
+                              <button
+                                onClick={() => deletePatient(patient.id)}
+                                className="block w-full text-left px-3 py-2 text-sm text-red-300 hover:bg-red-500/20 transition-colors"
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          )}
                         </div>
                       </div>
                     </td>

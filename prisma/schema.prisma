@@ -14,13 +14,20 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-/*
-  Enums
-*/
+/**
+ * Enums
+ */
 enum UserRole {
   ADMIN
   RECEPTION
-  EMPLOYEE    // doctors
+  EMPLOYEE // doctors
+  PATIENT
+}
+
+enum UserStatus {
+  PENDING
+  ACTIVE
+  REJECTED
 }
 
 enum PatientType {
@@ -88,27 +95,28 @@ enum PayrollStatus {
   PAID
 }
 
-/*
-  Core application models
-*/
+/**
+ * Core application models
+ */
 
-/*
-  Central user table for system login / auth. Employees and reception and admin are Users.
-  Patients have a separate Patient model (they may not be system users).
-*/
+/**
+ * Central user table for system login / auth. Employees and reception and admin are Users.
+ * Patients have a separate Patient model (they may not be system users).
+ */
 model User {
-  id           String   @id @default(uuid())
-  email        String   @unique
+  id           String     @id @default(uuid())
+  email        String     @unique
   passwordHash String
   name         String
   role         UserRole
-  phone        String? 
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  status       UserStatus @default(PENDING)
+  phone        String?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
   deletedAt    DateTime?
 
   // Optional relation to employee profile (if role == EMPLOYEE)
-  employee     Employee?
+  employee Employee?
 
   // Back-relations
   createdCaseStudies CaseStudy[]
@@ -118,119 +126,117 @@ model User {
   @@index([role])
 }
 
-/*
-  Employee profile (doctors & staff). Linked to User optionally.
-*/
+/**
+ * Employee profile (doctors & staff). Linked to User optionally.
+ */
 model Employee {
-  id               String    @id @default(uuid())
-  user             User?     @relation(fields: [userId], references: [id])
-  userId           String?   @unique
-  employeeCode     String    @unique
-  designation      String
-  specialization   String?
-  isDoctor         Boolean   @default(false)
-  joiningDate      DateTime?
-  phone            String?
-  email            String?
-  salaryBase       Float     @default(0)      // base salary for payroll
-  payrolls         Payroll[]
-  attendances      Attendance[]
-  visitsSeen       Visit[]
-  assignmentsMade  PatientTreatmentAssignment[]
-  dietsAssigned    PatientDietAssignment[]
-  createdAt        DateTime  @default(now())
-  updatedAt        DateTime  @updatedAt
-  deletedAt        DateTime?
+  id              String                       @id @default(uuid())
+  user            User?                        @relation(fields: [userId], references: [id])
+  userId          String?                      @unique
+  employeeCode    String                       @unique
+  designation     String
+  specialization  String?
+  isDoctor        Boolean                      @default(false)
+  joiningDate     DateTime?
+  phone           String?
+  email           String?
+  salaryBase      Float                        @default(0) // base salary for payroll
+  payrolls        Payroll[]
+  attendances     Attendance[]
+  visitsSeen      Visit[]
+  assignmentsMade PatientTreatmentAssignment[]
+  dietsAssigned   PatientDietAssignment[]
+  createdAt       DateTime                     @default(now())
+  updatedAt       DateTime                     @updatedAt
+  deletedAt       DateTime?
 
   @@index([employeeCode])
 }
 
-/*
-  Patients: general and infertility couples.
-  For infertility couples, we'll have a Couple model linking two patient records.
-*/
+/**
+ * Patients: general and infertility couples.
+ * For infertility couples, we'll have a Couple model linking two patient records.
+ */
 model Patient {
-  id               String        @id @default(uuid())
-  regnNo           String        @unique
-  type             PatientType
-  referrer         String?       // ref field 'ref' in your description
-  name             String
-  spouseName       String?       // optional for infertility cases or general
-  occupation       String?
-  dob              DateTime?
-  age              Int?
-  gender           Gender        @default(UNKNOWN)
-  maritalStatus    MaritalStatus?
-  address          String?
-  contact          String?
-  email            String?
-  complaints       String?       // short chief complaint
-  onsetProgress    String?       // "on set progress"
-  history          MedicalHistory?
-  dietPreferences  String?
-  previousIllness  String?
-  createdAt        DateTime      @default(now())
-  updatedAt        DateTime      @updatedAt
-  deletedAt        DateTime?
+  id              String          @id @default(uuid())
+  regnNo          String          @unique
+  type            PatientType
+  referrer        String? // ref field 'ref' in your description
+  name            String
+  spouseName      String? // optional for infertility cases or general
+  occupation      String?
+  dob             DateTime?
+  age             Int?
+  gender          Gender          @default(UNKNOWN)
+  maritalStatus   MaritalStatus?
+  address         String?
+  contact         String?
+  email           String?
+  complaints      String? // short chief complaint
+  onsetProgress   String? // "on set progress"
+  history         MedicalHistory?
+  dietPreferences String?
+  previousIllness String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  deletedAt       DateTime?
 
   // Relations
-  caseStudies      CaseStudy[]   // snapshots / full case history records
-  visits           Visit[]       // each visit (includes followups)
-  bills            Bill[]
+  caseStudies            CaseStudy[] // snapshots / full case history records
+  visits                 Visit[] // each visit (includes followups)
+  bills                  Bill[]
   patientDietAssignments PatientDietAssignment[]
-  partnerARelation Couple? @relation("PartnerA")
-  partnerBRelation Couple? @relation("PartnerB")
-  assignedTreatments PatientTreatmentAssignment[]
+  partnerARelation       Couple?                      @relation("PartnerA")
+  partnerBRelation       Couple?                      @relation("PartnerB")
+  assignedTreatments     PatientTreatmentAssignment[]
 
   @@index([regnNo])
   @@index([name])
 }
 
 model MedicalHistory {
-  id          String   @id @default(uuid())
-  patient     Patient  @relation(fields: [patientId], references: [id])
-  patientId   String   @unique
+  id        String  @id @default(uuid())
+  patient   Patient @relation(fields: [patientId], references: [id])
+  patientId String  @unique
 
-  diseases    String?  // chronic or past diseases
-  bowels      String?  // bowel habits
-  sleep       String?  // sleep quality/issues
-  addiction   String?  // smoking, alcohol, etc.
-  allergies   String?  // known allergies
-  hunger      String?  // appetite pattern
-  urine       String?  // urinary habits/issues
+  diseases  String? // chronic or past diseases
+  bowels    String? // bowel habits
+  sleep     String? // sleep quality/issues
+  addiction String? // smoking, alcohol, etc.
+  allergies String? // known allergies
+  hunger    String? // appetite pattern
+  urine     String? // urinary habits/issues
 
-  notes       String?  // additional remarks
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  notes     String? // additional remarks
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
-
-
-/*
-  Couple model to hold pairings for infertility patients (links two Patient rows).
-*/
+/**
+ * Couple model to hold pairings for infertility patients (links two Patient rows).
+ */
 model Couple {
-  id        String    @id @default(uuid())
-  partnerA  Patient   @relation("PartnerA", fields: [partnerAId], references: [id])
+  id         String   @id @default(uuid())
+  partnerA   Patient  @relation("PartnerA", fields: [partnerAId], references: [id])
   partnerAId String   @unique
-  partnerB  Patient   @relation("PartnerB", fields: [partnerBId], references: [id])
+  partnerB   Patient  @relation("PartnerB", fields: [partnerBId], references: [id])
   partnerBId String   @unique
-  notes     String?
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  notes      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 }
 
-/*
-  A full case study / intake record for a patient. This is a snapshot and may be created once
-  at registration or updated when doctor revises record.
-*/
+/**
+ * A full case study / intake record for a patient. This is a snapshot and may be created once
+ * at registration or updated when doctor revises record.
+ */
 model CaseStudy {
-  id                 String      @id @default(uuid())
-  patient            Patient     @relation(fields: [patientId], references: [id])
+  id                 String         @id @default(uuid())
+  patient            Patient        @relation(fields: [patientId], references: [id])
   patientId          String
-  createdBy          User?       @relation(fields: [createdById], references: [id])
+  createdBy          User?          @relation(fields: [createdById], references: [id])
   createdById        String?
-  regnNoSnapshot     String?     // store regnNo copy
+  regnNoSnapshot     String? // store regnNo copy
   nameSnapshot       String?
   occupationSnapshot String?
   dobSnapshot        DateTime?
@@ -243,173 +249,182 @@ model CaseStudy {
   // Clinical sections
   complaints         String?
   onsetProgress      String?
-  historyRaw         String?     // e.g. disease, bowels, sleep, addiction, allergies, hunger, urine - free text or JSON
-  dietDetails        String?     // free text or link to DietPlan
+  historyRaw         String? // e.g. disease, bowels, sleep, addiction, allergies, hunger, urine - free text or JSON
+  dietDetails        String? // free text or link to DietPlan
   previousIllness    String?
   generalExam        GeneralExamination?
   systemicExam       SystemicExamination?
-  reports            String?     // list or summary - could be JSON/URL references
+  reports            String? // list or summary - could be JSON/URL references
   diagnosis          String?
-  treatmentPlan      String?     // high level
-  medicinesSummary   String?     // short summary
-  panchakarmaDetails String?
+  treatmentPlan      String? // high level
+  medicinesSummary   String? // short summary
+  medicinesDetails   Json?
+  panchakarmaDetails Json?
 
-  createdAt          DateTime    @default(now())
-  updatedAt          DateTime    @updatedAt
-  deletedAt          DateTime?
+  // Investigation
+  investigationText String?
+  investigationFile String?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
 }
 
-/*
-  Generic containers for exam sections to keep CaseStudy tidy.
-  Prisma doesn't support embedded JSON fields strongly typed; you can use Json type.
-*/
+/**
+ * Generic containers for exam sections to keep CaseStudy tidy.
+ * Prisma doesn't support embedded JSON fields strongly typed; you can use Json type.
+ */
 model GeneralExamination {
-  id        String   @id @default(uuid())
-  heightCm  Float?
-  weightKg  Float?
-  pulse     String?
-  bp        String?
-  pallor    Boolean?
-  tongue    String?
-  icterus   Boolean?
-  edema     Boolean?
-  temp      Float?
-  prakruti  String?
-  dhatu     String?
-  guna      String?
-  notes     String?
-  caseStudy CaseStudy? @relation(fields: [caseStudyId], references: [id])
-  caseStudyId String? @unique
+  id          String     @id @default(uuid())
+  heightCm    Float?
+  weightKg    Float?
+  pulse       String?
+  bp          String?
+  pallor      Boolean?
+  tongue      String?
+  icterus     Boolean?
+  edema       Boolean?
+  temp        Float?
+  prakruti    String?
+  dhatu       String?
+  guna        String?
+  notes       String?
+  caseStudy   CaseStudy? @relation(fields: [caseStudyId], references: [id])
+  caseStudyId String?    @unique
 }
 
 model SystemicExamination {
-  id            String   @id @default(uuid())
-  rs            String?  // respiratory system notes
-  csv           String?  // cardiovascular system notes
-  pa            String?  // per abdominal
-  cns           String?
-  ent           String?
-  psy           String?
-  localExam     String?
-  currentMeds   String?
-  diagnosis     String?
-  caseStudy     CaseStudy? @relation(fields: [caseStudyId], references: [id])
-  caseStudyId   String? @unique
+  id          String     @id @default(uuid())
+  rs          String? // respiratory system notes
+  csv         String? // cardiovascular system notes
+  pa          String? // per abdominal
+  cns         String?
+  ent         String?
+  psy         String?
+  localExam   String?
+  currentMeds String?
+  diagnosis   String?
+  caseStudy   CaseStudy? @relation(fields: [caseStudyId], references: [id])
+  caseStudyId String?    @unique
 }
 
-/*
-  Visits: each patient visit (or follow-up) — holds prescriptions/assigned treatments/diets and follow-up notes.
-*/
+/**
+ * Visits: each patient visit (or follow-up) — holds prescriptions/assigned treatments/diets and follow-up notes.
+ */
 model Visit {
-  id               String    @id @default(uuid())
-  patient          Patient   @relation(fields: [patientId], references: [id])
-  patientId        String
-  seenBy           Employee? @relation(fields: [seenById], references: [id])
-  seenById         String?
-  visitDate        DateTime  @default(now())
-  notes            String?
-  complaints       String?
-  diagnosis        String?
-  prescription     String?   // simple summary
-  createdAt        DateTime  @default(now())
-  updatedAt        DateTime  @updatedAt
+  id           String    @id @default(uuid())
+  patient      Patient   @relation(fields: [patientId], references: [id])
+  patientId    String
+  seenBy       Employee? @relation(fields: [seenById], references: [id])
+  seenById     String?
+  visitDate    DateTime  @default(now())
+  notes        String?
+  complaints   String?
+  diagnosis    String?
+  prescription String? // simple summary
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 
   // Relations
-  followUps        FollowUp[]
+  followUps             FollowUp[]
   medicinePrescriptions MedicinePrescription[]
-  assignedTreatments PatientTreatmentAssignment[]
-  assignedDiets    PatientDietAssignment[]
-  bill             Bill?
-  billId           String?
+  assignedTreatments    PatientTreatmentAssignment[]
+  assignedDiets         PatientDietAssignment[]
+  bill                  Bill?
+  billId                String?
 
   @@index([visitDate])
 }
 
-/*
-  Follow-up sheet entries (one per visit action), stored per Visit and patient timeline.
-  Contains date, notes, treatment summary (what happened on that visit).
-*/
+/**
+ * Follow-up sheet entries (one per visit action), stored per Visit and patient timeline.
+ * Contains date, notes, treatment summary (what happened on that visit).
+ */
 model FollowUp {
-  id         String   @id @default(uuid())
-  visit      Visit    @relation(fields: [visitId], references: [id])
+  id         String    @id @default(uuid())
+  visit      Visit     @relation(fields: [visitId], references: [id])
   visitId    String
-  date       DateTime @default(now())
+  date       DateTime  @default(now())
   notes      String?
-  treatments String?  // short summary
+  treatments String? // short summary
   nextFollow DateTime?
-  createdAt  DateTime @default(now())
+  createdAt  DateTime  @default(now())
 }
 
-/*
-  Medicines model (primary inventory for medicines). Inventory quantity is maintained here.
-*/
+/**
+ * Medicines model (primary inventory for medicines). Inventory quantity is maintained here.
+ */
 model Medicine {
-  id               String       @id @default(uuid())
-  name             String
-  codeName         String?      @unique
-  dosageForm       String?      // e.g. syrup/tablet
-  dosageUnit       DosageUnit?
-  dosageStrength   String?      // e.g. "500 mg"
-  rate             Float        @default(0)   // unit price to charge patient
-  purchaseRate     Float?       // cost price for inventory value
-  type             String?      // category
-  quantity         Float        @default(0)   // units in stock
-  reorderLevel     Float?       // threshold to alert
-  createdAt        DateTime     @default(now())
-  updatedAt        DateTime     @updatedAt
-  deletedAt        DateTime?
+  id             String      @id @default(uuid())
+  name           String
+  codeName       String?     @unique
+  dosageForm     String? // e.g. syrup/tablet
+  dosageUnit     DosageUnit?
+  dosageStrength String? // e.g. "500 mg"
+  rate           Float       @default(0) // unit price to charge patient
+  purchaseRate   Float? // cost price for inventory value
+  type           String? // category
+  quantity       Float       @default(0) // units in stock
+  reorderLevel   Float? // threshold to alert
+  expiryDate     DateTime? // expiry date for the medicine
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  deletedAt      DateTime?
 
   // relations
-  prescriptions    MedicinePrescription[]
+  prescriptions         MedicinePrescription[]
   inventoryTransactions InventoryTransaction[]
-  treatmentItems   TreatmentItem[]    // if a preset treatment uses medicines
-  billLineItems    BillLineItem[]     // for billing
+  treatmentItems        TreatmentItem[] // if a preset treatment uses medicines
+  billLineItems         BillLineItem[] // for billing
+
   @@index([name])
   @@index([codeName])
 }
 
-/*
-  Equipments
-*/
+/**
+ * Equipments
+ */
 model Equipment {
-  id          String   @id @default(uuid())
-  name        String
-  rate        Float    @default(0)
-  quantity    Int      @default(0)
+  id           String    @id @default(uuid())
+  name         String
+  rate         Float     @default(0)
+  quantity     Int       @default(0)
   reorderLevel Int?
-  description String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  deletedAt   DateTime?
+  description  String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  deletedAt    DateTime?
 
-  treatmentItems TreatmentItem[]
+  treatmentItems        TreatmentItem[]
   inventoryTransactions InventoryTransaction[]
+
   @@index([name])
 }
 
-/*
-  Materials (consumables)
-*/
+/**
+ * Materials (consumables)
+ */
 model Material {
-  id          String   @id @default(uuid())
-  name        String
-  rate        Float    @default(0)
-  quantity    Float    @default(0)
+  id           String    @id @default(uuid())
+  name         String
+  rate         Float     @default(0)
+  quantity     Float     @default(0)
   reorderLevel Float?
-  description String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  deletedAt   DateTime?
+  description  String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  deletedAt    DateTime?
 
-  treatmentItems TreatmentItem[]
+  treatmentItems        TreatmentItem[]
   inventoryTransactions InventoryTransaction[]
+
   @@index([name])
 }
 
-/*
-  Unified inventory transaction log for medicines/equipment/materials.
-  Records consumption when assigned to a patient, purchases, returns, etc.
-*/
+/**
+ * Unified inventory transaction log for medicines/equipment/materials.
+ * Records consumption when assigned to a patient, purchases, returns, etc.
+ */
 enum InventoryTransactionType {
   PURCHASE
   CONSUMPTION
@@ -418,227 +433,222 @@ enum InventoryTransactionType {
 }
 
 model InventoryTransaction {
-  id             String                     @id @default(uuid())
-  inventoryType  InventoryType
-  medicine       Medicine?                  @relation(fields: [medicineId], references: [id])
-  medicineId     String?
-  equipment      Equipment?                 @relation(fields: [equipmentId], references: [id])
-  equipmentId    String?
-  material       Material?                  @relation(fields: [materialId], references: [id])
-  materialId     String?
-  type           InventoryTransactionType
-  qty            Float
-  unitCost       Float?
-  totalCost      Float?                     // qty * unitCost if applicable
-  refPatientId   String?                    // if related to a patient consumption
-  refVisitId     String?
-  note           String?
-  createdAt      DateTime                   @default(now())
+  id            String                   @id @default(uuid())
+  inventoryType InventoryType
+  medicine      Medicine?                @relation(fields: [medicineId], references: [id])
+  medicineId    String?
+  equipment     Equipment?               @relation(fields: [equipmentId], references: [id])
+  equipmentId   String?
+  material      Material?                @relation(fields: [materialId], references: [id])
+  materialId    String?
+  type          InventoryTransactionType
+  qty           Float
+  unitCost      Float?
+  totalCost     Float? // qty * unitCost if applicable
+  refPatientId  String? // if related to a patient consumption
+  refVisitId    String?
+  note          String?
+  createdAt     DateTime                 @default(now())
 
   @@index([inventoryType, createdAt])
 }
 
-/*
-  Treatment model: either preset packages or custom templates.
-  - For PRESET_PACKAGE, TreatmentItems define required inventory materials/medicines/equipment with qty.
-  - For CUSTOM, a PatientTreatmentAssignment will store custom details.
-*/
+/**
+ * Treatment model: either preset packages or custom templates.
+ * - For PRESET_PACKAGE, TreatmentItems define required inventory materials/medicines/equipment with qty.
+ * - For CUSTOM, a PatientTreatmentAssignment will store custom details.
+ */
 model Treatment {
-  id           String    @id @default(uuid())
-  title        String
-  code         String?   @unique
-  description  String?
-  mode         TreatmentMode @default(PRESET_PACKAGE)
-  price        Float     @default(0)   // package price
-  perDaySessionCost Float?             // if sessions charged per day
-  durationDays Int?
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-  deletedAt    DateTime?
+  id                String        @id @default(uuid())
+  title             String
+  code              String?       @unique
+  description       String?
+  mode              TreatmentMode @default(PRESET_PACKAGE)
+  price             Float         @default(0) // package price
+  perDaySessionCost Float? // if sessions charged per day
+  durationDays      Int?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  deletedAt         DateTime?
 
   // Relations
-  treatmentItems TreatmentItem[]
+  treatmentItems     TreatmentItem[]
   patientAssignments PatientTreatmentAssignment[]
-  billLineItems    BillLineItem[]
+  billLineItems      BillLineItem[]
 }
 
-/*
-  TreatmentItem: items associated to a treatment (medicine/equipment/material) with quantity.
-*/
+/**
+ * TreatmentItem: items associated to a treatment (medicine/equipment/material) with quantity.
+ */
 model TreatmentItem {
-  id           String      @id @default(uuid())
-  treatment    Treatment   @relation(fields: [treatmentId], references: [id])
-  treatmentId  String
+  id            String        @id @default(uuid())
+  treatment     Treatment     @relation(fields: [treatmentId], references: [id])
+  treatmentId   String
   inventoryType InventoryType
-  medicine     Medicine?   @relation(fields: [medicineId], references: [id])
-  medicineId   String?
-  equipment    Equipment?  @relation(fields: [equipmentId], references: [id])
-  equipmentId  String?
-  material     Material?   @relation(fields: [materialId], references: [id])
-  materialId   String?
-  qtyRequired  Float       // required qty per assignment/session/package
-  note         String?
+  medicine      Medicine?     @relation(fields: [medicineId], references: [id])
+  medicineId    String?
+  equipment     Equipment?    @relation(fields: [equipmentId], references: [id])
+  equipmentId   String?
+  material      Material?     @relation(fields: [materialId], references: [id])
+  materialId    String?
+  qtyRequired   Float // required qty per assignment/session/package
+  note          String?
 }
 
-/*
-  PatientTreatmentAssignment:
-  When a doctor assigns a treatment to a patient (preset or custom). If preset, linked to Treatment; if custom, details stored.
-  On assignment you should create InventoryTransaction entries to consume the required items (or create them later when sessions happen).
-*/
+/**
+ * PatientTreatmentAssignment:
+ * When a doctor assigns a treatment to a patient (preset or custom). If preset, linked to Treatment; if custom, details stored.
+ * On assignment you should create InventoryTransaction entries to consume the required items (or create them later when sessions happen).
+ */
 model PatientTreatmentAssignment {
-  id            String     @id @default(uuid())
-  patient       Patient    @relation(fields: [patientId], references: [id])
-  patientId     String
-  visit         Visit?     @relation(fields: [visitId], references: [id])
-  visitId       String?
-  assignedBy    Employee?  @relation(fields: [assignedById], references: [id])
-  assignedById  String?
-  treatment     Treatment? @relation(fields: [treatmentId], references: [id])
-  treatmentId   String?
-  mode          TreatmentMode
-  customDetails String?    // JSON/text describing custom treatment
-  price         Float?
-  startDate     DateTime?
-  endDate       DateTime?
+  id              String        @id @default(uuid())
+  patient         Patient       @relation(fields: [patientId], references: [id])
+  patientId       String
+  visit           Visit?        @relation(fields: [visitId], references: [id])
+  visitId         String?
+  assignedBy      Employee?     @relation(fields: [assignedById], references: [id])
+  assignedById    String?
+  treatment       Treatment?    @relation(fields: [treatmentId], references: [id])
+  treatmentId     String?
+  mode            TreatmentMode
+  customDetails   String? // JSON/text describing custom treatment
+  price           Float?
+  startDate       DateTime?
+  endDate         DateTime?
   sessionsPlanned Int?
-  sessionsDone  Int?       @default(0)
-  createdAt     DateTime   @default(now())
-  updatedAt     DateTime   @updatedAt
+  sessionsDone    Int?          @default(0)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
 
   // Track of consumption is referenced indirectly via transactions using ref ids
 }
 
-/*
-  Diet definitions (predefined diet packages) and patient assignments.
-*/
+/**
+ * Diet definitions (predefined diet packages) and patient assignments.
+ */
 model Diet {
-  id          String     @id @default(uuid())
-  title       String
-  code        String?    @unique
-  description String?
-  mode        DietMode   @default(PREDEFINED)
-  pricePerDay Float?     // if diet has cost
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
-  deletedAt   DateTime?
+  id           String    @id @default(uuid())
+  title        String
+  code         String?   @unique
+  condition    String?
+  type         String?
+  categories   Json?
+  instructions Json?
+  description  String?
+  mode         DietMode  @default(PREDEFINED)
+  pricePerDay  Float? // if diet has cost
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  deletedAt    DateTime?
 
-  dietItems   DietItem[]
   patientAssignments PatientDietAssignment[]
 }
 
-model DietItem {
-  id       String @id @default(uuid())
-  diet     Diet   @relation(fields: [dietId], references: [id])
-  dietId   String
-  meal     String // e.g. Breakfast, Lunch, Dinner, Snack
-  content  String // details of the meal (can be rich text or structured)
-  notes    String?
-}
-
-/*
-  Patient diet assignment (custom or predefined)
-*/
+/**
+ * Patient diet assignment (custom or predefined)
+ */
 model PatientDietAssignment {
-  id           String   @id @default(uuid())
-  patient      Patient  @relation(fields: [patientId], references: [id])
-  patientId    String
-  visit        Visit?   @relation(fields: [visitId], references: [id])
-  visitId      String?
-  assignedBy   Employee? @relation(fields: [assignedById], references: [id])
-  assignedById String?
-  diet         Diet?    @relation(fields: [dietId], references: [id])
-  dietId       String?
-  mode         DietMode
+  id              String    @id @default(uuid())
+  patient         Patient   @relation(fields: [patientId], references: [id])
+  patientId       String
+  visit           Visit?    @relation(fields: [visitId], references: [id])
+  visitId         String?
+  assignedBy      Employee? @relation(fields: [assignedById], references: [id])
+  assignedById    String?
+  diet            Diet?     @relation(fields: [dietId], references: [id])
+  dietId          String?
+  mode            DietMode
   customDietNotes String?
-  startDate    DateTime?
-  endDate      DateTime?
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  startDate       DateTime?
+  endDate         DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
 }
 
-/*
-  Medicine prescriptions per visit (structured).
-  Tracks quantity, dosage, days and creates link to medicine inventory.
-*/
+/**
+ * Medicine prescriptions per visit (structured).
+ * Tracks quantity, dosage, days and creates link to medicine inventory.
+ */
 model MedicinePrescription {
-  id           String   @id @default(uuid())
-  visit        Visit    @relation(fields: [visitId], references: [id])
-  visitId      String
-  medicine     Medicine @relation(fields: [medicineId], references: [id])
-  medicineId   String
-  dosage       String?  // e.g. "1 tablet TDS"
-  qty          Float?   // total qty prescribed
-  days         Int?
-  note         String?
-  createdAt    DateTime @default(now())
+  id         String   @id @default(uuid())
+  visit      Visit    @relation(fields: [visitId], references: [id])
+  visitId    String
+  medicine   Medicine @relation(fields: [medicineId], references: [id])
+  medicineId String
+  dosage     String? // e.g. "1 tablet TDS"
+  qty        Float? // total qty prescribed
+  days       Int?
+  note       String?
+  createdAt  DateTime @default(now())
 }
 
-/*
-  Billing
-*/
+/**
+ * Billing
+ */
 model Bill {
-  id               String        @id @default(uuid())
-  patient          Patient       @relation(fields: [patientId], references: [id])
-  patientId        String
-  visit            Visit?        @relation(fields: [visitId], references: [id])
-  visitId          String? @unique
-  generatedBy      User?         @relation(fields: [generatedById], references: [id])
-  generatedById    String?
-  consultationFee  Float         @default(0)
-  treatmentsCharge Float         @default(0)
-  medicinesCharge  Float         @default(0)
-  dietCharge       Float         @default(0)
-  panchakarmaCharge Float        @default(0)
-  addonsCharge     Float         @default(0)
-  taxAmount        Float         @default(0)
-  discountAmount   Float         @default(0)
-  totalAmount      Float
-  status           PaymentStatus @default(PENDING)
-  createdAt        DateTime      @default(now())
-  updatedAt        DateTime      @updatedAt
+  id                String        @id @default(uuid())
+  patient           Patient       @relation(fields: [patientId], references: [id])
+  patientId         String
+  visit             Visit?        @relation(fields: [visitId], references: [id])
+  visitId           String?       @unique
+  generatedBy       User?         @relation(fields: [generatedById], references: [id])
+  generatedById     String?
+  consultationFee   Float         @default(0)
+  treatmentsCharge  Float         @default(0)
+  medicinesCharge   Float         @default(0)
+  dietCharge        Float         @default(0)
+  panchakarmaCharge Float         @default(0)
+  addonsCharge      Float         @default(0)
+  taxAmount         Float         @default(0)
+  discountAmount    Float         @default(0)
+  totalAmount       Float
+  status            PaymentStatus @default(PENDING)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
 
   // line items for detailed bill breakdown
-  lineItems        BillLineItem[]
-  payments         Payment[]
+  lineItems BillLineItem[]
+  payments  Payment[]
+
   @@index([status])
 }
 
-/*
-  BillLineItem provides itemized lines: medicines, treatments, sessions, add-ons
-*/
+/**
+ * BillLineItem provides itemized lines: medicines, treatments, sessions, add-ons
+ */
 model BillLineItem {
-  id           String   @id @default(uuid())
-  bill         Bill     @relation(fields: [billId], references: [id])
-  billId       String
-  description  String
-  amount       Float
-  qty          Float?   // if applicable
-  taxPercent   Float?
-  linkedMedicine Medicine? @relation(fields: [medicineId], references: [id])
-  medicineId   String?
+  id              String     @id @default(uuid())
+  bill            Bill       @relation(fields: [billId], references: [id])
+  billId          String
+  description     String
+  amount          Float
+  qty             Float? // if applicable
+  taxPercent      Float?
+  linkedMedicine  Medicine?  @relation(fields: [medicineId], references: [id])
+  medicineId      String?
   linkedTreatment Treatment? @relation(fields: [treatmentId], references: [id])
-  treatmentId  String?
-  createdAt    DateTime @default(now())
+  treatmentId     String?
+  createdAt       DateTime   @default(now())
 }
 
-/*
-  Payments (can be multiple per bill)
-*/
+/**
+ * Payments (can be multiple per bill)
+ */
 model Payment {
-  id           String   @id @default(uuid())
-  bill         Bill     @relation(fields: [billId], references: [id])
-  billId       String
-  paidBy       String?  // payer name
-  method       String   // Cash/Card/UPI/Online etc
-  amount       Float
-  paidAt       DateTime @default(now())
+  id             String   @id @default(uuid())
+  bill           Bill     @relation(fields: [billId], references: [id])
+  billId         String
+  paidBy         String? // payer name
+  method         String // Cash/Card/UPI/Online etc
+  amount         Float
+  paidAt         DateTime @default(now())
   transactionRef String?
-  note         String?
+  note           String?
 }
 
-/*
-  Notifications / Alerts (for follow-ups, low stock alerts, payment reminders)
-*/
+/**
+ * Notifications / Alerts (for follow-ups, low stock alerts, payment reminders)
+ */
 enum AlertType {
   LOW_STOCK
   FOLLOWUP_REMINDER
@@ -647,53 +657,53 @@ enum AlertType {
 }
 
 model Notification {
-  id         String     @id @default(uuid())
-  type       AlertType
-  message    String
-  linkedPatientId String?
+  id                String    @id @default(uuid())
+  type              AlertType
+  message           String
+  linkedPatientId   String?
   linkedInventoryId String? // whichever item
-  read       Boolean    @default(false)
-  createdAt  DateTime   @default(now())
+  read              Boolean   @default(false)
+  createdAt         DateTime  @default(now())
 }
 
-/*
-  Attendance / punch in-out for employees
-*/
+/**
+ * Attendance / punch in-out for employees
+ */
 model Attendance {
-  id         String    @id @default(uuid())
-  employee   Employee  @relation(fields: [employeeId], references: [id])
+  id         String         @id @default(uuid())
+  employee   Employee       @relation(fields: [employeeId], references: [id])
   employeeId String
   punchType  AttendanceType
-  timestamp  DateTime  @default(now())
+  timestamp  DateTime       @default(now())
 
   @@index([employeeId, timestamp])
 }
 
-/*
-  Payroll: monthly payroll entries for employees. You can compute net pay using base salary + allowances - deductions.
-*/
+/**
+ * Payroll: monthly payroll entries for employees. You can compute net pay using base salary + allowances - deductions.
+ */
 model Payroll {
-  id             String       @id @default(uuid())
-  employee       Employee     @relation(fields: [employeeId], references: [id])
-  employeeId     String
-  month          Int          // 1..12
-  year           Int
-  baseSalary     Float
-  allowances     Float        @default(0)
-  deductions     Float        @default(0)
-  netPay         Float
-  status         PayrollStatus @default(DRAFT)
-  processedBy    User?        @relation(fields: [processedById], references: [id])
-  processedById  String?
-  processedAt    DateTime?
-  createdAt      DateTime     @default(now())
+  id            String        @id @default(uuid())
+  employee      Employee      @relation(fields: [employeeId], references: [id])
+  employeeId    String
+  month         Int // 1..12
+  year          Int
+  baseSalary    Float
+  allowances    Float         @default(0)
+  deductions    Float         @default(0)
+  netPay        Float
+  status        PayrollStatus @default(DRAFT)
+  processedBy   User?         @relation(fields: [processedById], references: [id])
+  processedById String?
+  processedAt   DateTime?
+  createdAt     DateTime      @default(now())
 
   @@unique([employeeId, month, year])
 }
 
-/*
-  Simple audit / settings table for clinic-level settings (reorder thresholds default, tax %, etc).
-*/
+/**
+ * Simple audit / settings table for clinic-level settings (reorder thresholds default, tax %, etc).
+ */
 model Setting {
   id        String   @id @default(uuid())
   key       String   @unique
@@ -702,4 +712,3 @@ model Setting {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
-

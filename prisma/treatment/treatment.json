@@ -1,0 +1,344 @@
+[
+    {
+        "title": "YB-10 / TK Basti-10 / LB – 10 Sessions",
+        "code": "YB10_TK10_LB10",
+        "description": "A/c-10, Physio-5, Massage-10, Steam-10, Basti-10 (10 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 28000,
+        "perDaySessionCost": null,
+        "durationDays": 10
+    },
+    {
+        "title": "YB-8 / TK Basti-8 / LB – 8 Sessions",
+        "code": "YB8_TK8_LB8",
+        "description": "A/c-8, Physio-4, Massage-8, Steam-8, Basti-8 (8 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 13830,
+        "perDaySessionCost": null,
+        "durationDays": 8
+    },
+    {
+        "title": "Vaman / Virechan Therapy (8-day)",
+        "code": "VAMAN_VIRECHAN_8DAY",
+        "description": "A/c-7, Massage-7, Steam-7, Physio-4 with Vaman/Virechan (8 day Med)",
+        "mode": "PRESET_PACKAGE",
+        "price": 13000,
+        "perDaySessionCost": null,
+        "durationDays": 8
+    },
+    {
+        "title": "DM-14 / TK-14 / LB-14 Full Body Package",
+        "code": "DM14_TK14_LB14",
+        "description": "A/c-14, Physio-14, Massage-14, Steam-14, Basti-14 (14 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 32000,
+        "perDaySessionCost": null,
+        "durationDays": 14
+    },
+    {
+        "title": "DM-7 and Local Basti-7 Combination",
+        "code": "DM7_LOCALBASTI7",
+        "description": "A/c-7, Physio-7, Massage-14, Steam-14, Basti-7, Local Basti-7 (14 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 32000,
+        "perDaySessionCost": null,
+        "durationDays": 14
+    },
+    {
+        "title": "DM-12 / TK-12 / LB-12 Package",
+        "code": "DM12_TK12_LB12",
+        "description": "A/c-12, Physio-12, Massage-12, Steam-12, Basti-12 (12 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 29000,
+        "perDaySessionCost": null,
+        "durationDays": 12
+    },
+    {
+        "title": "DM-16 / TK-16 / LB-16 Extended Package",
+        "code": "DM16_TK16_LB16",
+        "description": "A/c-26, Physio-26, Massage-26, Steam-26, Basti-16 (26 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 37000,
+        "perDaySessionCost": null,
+        "durationDays": 26
+    },
+    {
+        "title": "UB-5 Female Therapy",
+        "code": "UB5_FEMALE",
+        "description": "A/c-5, Massage-5, Steam-5, YD-5, UB-5 (5 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 22500,
+        "perDaySessionCost": null,
+        "durationDays": 5
+    },
+    {
+        "title": "UB-5 + YB-8 Female Therapy",
+        "code": "UB5_YB8_FEMALE",
+        "description": "A/c-13, Massage-13, Steam-13, UB-5, YD-5, Basti-8 (13 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 27500,
+        "perDaySessionCost": null,
+        "durationDays": 13
+    },
+    {
+        "title": "Vaman + Basti-8 + Nasya/Udvartan-7",
+        "code": "VAMAN_BASTI8_NASYA7",
+        "description": "A/c-26, Massage-26, Steam-26, Vaman-1, Basti-8, Nasya-7 or Udvartan-7 (26 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 38000,
+        "perDaySessionCost": null,
+        "durationDays": 26
+    },
+    {
+        "title": "Virechan + Basti-8 + Nasya/Udvartan-7",
+        "code": "VIRECHAN_BASTI8_NASYA7",
+        "description": "A/c-26, Massage-26, Steam-26, Virechan-1, Basti-8, Nasya-7 or Udvartan-7 (26 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 38000,
+        "perDaySessionCost": null,
+        "durationDays": 26
+    },
+    {
+        "title": "JB/MB/KB/Nasya/HB/PB-13 Package",
+        "code": "JB_MB_KB_NASYA_HB_PB13",
+        "description": "A/c-13, Physio-13, Massage-13, Steam-13, Local Basti-13 or Nasya-13 (13 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 29000,
+        "perDaySessionCost": null,
+        "durationDays": 13
+    },
+    {
+        "title": "All Procedures – 10 Sittings",
+        "code": "ALLPROC_10SITTINGS",
+        "description": "Combined package: all listed procedures (10 sittings total)",
+        "mode": "PRESET_PACKAGE",
+        "price": 27000,
+        "perDaySessionCost": null,
+        "durationDays": 10
+    },
+    {
+        "title": "Pindasweda Therapy – 13 Sessions",
+        "code": "PINDASWEDA_13",
+        "description": "A/c-13, Physio-13, Massage-13, Pindasweda-13 (13 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 28000,
+        "perDaySessionCost": null,
+        "durationDays": 13
+    },
+    {
+        "title": "DM-13 + Local Basti-13",
+        "code": "DM13_LOCALBASTI13",
+        "description": "A/c-26, Massage-26, Steam-26, Physio-26, DM-13, JB/KB/MB/PB/HB-13 (26 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 38000,
+        "perDaySessionCost": null,
+        "durationDays": 26
+    },
+    {
+        "title": "DM-10 + Local Basti-10",
+        "code": "DM10_LOCALBASTI10",
+        "description": "DM-10, Local Basti-10, A/c-20, Physio-20 (20 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 32000,
+        "perDaySessionCost": null,
+        "durationDays": 20
+    },
+    {
+        "title": "Shirodhara-13 + Nasya-13",
+        "code": "SHIRODHARA13_NASYA13",
+        "description": "A/c-26, Massage-26, Steam-26, Physio-26, Shirodhara-13, Nasya-13 (26 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 38000,
+        "perDaySessionCost": null,
+        "durationDays": 26
+    },
+    {
+        "title": "Shirodhara-13 + Nasya-13 (No Physio)",
+        "code": "SHIRODHARA13_NASYA13_NOPHYSIO",
+        "description": "A/c-26 (26 sittings) with Shirodhara and Nasya, Physio not indicated",
+        "mode": "PRESET_PACKAGE",
+        "price": 36000,
+        "perDaySessionCost": null,
+        "durationDays": 26
+    },
+    {
+        "title": "Shirodhara-10 + Nasya-10 – 20 Sittings",
+        "code": "SHIRODHARA10_NASYA10_20SIT",
+        "description": "A/c-20, Massage-20, Steam-20, Shirodhara-10, Nasya-10 (20 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 32000,
+        "perDaySessionCost": null,
+        "durationDays": 20
+    },
+    {
+        "title": "Lekhan-13 + Udvartan-13",
+        "code": "LEKHAN13_UDVARTAN13",
+        "description": "A/c-26, Massage-26, Steam-26, Lekhan-13, Udvartan-13 (26 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 38000,
+        "perDaySessionCost": null,
+        "durationDays": 26
+    },
+    {
+        "title": "Lekhan-10 + Udvartan-10 – 20 Sittings",
+        "code": "LEKHAN10_UDVARTAN10_20SIT",
+        "description": "A/c-20, Massage-20, Steam-20, Lekhan Basti-10, Udvartan-10 (20 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 30500,
+        "perDaySessionCost": null,
+        "durationDays": 20
+    },
+    {
+        "title": "Karnapooran-13 + Netra Tarpan-8",
+        "code": "KARNA13_NETRA8",
+        "description": "A/c-21, Massage-21, Steam-21, Karnapooran-13, Netra Tarpan-8 (21 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 35000,
+        "perDaySessionCost": null,
+        "durationDays": 21
+    },
+    {
+        "title": "DM-8 + Awagah-8 + Yonidhavan-7",
+        "code": "DM8_AWAGAH8_YONI7",
+        "description": "A/c-26, Massage-26, Steam-26, DM-8, Awagah-8, Yonidhawan-8 (23 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 35000,
+        "perDaySessionCost": null,
+        "durationDays": 23
+    },
+    {
+        "title": "DM-13 + Awagah-8",
+        "code": "DM13_AWAGAH8",
+        "description": "DM-13 and Awagah-8 (21 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 30000,
+        "perDaySessionCost": null,
+        "durationDays": 21
+    },
+    {
+        "title": "VB/BB/TK Basti-16 (Male IF)",
+        "code": "VB_BB_TK_BASTI16_MALE",
+        "description": "A/c-16, Massage-16, Steam (back and abdomen), Basti-16 (16 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 32000,
+        "perDaySessionCost": null,
+        "durationDays": 16
+    },
+    {
+        "title": "UB-8 (Male IF) – Twice a Week",
+        "code": "UB8_MALE_TWICEWEEK",
+        "description": "A/c-8, Massage-8, UB-8 (8 sittings, twice a week)",
+        "mode": "PRESET_PACKAGE",
+        "price": 24500,
+        "perDaySessionCost": null,
+        "durationDays": 8
+    },
+    {
+        "title": "UB-7 + YB-8 (Male IF)",
+        "code": "UB7_YB8_MALE",
+        "description": "A/c-15, Massage-15, UB-7, YB-8 (15 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 29500,
+        "perDaySessionCost": null,
+        "durationDays": 15
+    },
+    {
+        "title": "Vaitaran Basti-16 Package",
+        "code": "VAITARAN_BASTI16",
+        "description": "A/c-16, Physio-16, Massage-16, Valuka Sweda-16, Vaitaran Basti-16 (16 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 33000,
+        "perDaySessionCost": null,
+        "durationDays": 16
+    },
+    {
+        "title": "Vaitaran-13 + Patra Pottali-13",
+        "code": "VAITARAN13_PATRA13",
+        "description": "A/c-21, Physio-21, Massage-21, Valuka Sweda-21, Vaitaran and Oil Basti-13, Patra Pottali-13 (21 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 35000,
+        "perDaySessionCost": null,
+        "durationDays": 21
+    },
+    {
+        "title": "Vaman-1 + Nasya-13",
+        "code": "VAMAN1_NASYA13",
+        "description": "A/c-23, Physio-23, Massage-23, Steam-23, Vaman (9–10 sessions) and Nasya-13 (23 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 35000,
+        "perDaySessionCost": null,
+        "durationDays": 23
+    },
+    {
+        "title": "Vaman-1 + Nasya-13 (No Physio)",
+        "code": "VAMAN1_NASYA13_NOPHYSIO",
+        "description": "A/c-23, Massage-23, Steam-23, Vaman (9–10 sessions) and Nasya-13 (23 sittings), Physio not indicated",
+        "mode": "PRESET_PACKAGE",
+        "price": 32000,
+        "perDaySessionCost": null,
+        "durationDays": 23
+    },
+    {
+        "title": "Virechan-1 + Vaitaran-10",
+        "code": "VIRECHAN1_VAITARAN10",
+        "description": "A/c-20, Physio-20, Massage-20, Steam-10, Valuka-10, Virechan (9–10 sessions) and Vaitaran-10 (20 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 34000,
+        "perDaySessionCost": null,
+        "durationDays": 20
+    },
+    {
+        "title": "Vaman-1 + YB-8 or Lekhan Basti-8 + Virechan-1",
+        "code": "VAMAN_YB8_LEKHAN8_VIRECHAN1",
+        "description": "A/c-26, Physio-26, Massage-26, Steam-26, Vaman-1, YB-8 or Lekhan Basti-8, Virechan-1 (26–28 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 38000,
+        "perDaySessionCost": null,
+        "durationDays": 26
+    },
+    {
+        "title": "Vaman + YB-8/Lekhan-8 + Virechan (No Physio)",
+        "code": "VAMAN_YB8_LEKHAN8_VIRECHAN_NOPHYSIO",
+        "description": "Same as combined Vaman–YB/Lekhan–Virechan package without Physio",
+        "mode": "PRESET_PACKAGE",
+        "price": 35000,
+        "perDaySessionCost": null,
+        "durationDays": 26
+    },
+    {
+        "title": "Manya Basti-8 + Nasya-7",
+        "code": "MANYA8_NASYA7",
+        "description": "A/c-15, Physio-15, Massage-15, Steam-15, Manya Basti-8, Nasya-7 (15 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 30000,
+        "perDaySessionCost": null,
+        "durationDays": 15
+    },
+    {
+        "title": "Virechan-1 + YB-8 (Without Physio)",
+        "code": "VIRECHAN1_YB8_NOPHYSIO",
+        "description": "A/c-18, Massage-18, Steam-18, Virechan-1, Basti-8 (18 sittings, no Physio)",
+        "mode": "PRESET_PACKAGE",
+        "price": 29000,
+        "perDaySessionCost": null,
+        "durationDays": 18
+    },
+    {
+        "title": "Virechan-1 + YB-8 (With Physio)",
+        "code": "VIRECHAN1_YB8_PHYSIO",
+        "description": "A/c-18, Massage-18, Steam-18, Physio-18, Virechan-1, YB-8 (18 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 31000,
+        "perDaySessionCost": null,
+        "durationDays": 18
+    },
+    {
+        "title": "Virechan-1 + Lekhan/DM-13",
+        "code": "VIRECHAN1_LEKHAN13_DM13",
+        "description": "A/c-23, Physio-23, Virechan-1, Lekhan-13, Massage-23, Steam-23 (23 sittings)",
+        "mode": "PRESET_PACKAGE",
+        "price": 36000,
+        "perDaySessionCost": null,
+        "durationDays": 23
+    }
+]

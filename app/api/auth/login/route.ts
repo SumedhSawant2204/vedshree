@@ -25,6 +25,16 @@ export async function POST(req: Request) {
     if (!user || !user.passwordHash) {
       return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
     }
+    
+    // Check if user account is approved
+    if (user.status === "PENDING") {
+      return NextResponse.json({ error: "Your account is pending admin approval. Please wait for approval before logging in." }, { status: 403 });
+    }
+    
+    if (user.status === "REJECTED") {
+      return NextResponse.json({ error: "Your account has been rejected. Please contact admin for more information." }, { status: 403 });
+    }
+    
     const ok = verifyPassword(password, user.passwordHash);
     if (!ok) {
       return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });

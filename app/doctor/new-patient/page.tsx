@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useState } from "react";
+import MenuBar from "@/components/MenuBar";
 
 type PatientType = "GENERAL" | "INFERTILITY";
 type Gender = "MALE" | "FEMALE" | "OTHER" | "UNKNOWN";
@@ -21,6 +22,42 @@ export default function NewPatientPage() {
   const [occupation, setOccupation] = useState("");
   const [dob, setDob] = useState("");
   const [age, setAge] = useState<number | "">("");
+
+  // Function to calculate age from date of birth
+  const calculateAge = (dateOfBirth: string) => {
+    if (!dateOfBirth) return "";
+    const today = new Date();
+    const birthDate = new Date(dateOfBirth);
+    let calculatedAge = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+      calculatedAge--;
+    }
+    
+    return calculatedAge;
+  };
+
+  // Handle date of birth change
+  const handleDobChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newDob = e.target.value;
+    setDob(newDob);
+    
+    // Auto-calculate age
+    const calculatedAge = calculateAge(newDob);
+    setAge(calculatedAge);
+  };
+
+  // Handle marital status change
+  const handleMaritalStatusChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const newStatus = e.target.value as MaritalStatus;
+    setMaritalStatus(newStatus);
+    
+    // Clear spouse name if not married or widowed
+    if (newStatus !== "MARRIED" && newStatus !== "WIDOWED") {
+      setSpouseName("");
+    }
+  };
   const [gender, setGender] = useState<Gender>("UNKNOWN");
   const [maritalStatus, setMaritalStatus] = useState<MaritalStatus | "">("");
   const [address, setAddress] = useState("");
@@ -94,15 +131,15 @@ export default function NewPatientPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-950 via-teal-900 to-green-950 text-white">
-      <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-emerald-950/40 border-b border-emerald-500/20">
-        <nav className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between">
-          <Link href="/doctor" className="text-lg font-semibold tracking-wide">Back to Dashboard</Link>
-          <Link href="/landing-page" className="px-4 h-9 rounded-md bg-gradient-to-r from-emerald-500 via-teal-500 to-green-500 text-emerald-950 font-medium flex items-center">Home</Link>
-        </nav>
-      </header>
-
-      <main className="pt-24 px-6">
+      <MenuBar userName="Doctor" />
+      
+      <main className="pt-8 px-6">
         <div className="mx-auto max-w-5xl">
+          <div className="mb-4">
+            <Link href="/doctor" className="inline-flex items-center text-emerald-200 hover:text-emerald-100 transition-colors">
+              ← Back to Dashboard
+            </Link>
+          </div>
           <div className="rounded-2xl border border-emerald-400/20 bg-white/[0.04] backdrop-blur-sm p-6 md:p-8">
             <h1 className="text-2xl font-bold">New Patient</h1>
             <p className="mt-2 text-emerald-100/80 text-sm">Fill patient details as per clinical intake.</p>
@@ -133,7 +170,17 @@ export default function NewPatientPage() {
                 </div>
                 <div className="grid gap-2">
                   <label className="text-sm">Spouse Name</label>
-                  <input value={spouseName} onChange={(e) => setSpouseName(e.target.value)} className="h-11 rounded-md bg-black/30 border border-emerald-400/20 px-3 outline-none focus:border-emerald-400" />
+                  <input 
+                    value={spouseName} 
+                    onChange={(e) => setSpouseName(e.target.value)} 
+                    disabled={maritalStatus !== "MARRIED" && maritalStatus !== "WIDOWED"}
+                    className={`h-11 rounded-md border border-emerald-400/20 px-3 outline-none focus:border-emerald-400 ${
+                      maritalStatus === "MARRIED" || maritalStatus === "WIDOWED" 
+                        ? "bg-black/30" 
+                        : "bg-black/20 cursor-not-allowed opacity-70"
+                    }`}
+                    placeholder={maritalStatus === "MARRIED" || maritalStatus === "WIDOWED" ? "Enter spouse name" : "Select married/widowed status first"}
+                  />
                 </div>
               </section>
 
@@ -144,11 +191,11 @@ export default function NewPatientPage() {
                 </div>
                 <div className="grid gap-2">
                   <label className="text-sm">Date of Birth</label>
-                  <input type="date" value={dob} onChange={(e) => setDob(e.target.value)} className="h-11 rounded-md bg-black/30 border border-emerald-400/20 px-3 outline-none focus:border-emerald-400" />
+                  <input type="date" value={dob} onChange={handleDobChange} className="h-11 rounded-md bg-black/30 border border-emerald-400/20 px-3 outline-none focus:border-emerald-400" />
                 </div>
                 <div className="grid gap-2">
-                  <label className="text-sm">Age</label>
-                  <input type="number" min={0} value={age} onChange={(e) => setAge(e.target.value === "" ? "" : Number(e.target.value))} className="h-11 rounded-md bg-black/30 border border-emerald-400/20 px-3 outline-none focus:border-emerald-400" />
+                  <label className="text-sm">Age (auto-calculated)</label>
+                  <input type="number" min={0} value={age} readOnly className="h-11 rounded-md bg-black/20 border border-emerald-400/20 px-3 outline-none cursor-not-allowed opacity-70" />
                 </div>
                 <div className="grid gap-2">
                   <label className="text-sm">Gender</label>
@@ -164,7 +211,7 @@ export default function NewPatientPage() {
               <section className="grid md:grid-cols-3 gap-4">
                 <div className="grid gap-2">
                   <label className="text-sm">Marital Status</label>
-                  <select value={maritalStatus as string} onChange={(e) => setMaritalStatus(e.target.value as MaritalStatus)} className="h-11 rounded-md bg-black/30 border border-emerald-400/20 px-3 outline-none focus:border-emerald-400">
+                  <select value={maritalStatus as string} onChange={handleMaritalStatusChange} className="h-11 rounded-md bg-black/30 border border-emerald-400/20 px-3 outline-none focus:border-emerald-400">
                     <option value="">Select</option>
                     <option value="SINGLE">Single</option>
                     <option value="MARRIED">Married</option>

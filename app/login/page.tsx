@@ -27,6 +27,7 @@ export default function LoginPage() {
       if (role === "ADMIN") router.push("/admin");
       else if (role === "EMPLOYEE") router.push("/doctor");
       else if (role === "RECEPTION") router.push("/reception");
+      else if (role === "PATIENT") router.push("/patient");
       else router.push("/landing-page");
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Something went wrong";

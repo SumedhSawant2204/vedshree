@@ -37,11 +37,15 @@ export async function POST(req: Request) {
         phone: phone || null,
         role: roleValue,
         passwordHash,
+        status: "PENDING", // New users need approval
       },
-      select: { id: true, name: true, email: true, role: true, createdAt: true },
+      select: { id: true, name: true, email: true, role: true, status: true, createdAt: true },
     });
 
-    return NextResponse.json({ user }, { status: 201 });
+    return NextResponse.json({ 
+      user,
+      message: "Account created successfully. Your account is pending admin approval. You will be notified once approved."
+    }, { status: 201 });
   } catch (err: unknown) {
     console.error("Signup error", err);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
