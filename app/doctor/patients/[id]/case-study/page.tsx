@@ -32,11 +32,10 @@ const PROCNAMES = [
   "Kati Basti", "Janu Basti", "Netra Tarpana"
 ];
 
-type PKItem = {
+type TreatmentSessionItem = {
   name: string;
-  pk1: boolean;
-  pk2: boolean;
-  pk3: boolean;
+  selected: boolean;
+  sessions: number;
 };
 
 type GeneralExamPayload = {
@@ -411,13 +410,15 @@ export default function CaseStudyFormPage() {
                         </button>
                       </div>
                     </div>
-                    <div className="grid gap-2 md:col-span-2">
-                      <label className="text-sm">Panchakarma Details</label>
-                      <PanchakarmaGrid
-                        value={form.panchakarmaDetails}
-                        onChange={(val) => update("panchakarmaDetails", val)}
-                      />
-                    </div>
+                    <section>
+                      <h2 className="text-lg font-medium mb-4">Treatment Per Day</h2>
+                      <div className="grid gap-2 md:col-span-2">
+                        <TreatmentPerDayGrid
+                          value={form.panchakarmaDetails}
+                          onChange={(val) => update("panchakarmaDetails", val)}
+                        />
+                      </div>
+                    </section>
                   </div>
                 </section>
 
@@ -567,99 +568,115 @@ export default function CaseStudyFormPage() {
   );
 }
 
-function PanchakarmaGrid({ value, onChange }: { value: any, onChange: (val: any) => void }) {
-  // Ensure value is an array of PKItem
-  const [items, setItems] = useState<PKItem[]>([]);
+function TreatmentPerDayGrid({ value, onChange }: { value: any, onChange: (val: any) => void }) {
+  const [items, setItems] = useState<TreatmentSessionItem[]>([]);
 
   useEffect(() => {
-    // Initialize or sync
-    let current: PKItem[] = Array.isArray(value) ? value : [];
+    let current: TreatmentSessionItem[] = [];
 
-    // Map existing items to a lookup for speed
-    const lookup = new Map<string, PKItem>();
+    // safe parsing/migration of existing data
+    if (Array.isArray(value)) {
+      current = value.map((i: any) => ({
+        name: i.name || "",
+        selected: i.selected ?? (i.pk1 || i.pk2 || i.pk3 || false), // migrate old bools if needed
+        sessions: i.sessions ?? 1
+      }));
+    }
+
+    const lookup = new Map<string, TreatmentSessionItem>();
     current.forEach(i => {
       if (i && i.name) lookup.set(i.name, i);
     });
 
-    // Build full list ensuring all procedures are present
-    const fullList: PKItem[] = PROCNAMES.map(name => {
+    const fullList: TreatmentSessionItem[] = PROCNAMES.map(name => {
       const existing = lookup.get(name);
       return {
         name,
-        pk1: existing?.pk1 || false,
-        pk2: existing?.pk2 || false,
-        pk3: existing?.pk3 || false
+        selected: existing?.selected || false,
+        sessions: existing?.sessions || 1
       };
     });
 
     setItems(fullList);
-  }, [value]); // careful with dependency loop, ideally we sync only on mount or if external change
+  }, [value]);
 
-  const toggle = (idx: number, field: 'pk1' | 'pk2' | 'pk3') => {
+  const toggle = (idx: number) => {
     const newItems = [...items];
-    newItems[idx] = { ...newItems[idx], [field]: !newItems[idx][field] };
+    newItems[idx] = { ...newItems[idx], selected: !newItems[idx].selected };
     setItems(newItems);
     onChange(newItems);
   };
 
-  // Split into 2 columns for display like the image
-  const half = Math.ceil(items.length / 2);
-  const col1 = items.slice(0, half);
-  const col2 = items.slice(half);
-
-  const renderTable = (rows: PKItem[], startIndex: number) => (
-    <div className="border border-emerald-400/20 rounded-md overflow-hidden">
-      <table className="w-full text-sm text-left">
-        <thead className="bg-emerald-900/40 text-emerald-200">
-          <tr>
-            <th className="p-2 font-medium">Procedure</th>
-            <th className="p-2 font-medium">PK I</th>
-            <th className="p-2 font-medium">PK II</th>
-            <th className="p-2 font-medium">PK III</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-emerald-400/10">
-          {rows.map((item, localIdx) => {
-            const globalIdx = startIndex + localIdx;
-            return (
-              <tr key={item.name} className="hover:bg-emerald-500/5">
-                <td className="p-2">{item.name}</td>
-                <td className="p-2 text-center">
-                  <input
-                    type="checkbox"
-                    checked={item.pk1}
-                    onChange={() => toggle(globalIdx, 'pk1')}
-                    className="w-4 h-4 rounded border-emerald-400/30 bg-black/20 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0"
-                  />
-                </td>
-                <td className="p-2 text-center">
-                  <input
-                    type="checkbox"
-                    checked={item.pk2}
-                    onChange={() => toggle(globalIdx, 'pk2')}
-                    className="w-4 h-4 rounded border-emerald-400/30 bg-black/20 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0"
-                  />
-                </td>
-                <td className="p-2 text-center">
-                  <input
-                    type="checkbox"
-                    checked={item.pk3}
-                    onChange={() => toggle(globalIdx, 'pk3')}
-                    className="w-4 h-4 rounded border-emerald-400/30 bg-black/20 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0"
-                  />
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
-  );
+  const updateSessions = (idx: number, sessions: number) => {
+    const newItems = [...items];
+    newItems[idx] = { ...newItems[idx], sessions: Math.max(1, sessions) };
+    setItems(newItems);
+    onChange(newItems);
+  };
 
   return (
-    <div className="grid md:grid-cols-2 gap-4">
-      {renderTable(col1, 0)}
-      {renderTable(col2, half)}
+    <div className="grid grid-cols-1 width-full md:grid-cols-2 gap-4">
+      {items.map((item, idx) => (
+        <div
+          key={item.name}
+          onClick={() => toggle(idx)}
+          className={`
+            relative rounded-xl border-2 cursor-pointer transition-all duration-200 group overflow-hidden
+            flex items-center justify-between p-4 min-h-[80px]
+            ${item.selected
+              ? "bg-emerald-900/40 border-emerald-500 shadow-[0_0_20px_rgba(16,185,129,0.15)]"
+              : "bg-black/20 border-emerald-500/10 hover:border-emerald-500/30 hover:bg-emerald-500/5"
+            }
+          `}
+        >
+          <div className="flex items-center gap-4 flex-1 min-w-0">
+            <div className={`
+              flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center border-2 transition-colors
+              ${item.selected
+                ? "bg-emerald-500 border-emerald-500 text-black shadow-sm"
+                : "border-emerald-500/30 group-hover:border-emerald-500/50 bg-emerald-950/30"
+              }
+            `}>
+              {item.selected && (
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4"><polyline points="20 6 9 17 4 12" /></svg>
+              )}
+            </div>
+            <span className={`font-semibold text-lg truncate pr-2 ${item.selected ? "text-white" : "text-emerald-100/70 group-hover:text-emerald-100"}`}>
+              {item.name}
+            </span>
+          </div>
+
+          {item.selected && (
+            <div
+              className="flex items-center gap-3 pl-4 border-l border-emerald-500/20 ml-2 animate-in fade-in slide-in-from-right-4 duration-300"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex flex-col items-end gap-1">
+                <span className="text-[10px] uppercase tracking-wider font-semibold text-emerald-400/80">Sessions</span>
+                <div className="flex items-center gap-1 bg-black/60 rounded-lg p-1 border border-emerald-500/30 shadow-inner">
+                  <button
+                    type="button"
+                    onClick={() => updateSessions(idx, item.sessions - 1)}
+                    className="w-8 h-8 flex items-center justify-center rounded-md hover:bg-emerald-500/20 text-emerald-400 hover:text-emerald-300 transition-colors active:scale-95"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                  </button>
+                  <div className="w-10 text-center text-lg font-bold text-white tabular-nums">
+                    {item.sessions}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => updateSessions(idx, item.sessions + 1)}
+                    className="w-8 h-8 flex items-center justify-center rounded-md hover:bg-emerald-500/20 text-emerald-400 hover:text-emerald-300 transition-colors active:scale-95"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      ))}
     </div>
   );
 }

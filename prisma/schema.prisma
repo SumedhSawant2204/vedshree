@@ -527,19 +527,23 @@ model PatientTreatmentAssignment {
  * Diet definitions (predefined diet packages) and patient assignments.
  */
 model Diet {
-  id           String    @id @default(uuid())
-  title        String
-  code         String?   @unique
-  condition    String?
-  type         String?
-  categories   Json?
-  instructions Json?
-  description  String?
-  mode         DietMode  @default(PREDEFINED)
-  pricePerDay  Float? // if diet has cost
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-  deletedAt    DateTime?
+  id             String    @id @default(uuid())
+  title          String
+  titleMr        String?
+  code           String?   @unique
+  condition      String?
+  type           String?
+  typeMr         String?
+  categories     Json?
+  categoriesMr   Json?
+  instructions   Json?
+  instructionsMr Json?
+  description    String?
+  mode           DietMode  @default(PREDEFINED)
+  pricePerDay    Float? // if diet has cost
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  deletedAt      DateTime?
 
   patientAssignments PatientDietAssignment[]
 }
@@ -711,4 +715,28 @@ model Setting {
   notes     String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+model Appointment {
+  id            String            @id @default(uuid())
+  name          String
+  mobile        String
+  email         String?
+  address       String?
+  gender        Gender?
+  dob           DateTime?
+  age           Int?
+  maritalStatus MaritalStatus?
+  illness       String?
+  type          PatientType       @default(GENERAL)
+  status        AppointmentStatus @default(PENDING)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
 }

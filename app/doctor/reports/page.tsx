@@ -234,28 +234,39 @@ export default function ReportsPage() {
 
       data.forEach((item, index) => {
         if (item.value !== null && item.value !== undefined && item.value !== '') {
-          checkNewPage(8);
+          // Calculate needed height first
+          const col1Width = (pageWidth - 30) / 2 - 5;
+          const col2Width = (pageWidth - 30) / 2 - 10;
+
+          const labelLines = doc.splitTextToSize(item.label, col1Width);
+          const valueLines = doc.splitTextToSize(String(item.value), col2Width);
+
+          const lineCount = Math.max(labelLines.length, valueLines.length);
+          const lineHeight = 5; // mm per line
+          const rowHeight = Math.max(lineCount * lineHeight + 4, 8); // +4 for padding, min 8
+
+          checkNewPage(rowHeight);
 
           // Alternate row colors
           if (index % 2 === 0) {
             doc.setFillColor(250, 250, 250);
-            doc.rect(15, yPosition - 3, pageWidth - 30, 6, 'F');
+            doc.rect(15, yPosition - 3, pageWidth - 30, rowHeight, 'F');
           }
 
           // Draw borders
           doc.setDrawColor(220, 220, 220);
-          doc.line(15, yPosition - 3, pageWidth - 15, yPosition - 3);
-          doc.line(15, yPosition + 3, pageWidth - 15, yPosition + 3);
-          doc.line(15, yPosition - 3, 15, yPosition + 3);
-          doc.line(pageWidth - 15, yPosition - 3, pageWidth - 15, yPosition + 3);
-          doc.line((pageWidth - 30) / 2 + 15, yPosition - 3, (pageWidth - 30) / 2 + 15, yPosition + 3);
+          doc.line(15, yPosition - 3, pageWidth - 15, yPosition - 3); // Top
+          doc.line(15, yPosition - 3 + rowHeight, pageWidth - 15, yPosition - 3 + rowHeight); // Bottom
+          doc.line(15, yPosition - 3, 15, yPosition - 3 + rowHeight); // Left
+          doc.line(pageWidth - 15, yPosition - 3, pageWidth - 15, yPosition - 3 + rowHeight); // Right
+          doc.line((pageWidth - 30) / 2 + 15, yPosition - 3, (pageWidth - 30) / 2 + 15, yPosition - 3 + rowHeight); // Middle
 
-          // Add content
-          doc.text(item.label, 20, yPosition);
-          const valueLines = doc.splitTextToSize(String(item.value), (pageWidth - 30) / 2 - 10);
-          doc.text(valueLines, (pageWidth - 30) / 2 + 20, yPosition);
+          // Add content (vertically centered + padding)
+          // Simple top padding approach
+          doc.text(labelLines, 20, yPosition + 2);
+          doc.text(valueLines, (pageWidth - 30) / 2 + 20, yPosition + 2);
 
-          yPosition += Math.max(valueLines.length * 4, 6);
+          yPosition += rowHeight;
         }
       });
 
@@ -297,8 +308,8 @@ export default function ReportsPage() {
       doc.setFontSize(9);
       doc.setFont('helvetica', 'bold');
       doc.setFillColor(240, 248, 255);
-      const rowHeight = 8;
-      doc.rect(15, yPosition - 5, pageWidth - 30, rowHeight, 'F');
+      const headerHeight = 8;
+      doc.rect(15, yPosition - 5, pageWidth - 30, headerHeight, 'F');
 
       // Columns: Procedure (40%), PK I (20%), PK II (20%), PK III (20%)
       const col1X = 20;
@@ -311,13 +322,20 @@ export default function ReportsPage() {
       doc.text('PK II', col3X, yPosition, { align: 'center' });
       doc.text('PK III', col4X, yPosition, { align: 'center' });
 
-      yPosition += rowHeight;
+      yPosition += headerHeight;
 
       // Table rows
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
 
       activeItems.forEach((item: any, index: number) => {
+        const procedureName = item.name || 'Unknown';
+        const nameLines = doc.splitTextToSize(procedureName, (pageWidth * 0.5) - 25);
+
+        const lineCount = nameLines.length;
+        const lineHeight = 5;
+        const rowHeight = Math.max(lineCount * lineHeight + 4, 8);
+
         checkNewPage(rowHeight);
 
         // Alternate row colors
@@ -336,19 +354,11 @@ export default function ReportsPage() {
         doc.line(15, lineY, 15, lineYBottom); // Left
         doc.line(pageWidth - 15, lineY, pageWidth - 15, lineYBottom); // Right
 
-        // Vertical dividers (approximate)
+        // Vertical dividers
         doc.line(pageWidth * 0.5, lineY, pageWidth * 0.5, lineYBottom);
         doc.line(pageWidth * 0.65, lineY, pageWidth * 0.65, lineYBottom);
         doc.line(pageWidth * 0.8, lineY, pageWidth * 0.8, lineYBottom);
 
-
-        const procedureName = item.name || 'Unknown';
-        // Handle long procedure names
-        const nameLines = doc.splitTextToSize(procedureName, (pageWidth * 0.5) - 25);
-        if (nameLines.length > 1) {
-          // Adjust row height if needed, but for now simple clamp or just overflow text logic
-          // Ideally we recalc rowHeight but for simplicity let's stick to fixed or slight adjust
-        }
         doc.text(nameLines, col1X, yPosition);
 
         // Checkmarks
@@ -416,7 +426,7 @@ export default function ReportsPage() {
       { label: 'Previous Illness', value: patient.previousIllness }
     ];
 
-    createSectionTable('CLINICAL SUMMARY', clinicalSummaryData);
+    createSectionTable('PATIENT CLINICAL SUMMARY', clinicalSummaryData);
 
     // Visit History
     if (patient.visits.length > 0) {
@@ -438,10 +448,15 @@ export default function ReportsPage() {
 
     // Case Studies - Complete Details
     if (patient.caseStudies.length > 0) {
+      // New Page for Case Studies start
+      doc.addPage();
+      yPosition = 20;
+
       addSectionHeader('CASE STUDIES');
 
       patient.caseStudies.forEach((caseStudy, index) => {
-        checkNewPage(30);
+        if (index > 0) checkNewPage(30);
+
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(12);
         yPosition = addText(`Case Study ${index + 1} - ${formatDate(caseStudy.createdAt)}`, 20, yPosition);
@@ -449,28 +464,16 @@ export default function ReportsPage() {
         doc.setFontSize(10);
         doc.setFont('helvetica', 'normal');
 
-        // Case Study Clinical Details - Tabular Format
-        const caseStudyData = [
+        // 1. Case History
+        const caseHistoryData = [
           { label: 'Chief Complaints', value: caseStudy.complaints },
           { label: 'Onset & Progress', value: caseStudy.onsetProgress },
           { label: 'Detailed History', value: caseStudy.historyRaw },
-          { label: 'Diet Details', value: caseStudy.dietDetails },
           { label: 'Previous Illness', value: caseStudy.previousIllness },
-          { label: 'Laboratory Reports', value: caseStudy.reports },
-          { label: 'Clinical Diagnosis', value: caseStudy.diagnosis },
-          { label: 'Treatment Plan', value: caseStudy.treatmentPlan },
-          { label: 'Medicines Prescribed', value: caseStudy.medicinesSummary },
-          // Removed Panchakarma here to handle separately
         ];
+        createSectionTable('CASE HISTORY', caseHistoryData);
 
-        createSectionTable('CASE STUDY DETAILS', caseStudyData);
-
-        // Handle Panchakarma separately
-        if (caseStudy.panchakarmaDetails) {
-          createPanchakarmaTable('PANCHAKARMA TREATMENT', caseStudy.panchakarmaDetails);
-        }
-
-        // General Examination - Tabular Format
+        // 2. General Examination (Moved UP)
         if (caseStudy.generalExam) {
           const genExam = caseStudy.generalExam;
           const generalExamData = [
@@ -492,11 +495,10 @@ export default function ReportsPage() {
             { label: 'Guna Assessment', value: genExam.guna },
             { label: 'Additional Notes', value: genExam.notes }
           ];
-
           createSectionTable('GENERAL EXAMINATION', generalExamData);
         }
 
-        // Systemic Examination - Tabular Format
+        // 3. Systemic Examination (Moved UP)
         if (caseStudy.systemicExam) {
           const sysExam = caseStudy.systemicExam;
           const systemicExamData = [
@@ -510,8 +512,22 @@ export default function ReportsPage() {
             { label: 'Current Medications', value: sysExam.currentMeds },
             { label: 'Systemic Diagnosis', value: sysExam.diagnosis }
           ];
-
           createSectionTable('SYSTEMIC EXAMINATION', systemicExamData);
+        }
+
+        // 4. Clinical Details & Management (Diet, Reports, Treatment, Medicines)
+        const clinicalDetailsData = [
+          { label: 'Laboratory Reports', value: caseStudy.reports },
+          { label: 'Clinical Diagnosis', value: caseStudy.diagnosis },
+          { label: 'Treatment Plan', value: caseStudy.treatmentPlan },
+          { label: 'Medicines Prescribed', value: caseStudy.medicinesSummary },
+          { label: 'Diet Details', value: caseStudy.dietDetails },
+        ];
+        createSectionTable('CLINICAL DETAILS & MANAGEMENT', clinicalDetailsData);
+
+        // 5. Panchakarma
+        if (caseStudy.panchakarmaDetails) {
+          createPanchakarmaTable('PANCHAKARMA TREATMENT', caseStudy.panchakarmaDetails);
         }
 
         yPosition += 10;

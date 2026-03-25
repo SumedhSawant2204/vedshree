@@ -133,11 +133,10 @@ export default function DoctorDashboardClient() {
                     <td className="px-4 py-3 text-sm text-emerald-100">{patient.regnNo}</td>
                     <td className="px-4 py-3 text-sm text-emerald-100">{patient.name}</td>
                     <td className="px-4 py-3 text-sm text-emerald-100">
-                      <span className={`px-2 py-1 rounded-full text-xs ${
-                        patient.type === "GENERAL" 
-                          ? "bg-emerald-500/20 text-emerald-300" 
-                          : "bg-teal-500/20 text-teal-300"
-                      }`}>
+                      <span className={`px-2 py-1 rounded-full text-xs ${patient.type === "GENERAL"
+                        ? "bg-emerald-500/20 text-emerald-300"
+                        : "bg-teal-500/20 text-teal-300"
+                        }`}>
                         {patient.type}
                       </span>
                     </td>
@@ -150,8 +149,14 @@ export default function DoctorDashboardClient() {
                         >
                           Case Study
                         </Link>
+                        <Link
+                          href={`/doctor/patients/${patient.id}/follow-up`}
+                          className="px-3 py-1 rounded-md bg-teal-500/20 text-teal-300 hover:bg-teal-500/30 transition-colors text-xs"
+                        >
+                          Follow Up
+                        </Link>
                         <div className="relative dropdown-container">
-                          <button 
+                          <button
                             onClick={() => toggleDropdown(patient.id)}
                             className="p-1 hover:bg-emerald-500/20 rounded transition-colors"
                           >

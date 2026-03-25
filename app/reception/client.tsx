@@ -1,0 +1,171 @@
+"use client";
+
+import { useState, useEffect } from 'react';
+import { Calendar, RefreshCw, Search, Phone, User, Clock, Activity, AlertCircle } from 'lucide-react';
+
+interface Appointment {
+    id: string;
+    name: string;
+    mobile: string;
+    email: string | null;
+    age: number | null;
+    gender: string | null;
+    illness: string;
+    type: string;
+    status: string;
+    createdAt: string;
+}
+
+export default function ReceptionClient({ user }: { user: any }) {
+    const [appointments, setAppointments] = useState<Appointment[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+    const [searchTerm, setSearchTerm] = useState('');
+
+    const fetchAppointments = async () => {
+        setLoading(true);
+        setError('');
+        try {
+            const res = await fetch('/api/appointments');
+            if (!res.ok) throw new Error('Failed to fetch appointments');
+            const data = await res.json();
+            setAppointments(data);
+        } catch (err) {
+            setError('Could not load appointments. Please try again.');
+            console.error(err);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchAppointments();
+    }, []);
+
+    const filteredAppointments = appointments.filter(app =>
+        app.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        app.mobile.includes(searchTerm)
+    );
+
+    return (
+        <div className="mx-auto max-w-7xl">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                <div>
+                    <h1 className="text-3xl font-bold flex items-center gap-2">
+                        <User className="w-8 h-8 text-emerald-400" />
+                        Welcome, {user.name}
+                    </h1>
+                    <p className="text-emerald-200/80 mt-1">Reception Dashboard</p>
+                </div>
+
+                <div className="flex items-center gap-3">
+                    <div className="relative">
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-400/50" />
+                        <input
+                            type="text"
+                            placeholder="Search patients..."
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                            className="h-10 pl-10 pr-4 rounded-lg bg-white/10 border border-emerald-500/20 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm w-64 text-emerald-100 placeholder:text-emerald-500/50"
+                        />
+                    </div>
+                    <button
+                        onClick={fetchAppointments}
+                        className="h-10 w-10 flex items-center justify-center rounded-lg bg-emerald-500/20 border border-emerald-500/30 hover:bg-emerald-500/30 transition-colors"
+                        title="Refresh List"
+                    >
+                        <RefreshCw className={`w-4 h-4 text-emerald-400 ${loading ? 'animate-spin' : ''}`} />
+                    </button>
+                </div>
+            </div>
+
+            <div className="rounded-xl border border-emerald-400/20 bg-black/20 backdrop-blur-sm overflow-hidden">
+                <div className="p-4 border-b border-emerald-500/20 bg-emerald-900/20 flex items-center justify-between">
+                    <h2 className="font-semibold text-emerald-100 flex items-center gap-2">
+                        <Calendar className="w-5 h-5 text-emerald-400" />
+                        Appointment Requests
+                    </h2>
+                    <span className="text-xs font-medium px-2 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                        {filteredAppointments.length} Found
+                    </span>
+                </div>
+
+                {error && (
+                    <div className="p-8 text-center text-red-300 flex flex-col items-center gap-2">
+                        <AlertCircle className="w-8 h-8" />
+                        <p>{error}</p>
+                        <button onClick={fetchAppointments} className="text-sm underline hover:text-red-200">Try Again</button>
+                    </div>
+                )}
+
+                {!loading && !error && filteredAppointments.length === 0 && (
+                    <div className="p-12 text-center text-emerald-200/50">
+                        <p className="text-lg">No appointments found</p>
+                        <p className="text-sm">New appointment requests will appear here</p>
+                    </div>
+                )}
+
+                {!loading && !error && filteredAppointments.length > 0 && (
+                    <div className="overflow-x-auto">
+                        <table className="w-full text-left text-sm">
+                            <thead className="bg-emerald-900/30 text-emerald-200 font-medium">
+                                <tr>
+                                    <th className="p-4">Patient Details</th>
+                                    <th className="p-4">Contact</th>
+                                    <th className="p-4">Type & Illness</th>
+                                    <th className="p-4">Date</th>
+                                    <th className="p-4">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-emerald-500/10">
+                                {filteredAppointments.map((app) => (
+                                    <tr key={app.id} className="hover:bg-emerald-500/5 transition-colors">
+                                        <td className="p-4">
+                                            <div className="font-medium text-emerald-50">{app.name}</div>
+                                            <div className="text-xs text-emerald-400/70">
+                                                {app.gender}, {app.age} yrs
+                                            </div>
+                                        </td>
+                                        <td className="p-4">
+                                            <div className="flex items-center gap-2 text-emerald-100">
+                                                <Phone className="w-3 h-3 text-emerald-500" />
+                                                {app.mobile}
+                                            </div>
+                                            {app.email && <div className="text-xs text-emerald-400/60 ml-5">{app.email}</div>}
+                                        </td>
+                                        <td className="p-4">
+                                            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 mb-1">
+                                                {app.type}
+                                            </div>
+                                            <div className="text-emerald-200/80 truncate max-w-xs" title={app.illness}>
+                                                {app.illness}
+                                            </div>
+                                        </td>
+                                        <td className="p-4">
+                                            <div className="flex items-center gap-2 text-emerald-100">
+                                                <Clock className="w-3 h-3 text-emerald-500" />
+                                                {new Date(app.createdAt).toLocaleDateString()}
+                                            </div>
+                                            <div className="text-xs text-emerald-400/60 ml-5">
+                                                {new Date(app.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                            </div>
+                                        </td>
+                                        <td className="p-4">
+                                            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border ${app.status === 'PENDING' ? 'bg-yellow-500/10 text-yellow-300 border-yellow-500/20' :
+                                                    app.status === 'CONFIRMED' ? 'bg-green-500/10 text-green-300 border-green-500/20' :
+                                                        'bg-red-500/10 text-red-300 border-red-500/20'
+                                                }`}>
+                                                <Activity className="w-3 h-3" />
+                                                {app.status}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
+            </div>
+        </div>
+    );
+}

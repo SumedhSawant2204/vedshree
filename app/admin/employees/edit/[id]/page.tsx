@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, use } from 'react';
 import { useRouter } from 'next/navigation';
 import AdminMenuBar from "@/components/AdminMenuBar";
 import { 
@@ -27,7 +27,8 @@ interface Employee {
   userId: string | null;
 }
 
-export default function EditEmployee({ params }: { params: { id: string } }) {
+export default function EditEmployee({ params }: { params: Promise<{ id: string }> }) {
+  const resolvedParams = use(params);
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -45,11 +46,11 @@ export default function EditEmployee({ params }: { params: { id: string } }) {
 
   useEffect(() => {
     fetchEmployee();
-  }, [params.id]);
+  }, [resolvedParams.id]);
 
   const fetchEmployee = async () => {
     try {
-      const response = await fetch(`/api/employees/${params.id}`);
+      const response = await fetch(`/api/employees/${resolvedParams.id}`);
       if (response.ok) {
         const employee: Employee = await response.json();
         setFormData({
@@ -89,7 +90,7 @@ export default function EditEmployee({ params }: { params: { id: string } }) {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch(`/api/employees/${params.id}`, {
+      const response = await fetch(`/api/employees/${resolvedParams.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

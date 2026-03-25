@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, use } from 'react';
 import { useRouter } from 'next/navigation';
 import AdminMenuBar from "@/components/AdminMenuBar";
 import { 
@@ -38,7 +38,8 @@ interface User {
   } | null;
 }
 
-export default function EditUser({ params }: { params: { id: string } }) {
+export default function EditUser({ params }: { params: Promise<{ id: string }> }) {
+  const resolvedParams = use(params);
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -62,11 +63,11 @@ export default function EditUser({ params }: { params: { id: string } }) {
 
   useEffect(() => {
     fetchUser();
-  }, [params.id]);
+  }, [resolvedParams.id]);
 
   const fetchUser = async () => {
     try {
-      const response = await fetch(`/api/users/${params.id}`);
+      const response = await fetch(`/api/users/${resolvedParams.id}`);
       if (response.ok) {
         const user: User = await response.json();
         setUserData(user);
@@ -113,7 +114,7 @@ export default function EditUser({ params }: { params: { id: string } }) {
 
     try {
       // Update user data
-      const userResponse = await fetch(`/api/users/${params.id}`, {
+      const userResponse = await fetch(`/api/users/${resolvedParams.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -148,7 +149,7 @@ export default function EditUser({ params }: { params: { id: string } }) {
             phone: formData.employeePhone || null,
             email: formData.employeeEmail || null,
             salaryBase: parseFloat(formData.salaryBase) || 0,
-            userId: params.id,
+            userId: resolvedParams.id,
           }),
         });
 
@@ -173,7 +174,7 @@ export default function EditUser({ params }: { params: { id: string } }) {
             phone: formData.employeePhone || null,
             email: formData.employeeEmail || null,
             salaryBase: parseFloat(formData.salaryBase) || 0,
-            userId: params.id,
+            userId: resolvedParams.id,
           }),
         });
 
