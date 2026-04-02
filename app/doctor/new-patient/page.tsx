@@ -133,14 +133,14 @@ export default function NewPatientPage() {
     <div className="min-h-screen bg-gradient-to-br from-emerald-950 via-teal-900 to-green-950 text-white">
       <MenuBar userName="Doctor" />
       
-      <main className="pt-8 px-6">
-        <div className="mx-auto max-w-5xl">
+      <main className="pt-8 px-4 sm:px-6 md:px-8">
+        <div className="mx-auto max-w-5xl animate-fade-in-up">
           <div className="mb-4">
             <Link href="/doctor" className="inline-flex items-center text-emerald-200 hover:text-emerald-100 transition-colors">
               ← Back to Dashboard
             </Link>
           </div>
-          <div className="rounded-2xl border border-emerald-400/20 bg-white/[0.04] backdrop-blur-sm p-6 md:p-8">
+          <div className="rounded-2xl border border-emerald-400/20 bg-white/[0.04] backdrop-blur-sm p-5 sm:p-6 md:p-8 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
             <h1 className="text-2xl font-bold">New Patient</h1>
             <p className="mt-2 text-emerald-100/80 text-sm">Fill patient details as per clinical intake.</p>
 

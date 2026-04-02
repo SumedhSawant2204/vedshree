@@ -106,63 +106,103 @@ export default function ReceptionClient({ user }: { user: any }) {
                 )}
 
                 {!loading && !error && filteredAppointments.length > 0 && (
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left text-sm">
-                            <thead className="bg-emerald-900/30 text-emerald-200 font-medium">
-                                <tr>
-                                    <th className="p-4">Patient Details</th>
-                                    <th className="p-4">Contact</th>
-                                    <th className="p-4">Type & Illness</th>
-                                    <th className="p-4">Date</th>
-                                    <th className="p-4">Status</th>
-                                </tr>
-                            </thead>
-                            <tbody className="divide-y divide-emerald-500/10">
-                                {filteredAppointments.map((app) => (
-                                    <tr key={app.id} className="hover:bg-emerald-500/5 transition-colors">
-                                        <td className="p-4">
-                                            <div className="font-medium text-emerald-50">{app.name}</div>
-                                            <div className="text-xs text-emerald-400/70">
-                                                {app.gender}, {app.age} yrs
-                                            </div>
-                                        </td>
-                                        <td className="p-4">
-                                            <div className="flex items-center gap-2 text-emerald-100">
-                                                <Phone className="w-3 h-3 text-emerald-500" />
-                                                {app.mobile}
-                                            </div>
-                                            {app.email && <div className="text-xs text-emerald-400/60 ml-5">{app.email}</div>}
-                                        </td>
-                                        <td className="p-4">
-                                            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 mb-1">
-                                                {app.type}
-                                            </div>
-                                            <div className="text-emerald-200/80 truncate max-w-xs" title={app.illness}>
-                                                {app.illness}
-                                            </div>
-                                        </td>
-                                        <td className="p-4">
-                                            <div className="flex items-center gap-2 text-emerald-100">
-                                                <Clock className="w-3 h-3 text-emerald-500" />
-                                                {new Date(app.createdAt).toLocaleDateString()}
-                                            </div>
-                                            <div className="text-xs text-emerald-400/60 ml-5">
-                                                {new Date(app.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                                            </div>
-                                        </td>
-                                        <td className="p-4">
-                                            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border ${app.status === 'PENDING' ? 'bg-yellow-500/10 text-yellow-300 border-yellow-500/20' :
-                                                    app.status === 'CONFIRMED' ? 'bg-green-500/10 text-green-300 border-green-500/20' :
-                                                        'bg-red-500/10 text-red-300 border-red-500/20'
-                                                }`}>
-                                                <Activity className="w-3 h-3" />
-                                                {app.status}
-                                            </span>
-                                        </td>
+                    <div className="p-4 md:p-0">
+                        {/* Mobile View: Cards */}
+                        <div className="md:hidden grid gap-4 animate-fade-in-up">
+                            {filteredAppointments.map((app, idx) => (
+                                <div key={app.id} className="bg-emerald-950/40 border border-emerald-500/20 rounded-xl p-4 flex flex-col gap-3 shadow-sm" style={{ animationDelay: `${idx * 0.05}s` }}>
+                                    <div className="flex justify-between items-start">
+                                        <div>
+                                            <div className="font-bold text-emerald-50 text-base">{app.name}</div>
+                                            <div className="text-xs text-emerald-400/80 mt-0.5">{app.gender}, {app.age} yrs</div>
+                                        </div>
+                                        <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border ${app.status === 'PENDING' ? 'bg-yellow-500/10 text-yellow-300 border-yellow-500/20' :
+                                                app.status === 'CONFIRMED' ? 'bg-green-500/10 text-green-300 border-green-500/20' :
+                                                    'bg-red-500/10 text-red-300 border-red-500/20'
+                                            }`}>
+                                            <Activity className="w-3 h-3" />
+                                            {app.status}
+                                        </span>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-2 text-sm">
+                                        <div className="flex items-center gap-2 text-emerald-100/90">
+                                            <Phone className="w-3.5 h-3.5 text-emerald-500" />
+                                            {app.mobile}
+                                        </div>
+                                        <div className="flex items-center gap-2 text-emerald-100/90">
+                                            <Clock className="w-3.5 h-3.5 text-emerald-500" />
+                                            {new Date(app.createdAt).toLocaleDateString()}
+                                        </div>
+                                    </div>
+                                    <div className="pt-2 border-t border-emerald-500/10">
+                                        <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 mb-1.5">
+                                            {app.type}
+                                        </div>
+                                        <p className="text-emerald-200/90 text-sm line-clamp-2" title={app.illness}>{app.illness}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* Desktop View: Table */}
+                        <div className="hidden md:block overflow-x-auto animate-fade-in">
+                            <table className="w-full text-left text-sm whitespace-nowrap">
+                                <thead className="bg-emerald-900/40 text-emerald-200 font-semibold text-xs uppercase tracking-wider">
+                                    <tr>
+                                        <th className="p-4 rounded-tl-lg">Patient Details</th>
+                                        <th className="p-4">Contact</th>
+                                        <th className="p-4">Type & Illness</th>
+                                        <th className="p-4">Date</th>
+                                        <th className="p-4 rounded-tr-lg">Status</th>
                                     </tr>
-                                ))}
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody className="divide-y divide-emerald-500/10 relative">
+                                    {filteredAppointments.map((app, idx) => (
+                                        <tr key={app.id} className="hover:bg-emerald-500/10 transition-colors animate-fade-in-up" style={{ animationDelay: `${idx * 0.05}s` }}>
+                                            <td className="p-4">
+                                                <div className="font-semibold text-emerald-50">{app.name}</div>
+                                                <div className="text-xs text-emerald-400/80 mt-0.5">
+                                                    {app.gender}, {app.age} yrs
+                                                </div>
+                                            </td>
+                                            <td className="p-4">
+                                                <div className="flex items-center gap-2 text-emerald-100">
+                                                    <Phone className="w-3.5 h-3.5 text-emerald-500" />
+                                                    {app.mobile}
+                                                </div>
+                                                {app.email && <div className="text-xs text-emerald-400/60 ml-5 mt-0.5">{app.email}</div>}
+                                            </td>
+                                            <td className="p-4 max-w-xs xl:max-w-md w-full">
+                                                <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 mb-1">
+                                                    {app.type}
+                                                </div>
+                                                <div className="text-emerald-200/90 truncate text-xs" title={app.illness}>
+                                                    {app.illness}
+                                                </div>
+                                            </td>
+                                            <td className="p-4">
+                                                <div className="flex items-center gap-2 text-emerald-100">
+                                                    <Clock className="w-3.5 h-3.5 text-emerald-500" />
+                                                    {new Date(app.createdAt).toLocaleDateString()}
+                                                </div>
+                                                <div className="text-xs text-emerald-400/60 ml-5 mt-0.5">
+                                                    {new Date(app.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                                </div>
+                                            </td>
+                                            <td className="p-4">
+                                                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase border ${app.status === 'PENDING' ? 'bg-yellow-500/10 text-yellow-400 border-yellow-500/30' :
+                                                        app.status === 'CONFIRMED' ? 'bg-green-500/10 text-green-400 border-green-500/30' :
+                                                            'bg-red-500/10 text-red-400 border-red-500/30'
+                                                    }`}>
+                                                    <Activity className="w-3 h-3" />
+                                                    {app.status}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 )}
             </div>

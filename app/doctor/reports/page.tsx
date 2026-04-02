@@ -605,12 +605,12 @@ export default function ReportsPage() {
     <div className="min-h-screen bg-[var(--background)] text-[var(--text-primary)]">
       <MenuBar userName="Doctor" />
 
-      <main className="p-8">
+      <main className="p-4 sm:p-6 md:p-8 animate-fade-in-up">
         <div className="mx-auto max-w-7xl">
           {/* Header */}
-          <div className="flex items-center justify-between mb-8">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
-              <h1 className="text-4xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Patient Reports</h1>
+              <h1 className="text-3xl md:text-4xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Patient Reports</h1>
               <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>Generate reports for patient consultations and treatments</p>
             </div>
             <button
@@ -623,21 +623,21 @@ export default function ReportsPage() {
           </div>
 
           {/* Search & Filter */}
-          <div className="backdrop-blur-sm rounded-xl border p-6 mb-8" style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)' }}>
+          <div className="backdrop-blur-sm rounded-xl border p-5 sm:p-6 mb-8" style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)' }}>
             <h2 className="text-lg font-semibold mb-4" style={{ color: 'var(--text-primary)' }}>Search & Filter</h2>
-            <div className="flex gap-4">
+            <div className="flex flex-col md:flex-row gap-4">
               <div className="flex-1 relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
                 <input
                   type="text"
-                  placeholder="Search by name, registration number, contact, or complaints..."
+                  placeholder="Search by name, reg number, contact..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="w-full pl-10 pr-4 py-3 border rounded-lg focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
                   style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}
                 />
               </div>
-              <button className="px-6 py-3 border rounded-lg hover:bg-gray-700/50 transition-colors flex items-center gap-2" style={{ borderColor: 'var(--border-color)' }}>
+              <button className="px-6 py-3 border rounded-lg hover:bg-gray-700/50 transition-colors flex items-center justify-center gap-2" style={{ borderColor: 'var(--border-color)' }}>
                 <Filter className="w-5 h-5" />
                 Filter
               </button>
@@ -646,11 +646,11 @@ export default function ReportsPage() {
 
           {/* Patient Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredPatients.map((patient) => (
+            {filteredPatients.map((patient, index) => (
               <div
                 key={patient.id}
-                className="backdrop-blur-sm rounded-xl border p-6 hover:shadow-lg transition-all duration-200"
-                style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)' }}
+                className="backdrop-blur-sm rounded-xl border p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 animate-fade-in-up"
+                style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)', animationDelay: `${index * 0.05}s` }}
               >
                 {/* Patient Header */}
                 <div className="flex items-center gap-4 mb-4">

@@ -74,8 +74,8 @@ export default function FollowUpPage() {
                 </nav>
             </header>
 
-            <main className="pt-28 px-6 pb-20">
-                <div className="mx-auto max-w-2xl animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <main className="pt-28 px-4 sm:px-6 md:px-8 pb-20">
+                <div className="mx-auto max-w-2xl animate-fade-in-up">
 
                     <div className="mb-8">
                         <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-200 to-teal-400 mb-2">

@@ -251,13 +251,13 @@ export default function CaseStudyFormPage() {
         </nav>
       </header>
 
-      <main className="pt-24 px-6 pb-16">
-        <div className="mx-auto max-w-5xl">
+      <main className="pt-24 px-4 sm:px-6 md:px-8 pb-16">
+        <div className="mx-auto max-w-5xl animate-fade-in-up">
           <div className="mb-6">
             <Link href="/doctor" className="text-emerald-300 hover:underline">← Back to dashboard</Link>
           </div>
 
-          <div className="bg-emerald-900/30 border border-emerald-400/20 rounded-xl p-6">
+          <div className="bg-emerald-900/30 border border-emerald-400/20 rounded-xl p-5 sm:p-6 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
             <h1 className="text-2xl font-semibold mb-1">Patient Case Study</h1>
             <p className="text-emerald-200/80 mb-6">Fill the comprehensive intake and clinical details.</p>
 

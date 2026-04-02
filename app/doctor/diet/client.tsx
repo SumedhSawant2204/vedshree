@@ -124,8 +124,8 @@ export default function DietClient({ userName }: { userName?: string }) {
                 </div>
             </div>
 
-            <div className="mx-auto max-w-7xl px-6 pt-6">
-                <div className="flex flex-col md:flex-row gap-4 justify-between items-center mb-8">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-6">
+                <div className="flex flex-col md:flex-row gap-4 justify-between items-center mb-8 animate-fade-in-up">
                     <h1 className="text-3xl font-bold bg-gradient-to-r from-emerald-200 to-teal-200 bg-clip-text text-transparent">
                         {language === 'mr' ? 'आहार मार्गदर्शक' : 'Dietary Guidelines'}
                     </h1>
@@ -177,8 +177,8 @@ export default function DietClient({ userName }: { userName?: string }) {
             {loading ? (
                 <div className="text-center py-20 text-emerald-400/60">Loading diets...</div>
             ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-20 px-6 max-w-7xl mx-auto">
-                    {filtered.map(diet => {
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-20 px-4 sm:px-6 max-w-7xl mx-auto">
+                    {filtered.map((diet, index) => {
                         const displayTitle = language === 'mr' ? (diet.titleMr || diet.title) : diet.title;
                         const displayType = language === 'mr' ? (diet.typeMr || diet.type) : diet.type;
 
@@ -186,7 +186,8 @@ export default function DietClient({ userName }: { userName?: string }) {
                             <div
                                 key={diet.id}
                                 onClick={() => setSelectedDiet(diet)}
-                                className="group relative bg-white/5 hover:bg-white/10 border border-emerald-500/20 rounded-2xl p-6 cursor-pointer transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-emerald-900/20"
+                                className="group relative bg-white/5 hover:bg-white/10 border border-emerald-500/20 rounded-2xl p-6 cursor-pointer transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-emerald-900/20 animate-fade-in-up"
+                                style={{ animationDelay: `${index * 0.05}s` }}
                             >
                                 <div className="flex justify-between items-start mb-2">
                                     <span className={`text-xs px-2 py-1 rounded-full border ${diet.type === 'WHOLESOME' || diet.typeMr === 'पथ्य' ? 'border-green-500/30 text-green-300 bg-green-500/10' :

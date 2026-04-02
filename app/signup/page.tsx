@@ -52,71 +52,77 @@ export default function SignUpPage() {
         </nav>
       </header>
 
-      <main className="pt-24 px-6">
-        <div className="mx-auto max-w-xl">
-          <div className="rounded-2xl border border-emerald-400/20 bg-white/[0.04] backdrop-blur-sm p-6 md:p-8">
-            <h1 className="text-2xl font-bold">Create your account</h1>
+      <main className="pt-24 px-4 pb-12 sm:px-6">
+        <div className="mx-auto max-w-2xl w-full animate-fade-in-up">
+          <div className="rounded-2xl border border-emerald-400/20 bg-white/[0.04] backdrop-blur-sm p-6 md:p-10 shadow-2xl shadow-emerald-900/20">
+            <h1 className="text-3xl font-bold bg-gradient-to-r from-emerald-200 to-teal-200 bg-clip-text text-transparent">Create your account</h1>
             <p className="mt-2 text-emerald-100/80 text-sm">Manage your clinic with Vedshree ERP.</p>
 
-            <form onSubmit={handleSubmit} className="mt-6 grid gap-4">
-              <div className="grid gap-2">
-                <label htmlFor="name" className="text-sm text-emerald-100/90">Full name</label>
-                <input
-                  id="name"
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="h-11 rounded-md bg-black/30 border border-emerald-400/20 px-3 outline-none focus:border-emerald-400"
-                  placeholder="Dr. A. Sharma"
-                />
+            <form onSubmit={handleSubmit} className="mt-8 grid gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid gap-2 group">
+                  <label htmlFor="name" className="text-sm font-medium text-emerald-100/90 group-focus-within:text-emerald-300 transition-colors">Full name</label>
+                  <input
+                    id="name"
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="h-12 w-full rounded-lg bg-black/40 border border-emerald-500/30 px-4 text-emerald-100 placeholder:text-emerald-500/50 outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition-all"
+                    placeholder="Dr. A. Sharma"
+                  />
+                </div>
+                <div className="grid gap-2 group">
+                  <label htmlFor="email" className="text-sm font-medium text-emerald-100/90 group-focus-within:text-emerald-300 transition-colors">Email</label>
+                  <input
+                    id="email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="h-12 w-full rounded-lg bg-black/40 border border-emerald-500/30 px-4 text-emerald-100 placeholder:text-emerald-500/50 outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition-all"
+                    placeholder="you@clinic.com"
+                  />
+                </div>
               </div>
-              <div className="grid gap-2">
-                <label htmlFor="email" className="text-sm text-emerald-100/90">Email</label>
-                <input
-                  id="email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="h-11 rounded-md bg-black/30 border border-emerald-400/20 px-3 outline-none focus:border-emerald-400"
-                  placeholder="you@clinic.com"
-                />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid gap-2 group">
+                  <label htmlFor="phone" className="text-sm font-medium text-emerald-100/90 group-focus-within:text-emerald-300 transition-colors">Phone (optional)</label>
+                  <input
+                    id="phone"
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    className="h-12 w-full rounded-lg bg-black/40 border border-emerald-500/30 px-4 text-emerald-100 placeholder:text-emerald-500/50 outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition-all"
+                    placeholder="+91 9XXXXXXXXX"
+                  />
+                </div>
+                <div className="grid gap-2 group">
+                  <label htmlFor="role" className="text-sm font-medium text-emerald-100/90 group-focus-within:text-emerald-300 transition-colors">Role</label>
+                  <select
+                    id="role"
+                    value={role}
+                    onChange={(e) => setRole(e.target.value as RoleOption)}
+                    className="h-12 w-full rounded-lg bg-black/40 border border-emerald-500/30 px-4 text-emerald-100 outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition-all appearance-none cursor-pointer"
+                  >
+                    <option className="bg-emerald-950" value="RECEPTION">Reception</option>
+                    <option className="bg-emerald-950" value="EMPLOYEE">Employee / Doctor</option>
+                    <option className="bg-emerald-950" value="PATIENT">Patient</option>
+                    <option className="bg-emerald-950" value="ADMIN">Admin</option>
+                  </select>
+                </div>
               </div>
-              <div className="grid gap-2">
-                <label htmlFor="phone" className="text-sm text-emerald-100/90">Phone (optional)</label>
-                <input
-                  id="phone"
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  className="h-11 rounded-md bg-black/30 border border-emerald-400/20 px-3 outline-none focus:border-emerald-400"
-                  placeholder="+91 9XXXXXXXXX"
-                />
-              </div>
-              <div className="grid gap-2">
-                <label htmlFor="role" className="text-sm text-emerald-100/90">Role</label>
-                <select
-                  id="role"
-                  value={role}
-                  onChange={(e) => setRole(e.target.value as RoleOption)}
-                  className="h-11 rounded-md bg-black/30 border border-emerald-400/20 px-3 outline-none focus:border-emerald-400"
-                >
-                  <option value="RECEPTION">Reception</option>
-                  <option value="EMPLOYEE">Employee / Doctor</option>
-                  <option value="PATIENT">Patient</option>
-                  <option value="ADMIN">Admin</option>
-                </select>
-              </div>
-              <div className="grid gap-2">
-                <label htmlFor="password" className="text-sm text-emerald-100/90">Password</label>
+
+              <div className="grid gap-2 group">
+                <label htmlFor="password" className="text-sm font-medium text-emerald-100/90 group-focus-within:text-emerald-300 transition-colors">Password</label>
                 <input
                   id="password"
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="h-11 rounded-md bg-black/30 border border-emerald-400/20 px-3 outline-none focus:border-emerald-400"
+                  className="h-12 w-full rounded-lg bg-black/40 border border-emerald-500/30 px-4 text-emerald-100 placeholder:text-emerald-500/50 outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition-all"
                   placeholder="••••••••"
                 />
               </div>
@@ -124,22 +130,22 @@ export default function SignUpPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-2 h-11 rounded-md bg-gradient-to-r from-emerald-500 via-teal-500 to-green-500 text-emerald-950 font-medium hover:brightness-110 disabled:opacity-60"
+                className="mt-4 h-12 w-full rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-green-500 text-emerald-950 font-bold hover:shadow-lg hover:shadow-emerald-500/40 hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none"
               >
-                {loading ? "Creating..." : "Create account"}
+                {loading ? "Creating account..." : "Create account"}
               </button>
 
               {message && (
-                <div className="text-emerald-300 text-sm">{message}</div>
+                <div className="text-emerald-300 text-sm bg-emerald-500/10 border border-emerald-500/20 p-4 rounded-lg animate-fade-in text-center">{message}</div>
               )}
               {error && (
-                <div className="text-red-300 text-sm">{error}</div>
+                <div className="text-red-300 text-sm bg-red-500/10 border border-red-500/20 p-4 rounded-lg animate-fade-in text-center">{error}</div>
               )}
             </form>
 
-            <p className="mt-6 text-sm text-emerald-100/70">
+            <p className="mt-8 text-center text-sm text-emerald-100/70">
               Already have an account? {" "}
-              <Link href="/login" className="text-emerald-300 hover:text-emerald-200 underline">Log in</Link>
+              <Link href="/login" className="text-emerald-300 hover:text-emerald-200 font-medium underline transition-colors">Log in</Link>
             </p>
           </div>
         </div>

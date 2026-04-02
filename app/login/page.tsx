@@ -51,34 +51,34 @@ export default function LoginPage() {
         </nav>
       </header>
 
-      <main className="pt-24 px-6">
-        <div className="mx-auto max-w-xl">
-          <div className="rounded-2xl border border-emerald-400/20 bg-white/[0.04] backdrop-blur-sm p-6 md:p-8">
-            <h1 className="text-2xl font-bold">Welcome back</h1>
+      <main className="pt-24 px-6 pb-12">
+        <div className="mx-auto max-w-md w-full animate-fade-in-up">
+          <div className="rounded-2xl border border-emerald-400/20 bg-white/[0.04] backdrop-blur-sm p-6 md:p-8 shadow-2xl shadow-emerald-900/20">
+            <h1 className="text-3xl font-bold bg-gradient-to-r from-emerald-200 to-teal-200 bg-clip-text text-transparent">Welcome back</h1>
             <p className="mt-2 text-emerald-100/80 text-sm">Log in to continue to Vedshree ERP.</p>
 
-            <form onSubmit={handleSubmit} className="mt-6 grid gap-4">
-              <div className="grid gap-2">
-                <label htmlFor="email" className="text-sm text-emerald-100/90">Email</label>
+            <form onSubmit={handleSubmit} className="mt-8 grid gap-5">
+              <div className="grid gap-2 group">
+                <label htmlFor="email" className="text-sm text-emerald-100/90 group-focus-within:text-emerald-300 transition-colors">Email</label>
                 <input
                   id="email"
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="h-11 rounded-md bg-black/30 border border-emerald-400/20 px-3 outline-none focus:border-emerald-400"
+                  className="h-12 w-full rounded-lg bg-black/40 border border-emerald-500/30 px-4 text-emerald-100 placeholder:text-emerald-500/50 outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition-all"
                   placeholder="you@clinic.com"
                 />
               </div>
-              <div className="grid gap-2">
-                <label htmlFor="password" className="text-sm text-emerald-100/90">Password</label>
+              <div className="grid gap-2 group">
+                <label htmlFor="password" className="text-sm text-emerald-100/90 group-focus-within:text-emerald-300 transition-colors">Password</label>
                 <input
                   id="password"
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="h-11 rounded-md bg-black/30 border border-emerald-400/20 px-3 outline-none focus:border-emerald-400"
+                  className="h-12 w-full rounded-lg bg-black/40 border border-emerald-500/30 px-4 text-emerald-100 placeholder:text-emerald-500/50 outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition-all"
                   placeholder="••••••••"
                 />
               </div>
@@ -86,19 +86,19 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-2 h-11 rounded-md bg-gradient-to-r from-emerald-500 via-teal-500 to-green-500 text-emerald-950 font-medium hover:brightness-110 disabled:opacity-60"
+                className="mt-4 h-12 w-full rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-green-500 text-emerald-950 font-bold hover:shadow-lg hover:shadow-emerald-500/40 hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none"
               >
                 {loading ? "Signing in..." : "Sign in"}
               </button>
 
               {error && (
-                <div className="text-red-300 text-sm">{error}</div>
+                <div className="text-red-300 text-sm bg-red-500/10 p-3 rounded-lg border border-red-500/20 animate-fade-in text-center">{error}</div>
               )}
             </form>
 
-            <p className="mt-6 text-sm text-emerald-100/70">
+            <p className="mt-8 text-center text-sm text-emerald-100/70">
               New to Vedshree? {" "}
-              <Link href="/signup" className="text-emerald-300 hover:text-emerald-200 underline">Create an account</Link>
+              <Link href="/signup" className="text-emerald-300 hover:text-emerald-200 font-medium underline transition-colors">Create an account</Link>
             </p>
           </div>
         </div>

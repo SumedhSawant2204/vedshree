@@ -52,8 +52,8 @@ export default function TreatmentClient({ userName }: { userName?: string }) {
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-emerald-950 via-teal-900 to-green-950 text-white">
-            <div className="mx-auto max-w-7xl px-6 pt-6">
-                <div className="flex flex-col md:flex-row gap-4 justify-between items-center mb-8">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-6">
+                <div className="flex flex-col md:flex-row gap-4 justify-between items-center mb-8 animate-fade-in-up">
                     <h1 className="text-3xl font-bold bg-gradient-to-r from-emerald-200 to-teal-200 bg-clip-text text-transparent">
                         Treatments & Procedures
                     </h1>
@@ -93,10 +93,11 @@ export default function TreatmentClient({ userName }: { userName?: string }) {
                     <div className="text-center py-20 text-emerald-400/60">Loading treatments...</div>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-20">
-                        {filtered.map(t => (
+                        {filtered.map((t, index) => (
                             <div
                                 key={t.id}
-                                className="group relative bg-white/5 hover:bg-white/10 border border-emerald-500/20 rounded-2xl p-6 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-emerald-900/20 flex flex-col"
+                                className="group relative bg-white/5 hover:bg-white/10 border border-emerald-500/20 rounded-2xl p-6 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-emerald-900/20 flex flex-col animate-fade-in-up"
+                                style={{ animationDelay: `${index * 0.05}s` }}
                             >
                                 <div className="flex justify-between items-start mb-3">
                                     <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-300">

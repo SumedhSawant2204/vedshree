@@ -1,15 +1,35 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import { Leaf, Activity, Heart, Sparkles, Shield, TrendingUp, Users, Calendar, Package, CreditCard, Bell, UserCheck } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Leaf, Activity, Heart, Sparkles, Shield, TrendingUp, Users, Calendar, Package, CreditCard, Bell, UserCheck, Menu, X } from 'lucide-react';
 
 export default function LandingPage() {
   const [scrollY, setScrollY] = useState(0);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const featuresRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-fade-in-up');
+          entry.target.classList.remove('opacity-0', 'translate-y-8');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+      observer.observe(el);
+    });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      observer.disconnect();
+    };
   }, []);
 
   const [isAppointmentOpen, setIsAppointmentOpen] = useState(false);
@@ -106,10 +126,10 @@ export default function LandingPage() {
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-400 group-hover:w-full transition-all duration-300" />
             </button>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-3">
             <a
               href="/login"
-              className="px-5 h-10 rounded-lg border border-emerald-400/30 text-emerald-100 hover:border-emerald-400 hover:bg-emerald-400/10 transition-all text-sm flex items-center"
+              className="px-5 h-10 rounded-lg border border-emerald-400/30 text-emerald-100 hover:border-emerald-400 hover:bg-emerald-400/10 hover:-translate-y-0.5 transition-all text-sm flex items-center"
             >
               Log in
             </a>
@@ -120,7 +140,40 @@ export default function LandingPage() {
               Sign up
             </a>
           </div>
+          
+          <button 
+            className="md:hidden p-2 text-emerald-100 hover:text-emerald-400 focus:outline-none transition-colors"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </nav>
+        
+        {/* Mobile Menu */}
+        {isMobileMenuOpen && (
+          <div className="md:hidden absolute top-20 left-0 right-0 bg-emerald-950/95 backdrop-blur-xl border-b border-emerald-500/20 p-6 flex flex-col gap-6 animate-fade-in border-t border-emerald-500/10 shadow-2xl">
+            <div className="flex flex-col gap-4 text-emerald-100/90 text-lg font-medium">
+              <a href="#features" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-emerald-400 transition-colors">Overview</a>
+              <a href="#erp" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-emerald-400 transition-colors">Location</a>
+              <a href="#pricing" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-emerald-400 transition-colors">Treatments</a>
+              <button 
+                onClick={() => { setIsAppointmentOpen(true); setIsMobileMenuOpen(false); }} 
+                className="text-left w-full hover:text-emerald-400 transition-colors"
+              >
+                Book Appointment
+              </button>
+            </div>
+            <div className="h-px bg-emerald-500/20 w-full" />
+            <div className="flex flex-col gap-3">
+              <a href="/login" className="w-full text-center py-3 rounded-xl border border-emerald-400/30 hover:bg-emerald-400/10 transition-colors font-medium">
+                Log in
+              </a>
+              <a href="/signup" className="w-full text-center py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-emerald-950 font-bold shadow-lg shadow-emerald-500/30 transition-all">
+                Sign up
+              </a>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Hero */}
@@ -162,20 +215,20 @@ export default function LandingPage() {
             </div>
 
             {/* Floating Elements */}
-            <div className="mt-20 relative h-64">
-              <div className="absolute top-0 left-1/4 animate-float">
-                <div className="bg-emerald-500/20 backdrop-blur-sm rounded-2xl p-4 border border-emerald-400/30">
-                  <Leaf className="w-8 h-8 text-emerald-300" />
+            <div className="mt-16 md:mt-24 relative h-48 md:h-64">
+              <div className="absolute top-0 left-[10%] md:left-1/4 animate-float">
+                <div className="bg-emerald-500/10 backdrop-blur-md rounded-2xl p-4 border border-emerald-400/30 shadow-lg shadow-emerald-500/20">
+                  <Leaf className="w-6 h-6 md:w-8 md:h-8 text-emerald-300" />
                 </div>
               </div>
-              <div className="absolute top-10 right-1/4 animate-float" style={{ animationDelay: '0.5s' }}>
-                <div className="bg-teal-500/20 backdrop-blur-sm rounded-2xl p-4 border border-teal-400/30">
-                  <Heart className="w-8 h-8 text-teal-300" />
+              <div className="absolute top-10 right-[10%] md:right-1/4 animate-float" style={{ animationDelay: '0.5s' }}>
+                <div className="bg-teal-500/10 backdrop-blur-md rounded-2xl p-4 border border-teal-400/30 shadow-lg shadow-teal-500/20">
+                  <Heart className="w-6 h-6 md:w-8 md:h-8 text-teal-300" />
                 </div>
               </div>
-              <div className="absolute bottom-0 left-1/3 animate-float" style={{ animationDelay: '1s' }}>
-                <div className="bg-green-500/20 backdrop-blur-sm rounded-2xl p-4 border border-green-400/30">
-                  <Sparkles className="w-8 h-8 text-green-300" />
+              <div className="absolute bottom-0 left-1/3 md:left-1/3 animate-float" style={{ animationDelay: '1s' }}>
+                <div className="bg-green-500/10 backdrop-blur-md rounded-2xl p-4 border border-green-400/30 shadow-lg shadow-green-500/20">
+                  <Sparkles className="w-6 h-6 md:w-8 md:h-8 text-green-300" />
                 </div>
               </div>
             </div>
@@ -184,8 +237,8 @@ export default function LandingPage() {
       </section>
 
       {/* Features */}
-      <section id="features" className="mx-auto max-w-7xl px-6 py-20 md:py-32 relative">
-        <div className="text-center mb-16">
+      <section id="features" ref={featuresRef} className="mx-auto max-w-7xl px-6 py-20 md:py-32 relative">
+        <div className="text-center mb-16 reveal-on-scroll opacity-0 translate-y-8 transition-all duration-700">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-emerald-200 to-teal-200 bg-clip-text text-transparent">
             Complete Ayurvedic Practice Management
           </h2>
@@ -240,17 +293,20 @@ export default function LandingPage() {
 
           ].map((feature, idx) => {
             const Icon = feature.icon;
+            // The template literals for color classes can be risky if unused in Tailwind context without safelisting.
+            // But if they are working, we'll keep them or use the explicit colors inside style or just inline them.
+            // For safelisting, it's better to explicitly provide full classes or map them.
             return (
               <div
                 key={feature.title}
-                className="group rounded-2xl border border-emerald-400/20 bg-gradient-to-br from-emerald-900/30 to-teal-900/20 backdrop-blur-sm p-6 hover:border-emerald-400/50 hover:shadow-xl hover:shadow-emerald-500/20 hover:-translate-y-1 transition-all duration-300"
-                style={{ animationDelay: `${idx * 0.1}s` }}
+                className="reveal-on-scroll opacity-0 translate-y-8 group rounded-2xl border border-emerald-400/20 bg-gradient-to-br from-emerald-900/30 to-teal-900/10 backdrop-blur-md p-6 hover:border-emerald-400/60 hover:bg-emerald-900/40 hover:shadow-2xl hover:shadow-emerald-500/20 hover:-translate-y-2 transition-all duration-300"
+                style={{ animationDelay: `${idx * 0.15}s` }}
               >
-                <div className={`inline-flex p-3 rounded-xl bg-${feature.color}-500/20 border border-${feature.color}-400/30 mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                  <Icon className={`w-6 h-6 text-${feature.color}-300`} />
+                <div className={`inline-flex p-3 rounded-xl bg-emerald-500/20 border border-emerald-400/30 mb-4 group-hover:scale-110 group-hover:bg-emerald-400/30 transition-all duration-300`}>
+                  <Icon className={`w-6 h-6 text-emerald-300`} />
                 </div>
                 <h3 className="text-xl font-semibold text-emerald-100 mb-2">{feature.title}</h3>
-                <p className="text-emerald-200/80 text-sm leading-relaxed">{feature.desc}</p>
+                <p className="text-emerald-200/70 text-sm leading-relaxed">{feature.desc}</p>
               </div>
             );
           })}
@@ -466,35 +522,6 @@ export default function LandingPage() {
         </div>
       )}
 
-      <style jsx>{`
-        @keyframes fade-in {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-        @keyframes fade-in-up {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        @keyframes float {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-20px); }
-        }
-        .animate-fade-in {
-          animation: fade-in 0.8s ease-out;
-        }
-        .animate-fade-in-up {
-          animation: fade-in-up 0.8s ease-out;
-        }
-        .animate-float {
-          animation: float 3s ease-in-out infinite;
-        }
-      `}</style>
     </div>
   );
 }

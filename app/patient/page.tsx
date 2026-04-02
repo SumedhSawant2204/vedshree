@@ -29,23 +29,23 @@ export default async function PatientDashboard() {
                 </nav>
             </header>
 
-            <main className="mx-auto max-w-7xl px-6 py-10">
-                <div className="bg-white/5 border border-emerald-500/20 rounded-2xl p-8 text-center">
-                    <h1 className="text-3xl font-bold text-emerald-100 mb-4">Welcome, {user.name}</h1>
-                    <p className="text-emerald-200/60 mb-8">Your patient dashboard is coming soon.</p>
+            <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+                <div className="bg-white/[0.04] border border-emerald-500/20 rounded-2xl p-6 md:p-10 text-center animate-fade-in-up shadow-2xl shadow-emerald-900/20">
+                    <h1 className="text-3xl font-bold text-emerald-100 mb-4 bg-gradient-to-r from-emerald-200 to-teal-200 bg-clip-text text-transparent">Welcome, {user.name}</h1>
+                    <p className="text-emerald-200/60 mb-10 text-lg">Your patient dashboard is coming soon.</p>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
                         {/* Placeholders for future features */}
-                        <div className="bg-black/20 p-6 rounded-xl border border-emerald-500/10 hover:border-emerald-500/30 transition-all">
-                            <h3 className="text-lg font-semibold text-emerald-200">My Appointments</h3>
-                            <p className="text-sm text-emerald-400/50 mt-2">View upcoming visits</p>
+                        <div className="bg-black/30 p-8 rounded-xl border border-emerald-500/10 hover:border-emerald-500/40 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-500/10 transition-all duration-300 cursor-pointer animate-fade-in-up" style={{animationDelay: "0.1s"}}>
+                            <h3 className="text-xl font-semibold text-emerald-200">My Appointments</h3>
+                            <p className="text-sm text-emerald-400/60 mt-2">View upcoming visits</p>
                         </div>
-                        <div className="bg-black/20 p-6 rounded-xl border border-emerald-500/10 hover:border-emerald-500/30 transition-all">
-                            <h3 className="text-lg font-semibold text-emerald-200">My Prescriptions</h3>
-                            <p className="text-sm text-emerald-400/50 mt-2">View recent medicines</p>
+                        <div className="bg-black/30 p-8 rounded-xl border border-emerald-500/10 hover:border-emerald-500/40 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-500/10 transition-all duration-300 cursor-pointer animate-fade-in-up" style={{animationDelay: "0.2s"}}>
+                            <h3 className="text-xl font-semibold text-emerald-200">My Prescriptions</h3>
+                            <p className="text-sm text-emerald-400/60 mt-2">View recent medicines</p>
                         </div>
-                        <div className="bg-black/20 p-6 rounded-xl border border-emerald-500/10 hover:border-emerald-500/30 transition-all">
-                            <h3 className="text-lg font-semibold text-emerald-200">Reports</h3>
-                            <p className="text-sm text-emerald-400/50 mt-2">Download lab reports</p>
+                        <div className="bg-black/30 p-8 rounded-xl border border-emerald-500/10 hover:border-emerald-500/40 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-500/10 transition-all duration-300 cursor-pointer animate-fade-in-up" style={{animationDelay: "0.3s"}}>
+                            <h3 className="text-xl font-semibold text-emerald-200">Reports</h3>
+                            <p className="text-sm text-emerald-400/60 mt-2">Download lab reports</p>
                         </div>
                     </div>
                 </div>
