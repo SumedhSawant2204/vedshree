@@ -63,38 +63,38 @@ export default function AddNewUser() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--text-primary)]">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-950 via-teal-900 to-green-950 text-emerald-100">
       <AdminMenuBar userName="Admin" />
       
-      <main className="p-8">
+      <main className="p-4 sm:p-6 md:p-8 animate-fade-in-up">
         <div className="mx-auto max-w-4xl">
           {/* Header */}
           <div className="flex items-center gap-4 mb-8">
             <button
               onClick={() => router.back()}
-              className="p-2 bg-gray-800/50 border border-gray-700/50 rounded-lg hover:bg-gray-700/50 transition-colors"
+              className="p-2 bg-emerald-900/50 border border-emerald-500/30 rounded-xl hover:bg-emerald-800/50 hover:border-emerald-500/60 transition-all text-emerald-100"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
             <div>
-              <h1 className="text-4xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Add New User</h1>
-              <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>Create a new user account</p>
+              <h1 className="text-3xl md:text-4xl font-bold mb-2 bg-gradient-to-r from-emerald-200 to-teal-200 bg-clip-text text-transparent">Add New User</h1>
+              <p className="text-emerald-200/70 text-base md:text-lg">Create a new user account</p>
             </div>
           </div>
 
           {/* Form */}
-          <div className="backdrop-blur-sm rounded-xl border p-8" style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)' }}>
+          <div className="backdrop-blur-md bg-emerald-900/20 rounded-2xl border border-emerald-500/20 p-6 sm:p-8 shadow-xl animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Basic Information */}
               <div className="space-y-6">
-                <h2 className="text-2xl font-semibold flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
+                <h2 className="text-2xl font-semibold flex items-center gap-2 text-emerald-100">
                   <User className="w-6 h-6 text-emerald-400" />
                   Basic Information
                 </h2>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-primary)' }}>
+                    <label className="block text-sm font-semibold mb-2 text-emerald-200/90">
                       Full Name *
                     </label>
                     <input
@@ -103,14 +103,13 @@ export default function AddNewUser() {
                       value={formData.name}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
-                      style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-emerald-100 placeholder:text-emerald-500/50 transition-all"
                       placeholder="Enter full name"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-primary)' }}>
+                    <label className="block text-sm font-semibold mb-2 text-emerald-200/90">
                       Email Address *
                     </label>
                     <input
@@ -119,14 +118,13 @@ export default function AddNewUser() {
                       value={formData.email}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
-                      style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-emerald-100 placeholder:text-emerald-500/50 transition-all"
                       placeholder="user@example.com"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-primary)' }}>
+                    <label className="block text-sm font-semibold mb-2 text-emerald-200/90">
                       Phone Number
                     </label>
                     <input
@@ -134,14 +132,13 @@ export default function AddNewUser() {
                       name="phone"
                       value={formData.phone}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
-                      style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-emerald-100 placeholder:text-emerald-500/50 transition-all"
                       placeholder="+91 9876543210"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-primary)' }}>
+                    <label className="block text-sm font-semibold mb-2 text-emerald-200/90">
                       Role *
                     </label>
                     <select
@@ -149,8 +146,7 @@ export default function AddNewUser() {
                       value={formData.role}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
-                      style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-emerald-100 transition-all"
                     >
                       <option value="ADMIN">Admin</option>
                       <option value="DOCTOR">Doctor</option>
@@ -160,7 +156,7 @@ export default function AddNewUser() {
                   </div>
 
                   <div className="md:col-span-2">
-                    <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-primary)' }}>
+                    <label className="block text-sm font-semibold mb-2 text-emerald-200/90">
                       Password *
                     </label>
                     <input
@@ -169,8 +165,7 @@ export default function AddNewUser() {
                       value={formData.password}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
-                      style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-emerald-100 placeholder:text-emerald-500/50 transition-all"
                       placeholder="Enter password"
                     />
                   </div>
@@ -182,7 +177,7 @@ export default function AddNewUser() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-8 py-3 bg-gradient-to-r from-purple-500 to-purple-600 text-white font-semibold rounded-lg hover:from-purple-600 hover:to-purple-700 transition-all duration-200 flex items-center gap-2 shadow-lg shadow-purple-500/25 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full md:w-auto px-8 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-emerald-950 font-bold rounded-xl hover:from-emerald-400 hover:to-teal-500 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/30 hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
                 >
                   <Save className="w-5 h-5" />
                   {isSubmitting ? 'Creating User...' : 'Create User'}

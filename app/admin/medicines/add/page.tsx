@@ -84,38 +84,38 @@ export default function AddNewMedicine() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-950 via-teal-900 to-green-950 text-white">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-950 via-teal-900 to-green-950 text-emerald-100">
       <AdminMenuBar userName="Admin" />
       
-      <main className="p-8">
+      <main className="p-4 sm:p-6 md:p-8 animate-fade-in-up">
         <div className="mx-auto max-w-4xl">
           {/* Header */}
           <div className="flex items-center gap-4 mb-8">
             <button
               onClick={() => router.back()}
-              className="p-2 bg-gray-800/50 border border-gray-700/50 rounded-lg hover:bg-gray-700/50 transition-colors"
+              className="p-2 bg-emerald-900/50 border border-emerald-500/30 rounded-xl hover:bg-emerald-800/50 hover:border-emerald-500/60 transition-all text-emerald-100"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
             <div>
-              <h1 className="text-4xl font-bold text-white mb-2">Add New Medicine</h1>
-              <p className="text-emerald-200/80 text-lg">Add a new medicine to your inventory</p>
+              <h1 className="text-3xl md:text-4xl font-bold mb-2 bg-gradient-to-r from-emerald-200 to-teal-200 bg-clip-text text-transparent">Add New Medicine</h1>
+              <p className="text-emerald-200/70 text-base md:text-lg">Add a new medicine to your inventory</p>
             </div>
           </div>
 
           {/* Form */}
-          <div className="bg-gray-800/30 backdrop-blur-sm rounded-xl border border-gray-700/50 p-8">
+          <div className="backdrop-blur-md bg-emerald-900/20 rounded-2xl border border-emerald-500/20 p-6 sm:p-8 shadow-xl animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Basic Information */}
               <div className="space-y-6">
-                <h2 className="text-2xl font-semibold text-white flex items-center gap-2">
+                <h2 className="text-2xl font-semibold text-emerald-100 flex items-center gap-2">
                   <Package className="w-6 h-6 text-emerald-400" />
                   Basic Information
                 </h2>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-sm font-semibold text-emerald-200/90 mb-2">
                       Medicine Name *
                     </label>
                     <input
@@ -124,13 +124,13 @@ export default function AddNewMedicine() {
                       value={formData.name}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700/50 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl text-emerald-100 placeholder-emerald-500/50 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                       placeholder="e.g., Ashwagandha"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-sm font-semibold text-emerald-200/90 mb-2">
                       Code Name
                     </label>
                     <input
@@ -138,13 +138,13 @@ export default function AddNewMedicine() {
                       name="codeName"
                       value={formData.codeName}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700/50 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl text-emerald-100 placeholder-emerald-500/50 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                       placeholder="e.g., ASH-001"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-sm font-semibold text-emerald-200/90 mb-2">
                       Type/Category
                     </label>
                     <input
@@ -152,13 +152,13 @@ export default function AddNewMedicine() {
                       name="type"
                       value={formData.type}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700/50 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl text-emerald-100 placeholder-emerald-500/50 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                       placeholder="e.g., Herbal, Spice, Formulation"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-sm font-semibold text-emerald-200/90 mb-2">
                       Dosage Form
                     </label>
                     <input
@@ -166,7 +166,7 @@ export default function AddNewMedicine() {
                       name="dosageForm"
                       value={formData.dosageForm}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700/50 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl text-emerald-100 placeholder-emerald-500/50 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                       placeholder="e.g., Powder, Syrup, Tablet"
                     />
                   </div>
@@ -174,25 +174,25 @@ export default function AddNewMedicine() {
               </div>
 
               {/* Dosage Information */}
-              <div className="space-y-6">
-                <h2 className="text-2xl font-semibold text-white flex items-center gap-2">
+              <div className="space-y-6 pt-6 border-t border-emerald-500/20">
+                <h2 className="text-2xl font-semibold text-emerald-100 flex items-center gap-2">
                   <Pill className="w-6 h-6 text-emerald-400" />
                   Dosage Information
                 </h2>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-sm font-semibold text-emerald-200/90 mb-2">
                       Dosage Unit
                     </label>
                     <select
                       name="dosageUnit"
                       value={formData.dosageUnit}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700/50 rounded-lg text-white focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl text-emerald-100 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all custom-scrollbar outline-none"
                     >
                       {dosageUnits.map(unit => (
-                        <option key={unit.value} value={unit.value}>
+                        <option key={unit.value} value={unit.value} className="bg-emerald-900 border-none outline-none">
                           {unit.label}
                         </option>
                       ))}
@@ -200,7 +200,7 @@ export default function AddNewMedicine() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-sm font-semibold text-emerald-200/90 mb-2">
                       Dosage Strength
                     </label>
                     <input
@@ -208,7 +208,7 @@ export default function AddNewMedicine() {
                       name="dosageStrength"
                       value={formData.dosageStrength}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700/50 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl text-emerald-100 placeholder-emerald-500/50 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                       placeholder="e.g., 500 mg, 10 ml"
                     />
                   </div>
@@ -216,15 +216,15 @@ export default function AddNewMedicine() {
               </div>
 
               {/* Pricing Information */}
-              <div className="space-y-6">
-                <h2 className="text-2xl font-semibold text-white flex items-center gap-2">
+              <div className="space-y-6 pt-6 border-t border-emerald-500/20">
+                <h2 className="text-2xl font-semibold text-emerald-100 flex items-center gap-2">
                   <DollarSign className="w-6 h-6 text-emerald-400" />
                   Pricing Information
                 </h2>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-sm font-semibold text-emerald-200/90 mb-2">
                       Selling Rate (per unit) *
                     </label>
                     <input
@@ -235,13 +235,13 @@ export default function AddNewMedicine() {
                       required
                       step="0.01"
                       min="0"
-                      className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700/50 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl text-emerald-100 placeholder-emerald-500/50 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                       placeholder="0.00"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-sm font-semibold text-emerald-200/90 mb-2">
                       Purchase Rate (per unit)
                     </label>
                     <input
@@ -251,7 +251,7 @@ export default function AddNewMedicine() {
                       onChange={handleInputChange}
                       step="0.01"
                       min="0"
-                      className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700/50 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl text-emerald-100 placeholder-emerald-500/50 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                       placeholder="0.00"
                     />
                   </div>
@@ -259,15 +259,15 @@ export default function AddNewMedicine() {
               </div>
 
               {/* Inventory Information */}
-              <div className="space-y-6">
-                <h2 className="text-2xl font-semibold text-white flex items-center gap-2">
+              <div className="space-y-6 pt-6 border-t border-emerald-500/20">
+                <h2 className="text-2xl font-semibold text-emerald-100 flex items-center gap-2">
                   <AlertTriangle className="w-6 h-6 text-emerald-400" />
                   Inventory Information
                 </h2>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-sm font-semibold text-emerald-200/90 mb-2">
                       Initial Quantity *
                     </label>
                     <input
@@ -278,13 +278,13 @@ export default function AddNewMedicine() {
                       required
                       step="0.01"
                       min="0"
-                      className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700/50 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl text-emerald-100 placeholder-emerald-500/50 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                       placeholder="0.00"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-sm font-semibold text-emerald-200/90 mb-2">
                       Reorder Level
                     </label>
                     <input
@@ -294,13 +294,13 @@ export default function AddNewMedicine() {
                       onChange={handleInputChange}
                       step="0.01"
                       min="0"
-                      className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700/50 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl text-emerald-100 placeholder-emerald-500/50 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                       placeholder="0.00"
                     />
                   </div>
 
                   <div className="md:col-span-2">
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label className="block text-sm font-semibold text-emerald-200/90 mb-2">
                       Expiry Date
                     </label>
                     <input
@@ -308,18 +308,18 @@ export default function AddNewMedicine() {
                       name="expiryDate"
                       value={formData.expiryDate}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 bg-gray-800/50 border border-gray-700/50 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl text-emerald-100 placeholder-emerald-500/50 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all custom-calendar-icon"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Submit Button */}
-              <div className="flex justify-end pt-6">
+              <div className="flex justify-end pt-8 border-t border-emerald-500/20">
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-8 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold rounded-lg hover:from-emerald-600 hover:to-teal-600 transition-all duration-200 flex items-center gap-2 shadow-lg shadow-emerald-500/25 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full md:w-auto px-8 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-emerald-950 font-bold rounded-xl hover:from-emerald-400 hover:to-teal-500 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/30 hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
                 >
                   <Save className="w-5 h-5" />
                   {isSubmitting ? 'Adding Medicine...' : 'Add Medicine'}

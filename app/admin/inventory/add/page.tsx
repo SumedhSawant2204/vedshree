@@ -65,38 +65,38 @@ export default function AddNewEquipment() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--text-primary)]">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-950 via-teal-900 to-green-950 text-emerald-100">
       <AdminMenuBar userName="Admin" />
       
-      <main className="p-8">
+      <main className="p-4 sm:p-6 md:p-8 animate-fade-in-up">
         <div className="mx-auto max-w-4xl">
           {/* Header */}
           <div className="flex items-center gap-4 mb-8">
             <button
               onClick={() => router.back()}
-              className="p-2 bg-gray-800/50 border border-gray-700/50 rounded-lg hover:bg-gray-700/50 transition-colors"
+              className="p-2 bg-emerald-900/50 border border-emerald-500/30 rounded-xl hover:bg-emerald-800/50 hover:border-emerald-500/60 transition-all text-emerald-100"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
             <div>
-              <h1 className="text-4xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Add New Equipment</h1>
-              <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>Add a new equipment to your inventory</p>
+              <h1 className="text-3xl md:text-4xl font-bold mb-2 bg-gradient-to-r from-emerald-200 to-teal-200 bg-clip-text text-transparent">Add New Equipment</h1>
+              <p className="text-emerald-200/70 text-base md:text-lg">Add a new equipment to your inventory</p>
             </div>
           </div>
 
           {/* Form */}
-          <div className="backdrop-blur-sm rounded-xl border p-8" style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)' }}>
+          <div className="backdrop-blur-md bg-emerald-900/20 rounded-2xl border border-emerald-500/20 p-6 sm:p-8 shadow-xl animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Basic Information */}
               <div className="space-y-6">
-                <h2 className="text-2xl font-semibold flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
+                <h2 className="text-2xl font-semibold flex items-center gap-2 text-emerald-100">
                   <Settings className="w-6 h-6 text-emerald-400" />
                   Basic Information
                 </h2>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-primary)' }}>
+                    <label className="block text-sm font-semibold mb-2 text-emerald-200/90">
                       Equipment Name *
                     </label>
                     <input
@@ -105,14 +105,13 @@ export default function AddNewEquipment() {
                       value={formData.name}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
-                      style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-emerald-100 placeholder:text-emerald-500/50 transition-all"
                       placeholder="e.g., Massage Table"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-primary)' }}>
+                    <label className="block text-sm font-semibold mb-2 text-emerald-200/90">
                       Description
                     </label>
                     <input
@@ -120,8 +119,7 @@ export default function AddNewEquipment() {
                       name="description"
                       value={formData.description}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
-                      style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-emerald-100 placeholder:text-emerald-500/50 transition-all"
                       placeholder="Brief description of the equipment"
                     />
                   </div>
@@ -129,15 +127,15 @@ export default function AddNewEquipment() {
               </div>
 
               {/* Pricing Information */}
-              <div className="space-y-6">
-                <h2 className="text-2xl font-semibold flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
+              <div className="space-y-6 pt-6 border-t border-emerald-500/20">
+                <h2 className="text-2xl font-semibold flex items-center gap-2 text-emerald-100">
                   <DollarSign className="w-6 h-6 text-emerald-400" />
                   Pricing Information
                 </h2>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-primary)' }}>
+                    <label className="block text-sm font-semibold mb-2 text-emerald-200/90">
                       Rate (per unit) *
                     </label>
                     <input
@@ -148,14 +146,13 @@ export default function AddNewEquipment() {
                       required
                       step="0.01"
                       min="0"
-                      className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
-                      style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-emerald-100 placeholder:text-emerald-500/50 transition-all"
                       placeholder="0.00"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-primary)' }}>
+                    <label className="block text-sm font-semibold mb-2 text-emerald-200/90">
                       Quantity *
                     </label>
                     <input
@@ -165,8 +162,7 @@ export default function AddNewEquipment() {
                       onChange={handleInputChange}
                       required
                       min="0"
-                      className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
-                      style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-emerald-100 placeholder:text-emerald-500/50 transition-all"
                       placeholder="0"
                     />
                   </div>
@@ -174,15 +170,15 @@ export default function AddNewEquipment() {
               </div>
 
               {/* Inventory Information */}
-              <div className="space-y-6">
-                <h2 className="text-2xl font-semibold flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
+              <div className="space-y-6 pt-6 border-t border-emerald-500/20">
+                <h2 className="text-2xl font-semibold flex items-center gap-2 text-emerald-100">
                   <AlertTriangle className="w-6 h-6 text-emerald-400" />
                   Inventory Information
                 </h2>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium mb-2" style={{ color: 'var(--text-primary)' }}>
+                    <label className="block text-sm font-semibold mb-2 text-emerald-200/90">
                       Reorder Level
                     </label>
                     <input
@@ -191,8 +187,7 @@ export default function AddNewEquipment() {
                       value={formData.reorderLevel}
                       onChange={handleInputChange}
                       min="0"
-                      className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
-                      style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}
+                      className="w-full px-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-emerald-100 placeholder:text-emerald-500/50 transition-all"
                       placeholder="Minimum stock level"
                     />
                   </div>
@@ -200,11 +195,11 @@ export default function AddNewEquipment() {
               </div>
 
               {/* Submit Button */}
-              <div className="flex justify-end pt-6">
+              <div className="flex justify-end pt-8 border-t border-emerald-500/20">
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-8 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold rounded-lg hover:from-emerald-600 hover:to-teal-600 transition-all duration-200 flex items-center gap-2 shadow-lg shadow-emerald-500/25 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full md:w-auto px-8 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-emerald-950 font-bold rounded-xl hover:from-emerald-400 hover:to-teal-500 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/30 hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
                 >
                   <Save className="w-5 h-5" />
                   {isSubmitting ? 'Adding Equipment...' : 'Add Equipment'}

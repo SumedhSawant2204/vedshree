@@ -121,12 +121,15 @@ export default function EmployeesPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[var(--background)] text-[var(--text-primary)]">
+      <div className="min-h-screen bg-gradient-to-br from-emerald-950 via-teal-900 to-green-950 text-emerald-100">
         <AdminMenuBar userName="Admin" />
-        <main className="p-8">
+        <main className="p-4 sm:p-6 md:p-8">
           <div className="mx-auto max-w-7xl">
             <div className="flex items-center justify-center h-64">
-              <div className="text-lg">Loading users...</div>
+              <div className="animate-pulse flex flex-col items-center gap-4">
+                <div className="h-12 w-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+                <p className="text-xl text-emerald-300/70">Loading users...</p>
+              </div>
             </div>
           </div>
         </main>
@@ -135,17 +138,17 @@ export default function EmployeesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--text-primary)]">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-950 via-teal-900 to-green-950 text-emerald-100">
       <AdminMenuBar userName="Admin" />
 
-      <main className="p-8">
+      <main className="p-4 sm:p-6 md:p-8 animate-fade-in-up">
         <div className="mx-auto max-w-7xl">
           {/* Header */}
-          <div className="flex items-center justify-between mb-8">
-            <h1 className="text-4xl font-bold" style={{ color: 'var(--text-primary)' }}>Users</h1>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-emerald-200 to-teal-200 bg-clip-text text-transparent">Employees</h1>
             <button
               onClick={() => router.push('/admin/users/add')}
-              className="px-6 py-3 bg-gradient-to-r from-purple-500 to-purple-600 text-white font-semibold rounded-lg hover:from-purple-600 hover:to-purple-700 transition-all duration-200 flex items-center gap-2 shadow-lg shadow-purple-500/25"
+              className="px-6 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-emerald-950 font-bold rounded-xl hover:from-emerald-400 hover:to-teal-400 hover:shadow-lg hover:shadow-emerald-500/30 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2"
             >
               <Plus className="w-5 h-5" />
               Add User
@@ -153,21 +156,21 @@ export default function EmployeesPage() {
           </div>
 
           {/* Tabs */}
-          <div className="flex gap-1 mb-8">
+          <div className="flex gap-2 mb-8 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
             <button
               onClick={() => setSelectedTab('employee')}
-              className={`px-6 py-3 rounded-lg font-medium transition-all duration-200 ${selectedTab === 'employee'
-                  ? 'bg-gray-800 text-white'
-                  : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
+              className={`px-6 py-3 rounded-xl font-bold transition-all duration-300 ${selectedTab === 'employee'
+                  ? 'bg-emerald-500 border border-emerald-400 text-emerald-950 shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5'
+                  : 'bg-emerald-900/30 text-emerald-300/70 border border-emerald-500/20 hover:bg-emerald-800/40 hover:text-emerald-100 hover:border-emerald-500/40'
                 }`}
             >
               Employee
             </button>
             <button
               onClick={() => setSelectedTab('customer')}
-              className={`px-6 py-3 rounded-lg font-medium transition-all duration-200 ${selectedTab === 'customer'
-                  ? 'bg-gray-800 text-white'
-                  : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
+              className={`px-6 py-3 rounded-xl font-bold transition-all duration-300 ${selectedTab === 'customer'
+                  ? 'bg-emerald-500 border border-emerald-400 text-emerald-950 shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5'
+                  : 'bg-emerald-900/30 text-emerald-300/70 border border-emerald-500/20 hover:bg-emerald-800/40 hover:text-emerald-100 hover:border-emerald-500/40'
                 }`}
             >
               Customer
@@ -175,21 +178,20 @@ export default function EmployeesPage() {
           </div>
 
           {/* Search & Filter */}
-          <div className="backdrop-blur-sm rounded-xl border p-6 mb-8" style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)' }}>
-            <h2 className="text-lg font-semibold mb-4" style={{ color: 'var(--text-primary)' }}>Search & Filter</h2>
-            <div className="flex gap-4">
+          <div className="backdrop-blur-md bg-emerald-900/20 rounded-2xl border border-emerald-500/20 p-6 mb-8 shadow-xl animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+            <h2 className="text-lg font-bold mb-4 text-emerald-100">Search & Filter</h2>
+            <div className="flex flex-col sm:flex-row gap-4">
               <div className="flex-1 relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-emerald-400/60" />
                 <input
                   type="text"
                   placeholder="Search by name, email, or job title..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 border rounded-lg focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50"
-                  style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}
+                  className="w-full pl-11 pr-4 py-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-emerald-100 placeholder:text-emerald-500/50 transition-all"
                 />
               </div>
-              <button className="px-6 py-3 border rounded-lg hover:bg-gray-700/50 transition-colors flex items-center gap-2" style={{ borderColor: 'var(--border-color)' }}>
+              <button className="px-6 py-3 bg-emerald-900/40 border border-emerald-500/30 rounded-xl hover:bg-emerald-800/40 hover:border-emerald-500/50 transition-all flex items-center justify-center gap-2 text-emerald-100">
                 <Filter className="w-5 h-5" />
                 Filter
               </button>
@@ -197,100 +199,98 @@ export default function EmployeesPage() {
           </div>
 
           {/* User Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredUsers.map((user) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
+            {filteredUsers.map((user, idx) => (
               <div
                 key={user.id}
-                className="backdrop-blur-sm rounded-xl border p-6 hover:shadow-lg transition-all duration-200"
-                style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)' }}
+                className="backdrop-blur-md bg-emerald-900/20 rounded-2xl border border-emerald-500/20 p-6 flex flex-col hover:shadow-lg hover:border-emerald-500/40 hover:bg-emerald-800/30 transition-all duration-300 animate-fade-in-up"
+                style={{ animationDelay: `${0.3 + idx * 0.05}s` }}
               >
                 {/* User Header */}
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                <div className="flex items-center gap-4 mb-5">
+                  <div className="w-12 h-12 shrink-0 bg-gradient-to-br from-emerald-400 to-teal-600 rounded-full flex items-center justify-center text-emerald-950 font-bold text-lg shadow-lg">
                     {getInitials(user.name)}
                   </div>
-                  <div>
-                    <h3 className="text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>
+                  <div className="min-w-0">
+                    <h3 className="text-lg font-bold text-emerald-100 truncate">
                       {user.name}
                     </h3>
-                    <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                    <p className="text-sm font-semibold text-emerald-400/80 truncate">
                       {user.employee?.designation || user.role}
                     </p>
                   </div>
                 </div>
 
                 {/* User Details */}
-                <div className="space-y-3 mb-4">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Mail className="w-4 h-4 text-gray-400" />
-                    <span style={{ color: 'var(--text-secondary)' }}>{user.email}</span>
+                <div className="space-y-3 mb-5 flex-1 p-3 bg-emerald-950/40 rounded-xl border border-emerald-500/10">
+                  <div className="flex items-center gap-3 text-sm">
+                    <Mail className="w-4 h-4 text-emerald-400/60 shrink-0" />
+                    <span className="text-emerald-200/80 truncate" title={user.email}>{user.email}</span>
                   </div>
 
                   {(user.phone || user.employee?.phone) && (
-                    <div className="flex items-center gap-2 text-sm">
-                      <Phone className="w-4 h-4 text-gray-400" />
-                      <span style={{ color: 'var(--text-secondary)' }}>
+                    <div className="flex items-center gap-3 text-sm">
+                      <Phone className="w-4 h-4 text-emerald-400/60 shrink-0" />
+                      <span className="text-emerald-200/80 shrink-0">
                         {user.phone || user.employee?.phone}
                       </span>
                     </div>
                   )}
 
-                  <div className="flex items-center gap-2 text-sm">
-                    <User className="w-4 h-4 text-gray-400" />
-                    <span style={{ color: 'var(--text-secondary)' }}>
+                  <div className="flex items-center gap-3 text-sm">
+                    <User className="w-4 h-4 text-emerald-400/60 shrink-0" />
+                    <span className="text-emerald-200/80 truncate">
                       {user.employee?.isDoctor ? 'Doctor' : (user.employee?.designation || user.role)}
                     </span>
                   </div>
 
                   {user.employee?.joiningDate && (
-                    <div className="flex items-center gap-2 text-sm">
-                      <Calendar className="w-4 h-4 text-gray-400" />
-                      <span style={{ color: 'var(--text-secondary)' }}>
+                    <div className="flex items-center gap-3 text-sm">
+                      <Calendar className="w-4 h-4 text-emerald-400/60 shrink-0" />
+                      <span className="text-emerald-200/80 truncate">
                         Hired: {formatDate(user.employee.joiningDate)}
                       </span>
                     </div>
                   )}
 
                   {user.employee?.employeeCode && (
-                    <div className="flex items-center gap-2 text-sm">
-                      <User className="w-4 h-4 text-gray-400" />
-                      <span style={{ color: 'var(--text-secondary)' }}>
+                    <div className="flex items-center gap-3 text-sm">
+                      <User className="w-4 h-4 text-emerald-400/60 shrink-0" />
+                      <span className="text-emerald-200/80 truncate">
                         ID: {user.employee.employeeCode}
                       </span>
                     </div>
                   )}
                 </div>
 
-                {/* Status */}
-                <div className="mb-4">
-                  <span className="inline-block px-3 py-1 bg-green-500/20 text-green-400 text-sm rounded-full">
+                {/* Footer / Actions */}
+                <div className="flex items-center justify-between pt-4 border-t border-emerald-500/20">
+                  <span className="inline-flex px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs font-bold rounded-full border border-emerald-500/30">
                     Active
                   </span>
-                </div>
-
-                {/* Action Buttons */}
-                <div className="flex justify-end gap-2">
-                  <button
-                    onClick={() => router.push(`/admin/users/${user.id}`)}
-                    className="p-2 hover:bg-gray-700/50 rounded-lg transition-colors"
-                    title="View"
-                  >
-                    <Eye className="w-4 h-4 text-gray-400 hover:text-white" />
-                  </button>
-                  <button
-                    onClick={() => router.push(`/admin/users/edit/${user.id}`)}
-                    className="p-2 hover:bg-gray-700/50 rounded-lg transition-colors"
-                    title="Edit"
-                  >
-                    <Edit className="w-4 h-4 text-gray-400 hover:text-white" />
-                  </button>
-                  <button
-                    onClick={() => setDeleteConfirmId(user.id)}
-                    className="p-2 hover:bg-gray-700/50 rounded-lg transition-colors"
-                    title="Delete"
-                  >
-                    <Trash2 className="w-4 h-4 text-gray-400 hover:text-red-400" />
-                  </button>
+                  <div className="flex justify-end gap-1">
+                    <button
+                      onClick={() => router.push(`/admin/users/${user.id}`)}
+                      className="p-2 text-emerald-400/80 hover:text-emerald-100 hover:bg-emerald-500/20 rounded-lg transition-colors"
+                      title="View"
+                    >
+                      <Eye className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => router.push(`/admin/users/edit/${user.id}`)}
+                      className="p-2 text-blue-400/80 hover:text-blue-200 hover:bg-blue-500/20 rounded-lg transition-colors"
+                      title="Edit"
+                    >
+                      <Edit className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => setDeleteConfirmId(user.id)}
+                      className="p-2 text-red-400/80 hover:text-red-200 hover:bg-red-500/20 rounded-lg transition-colors"
+                      title="Delete"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}
@@ -298,18 +298,20 @@ export default function EmployeesPage() {
 
           {/* Empty State */}
           {filteredUsers.length === 0 && !loading && (
-            <div className="text-center py-12">
-              <Users className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>
+            <div className="text-center py-16 backdrop-blur-sm bg-emerald-900/20 border border-emerald-500/20 rounded-2xl shadow-lg mt-8">
+              <div className="w-20 h-20 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-6 border border-emerald-500/20">
+                <Users className="w-10 h-10 text-emerald-400/80" />
+              </div>
+              <h3 className="text-2xl font-bold mb-3 text-emerald-100">
                 No users found
               </h3>
-              <p className="text-gray-400 mb-6">
-                {searchTerm ? 'Try adjusting your search criteria' : 'Get started by adding your first user'}
+              <p className="text-emerald-300/70 mb-8 max-w-sm mx-auto">
+                {searchTerm ? 'Try adjusting your search criteria or clear your filters.' : 'Get started by adding your first user to the system.'}
               </p>
               {!searchTerm && (
                 <button
                   onClick={() => router.push('/admin/users/add')}
-                  className="px-6 py-3 bg-gradient-to-r from-purple-500 to-purple-600 text-white font-semibold rounded-lg hover:from-purple-600 hover:to-purple-700 transition-all duration-200 flex items-center gap-2 mx-auto"
+                  className="px-8 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-emerald-950 font-bold rounded-xl hover:from-emerald-400 hover:to-teal-400 hover:shadow-lg hover:shadow-emerald-500/30 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2 mx-auto"
                 >
                   <Plus className="w-5 h-5" />
                   Add User
@@ -320,25 +322,24 @@ export default function EmployeesPage() {
 
           {/* Delete Confirmation Modal */}
           {deleteConfirmId && (
-            <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-              <div className="backdrop-blur-sm rounded-xl border p-6 max-w-md mx-4" style={{ background: 'var(--card-bg)', borderColor: 'var(--border-color)' }}>
-                <h3 className="text-lg font-semibold mb-4" style={{ color: 'var(--text-primary)' }}>
+            <div className="fixed inset-0 bg-emerald-950/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+              <div className="bg-emerald-900 border border-emerald-500/30 rounded-2xl p-6 max-w-md w-full shadow-2xl animate-fade-in-up">
+                <h3 className="text-xl font-bold text-red-400 mb-4">
                   Delete User
                 </h3>
-                <p className="text-gray-400 mb-6">
-                  Are you sure you want to delete this user? This action cannot be undone.
+                <p className="text-emerald-100/80 mb-8 leading-relaxed">
+                  Are you sure you want to delete this user? This action cannot be undone and will permanently remove all associated data.
                 </p>
                 <div className="flex gap-3 justify-end">
                   <button
                     onClick={() => setDeleteConfirmId(null)}
-                    className="px-4 py-2 border rounded-lg hover:bg-gray-700/50 transition-colors"
-                    style={{ borderColor: 'var(--border-color)' }}
+                    className="flex-1 px-4 py-3 bg-emerald-800 text-emerald-100 font-semibold rounded-xl hover:bg-emerald-700 transition-colors"
                   >
                     Cancel
                   </button>
                   <button
                     onClick={() => handleDelete(deleteConfirmId)}
-                    className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
+                    className="flex-1 px-4 py-3 bg-red-600/90 text-white font-semibold rounded-xl hover:bg-red-500 transition-colors"
                   >
                     Delete
                   </button>
