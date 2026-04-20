@@ -1,14 +1,25 @@
 import { NextResponse } from 'next/server';
 import { PrismaClient } from '@/app/generated/prisma/client';
+import { getSessionUser } from '@/app/lib/auth';
 
 const prisma = new PrismaClient();
 
 export async function GET() {
   try {
+    const user = await getSessionUser();
+    
+    // Base where clause
+    const whereClause: any = {
+      deletedAt: null,
+    };
+
+    // If the user is a doctor/employee, only show their assigned patients
+    if (user?.role === 'EMPLOYEE') {
+      whereClause.assignedDoctorId = user.id;
+    }
+
     const patients = await prisma.patient.findMany({
-      where: {
-        deletedAt: null,
-      },
+      where: whereClause,
       include: {
         visits: {
           select: {

@@ -16,6 +16,7 @@ export default async function ReceptionDashboard() {
       </div>
     );
   }
+
   return (
     <main className="min-h-screen bg-gradient-to-br from-emerald-950 via-teal-900 to-green-950 text-white p-8">
       <div className="mx-auto max-w-7xl">

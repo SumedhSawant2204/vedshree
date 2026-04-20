@@ -42,6 +42,14 @@ export async function POST(req: Request) {
 export async function GET() {
     try {
         const appointments = await prisma.appointment.findMany({
+            include: {
+                assignedDoctor: {
+                    select: {
+                        name: true,
+                        email: true
+                    }
+                }
+            },
             orderBy: { createdAt: 'desc' }
         });
         return NextResponse.json(appointments);

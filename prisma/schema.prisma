@@ -122,6 +122,8 @@ model User {
   createdCaseStudies CaseStudy[]
   generatedBills     Bill[]
   processedPayrolls  Payroll[]
+  appointments       Appointment[]
+  assignedPatients   Patient[] @relation("PatientDoctor")
 
   @@index([role])
 }
@@ -189,6 +191,9 @@ model Patient {
   partnerARelation       Couple?                      @relation("PartnerA")
   partnerBRelation       Couple?                      @relation("PartnerB")
   assignedTreatments     PatientTreatmentAssignment[]
+  assignedDoctorId       String?
+  assignedDoctor         User?                        @relation("PatientDoctor", fields: [assignedDoctorId], references: [id])
+  appointments           Appointment[]
 
   @@index([regnNo])
   @@index([name])
@@ -736,7 +741,11 @@ model Appointment {
   maritalStatus MaritalStatus?
   illness       String?
   type          PatientType       @default(GENERAL)
-  status        AppointmentStatus @default(PENDING)
-  createdAt     DateTime          @default(now())
-  updatedAt     DateTime          @updatedAt
+  status           AppointmentStatus @default(PENDING)
+  assignedDoctorId String?
+  assignedDoctor   User?         @relation(fields: [assignedDoctorId], references: [id])
+  patientId        String?
+  patient          Patient?      @relation(fields: [patientId], references: [id])
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
 }
