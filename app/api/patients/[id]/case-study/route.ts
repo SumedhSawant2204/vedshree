@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { PrismaClient } from "@/app/generated/prisma";
+import { PrismaClient, Prisma } from "@/app/generated/prisma";
 import { getSessionUser } from "@/app/lib/auth";
 
 export const runtime = "nodejs";
@@ -19,21 +19,78 @@ export async function GET(
     const { id: patientId } = await params;
     if (!patientId) return NextResponse.json({ error: "Patient ID required" }, { status: 400 });
 
-    const caseStudy = await prisma.caseStudy.findFirst({
-      where: { patientId, deletedAt: null },
-      include: {
-        generalExam: true,
-        systemicExam: true,
-      },
-    });
+    const [caseStudy, patientHistory] = await Promise.all([
+      prisma.caseStudy.findFirst({
+        where: { patientId, deletedAt: null },
+        include: {
+          generalExam: true,
+          systemicExam: true,
+        },
+      }),
+      prisma.medicalHistory.findUnique({
+        where: { patientId },
+        select: {
+          diseases: true,
+          allergies: true,
+          bowels: true,
+          hunger: true,
+          sleep: true,
+          urine: true,
+          addiction: true,
+          notes: true,
+        },
+      }),
+    ]);
 
-    return NextResponse.json({ caseStudy });
+    return NextResponse.json({ caseStudy, patientHistory });
   } catch (err: unknown) {
     console.error("Fetch case study error", err);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }
 
+
+// Helper to normalize optional string fields without overwriting omitted keys on update
+function pickString(val: unknown): string | null | undefined {
+  if (val === undefined) return undefined;
+  if (val === null) return null;
+  return typeof val === "string" ? val : String(val);
+}
+
+function pickJson(val: unknown): Prisma.NullableJsonNullValueInput | Prisma.InputJsonValue | undefined {
+  if (val === undefined) return undefined;
+  if (val === null) return Prisma.JsonNull;
+  return val as Prisma.InputJsonValue;
+}
+
+function buildCaseStudyFields(data: Record<string, unknown>) {
+  return {
+    complaints: pickString(data.complaints),
+    onsetProgress: pickString(data.onsetProgress),
+    knownDiseases: pickString(data.knownDiseases),
+    knownAllergies: pickString(data.knownAllergies),
+    bowels: pickString(data.bowels),
+    hunger: pickString(data.hunger),
+    sleep: pickString(data.sleep),
+    urine: pickString(data.urine),
+    addiction: pickString(data.addiction),
+    historyRaw: pickString(data.historyRaw),
+    dietDetails: pickString(data.dietDetails),
+    previousIllness: pickString(data.previousIllness),
+    familyHistory: pickString(data.familyHistory),
+    menstrualHistory: pickString(data.menstrualHistory),
+    obstetricHistory: pickString(data.obstetricHistory),
+    reports: pickString(data.reports),
+    diagnosis: pickString(data.diagnosis),
+    treatmentPlan: pickString(data.treatmentPlan),
+    selectedDietPlan: pickString(data.selectedDietPlan),
+    medicinesSummary: pickString(data.medicinesSummary),
+    medicinesDetails: pickJson(data.medicinesDetails),
+    panchakarmaDetails: pickJson(data.panchakarmaDetails),
+    investigationText: pickString(data.investigationText),
+    investigationFile: pickString(data.investigationFile),
+  };
+}
 
 // Helper to calculate dosage quantity
 function getMedicineQty(med: any): number {
@@ -139,17 +196,7 @@ export async function POST(
         const updated = await tx.caseStudy.update({
           where: { id: existing.id },
           data: {
-            complaints: data.complaints ?? undefined,
-            onsetProgress: data.onsetProgress ?? undefined,
-            historyRaw: data.historyRaw ?? undefined,
-            dietDetails: data.dietDetails ?? undefined,
-            previousIllness: data.previousIllness ?? undefined,
-            reports: data.reports ?? undefined,
-            diagnosis: data.diagnosis ?? undefined,
-            treatmentPlan: data.treatmentPlan ?? undefined,
-            medicinesSummary: data.medicinesSummary ?? undefined,
-            medicinesDetails: data.medicinesDetails ?? undefined, // Save structured data
-            panchakarmaDetails: data.panchakarmaDetails ?? undefined,
+            ...buildCaseStudyFields(data),
             generalExam: general ? {
               upsert: {
                 update: {
@@ -196,6 +243,7 @@ export async function POST(
                   localExam: systemic.localExam ?? undefined,
                   currentMeds: systemic.currentMeds ?? undefined,
                   diagnosis: systemic.diagnosis ?? undefined,
+                  investigationAdvised: systemic.investigationAdvised ?? undefined,
                 },
                 create: {
                   rs: systemic.rs ?? undefined,
@@ -207,6 +255,7 @@ export async function POST(
                   localExam: systemic.localExam ?? undefined,
                   currentMeds: systemic.currentMeds ?? undefined,
                   diagnosis: systemic.diagnosis ?? undefined,
+                  investigationAdvised: systemic.investigationAdvised ?? undefined,
                 }
               }
             } : undefined,
@@ -233,17 +282,7 @@ export async function POST(
             addressSnapshot: patient.address ?? undefined,
             contactSnapshot: patient.contact ?? undefined,
             emailSnapshot: patient.email ?? undefined,
-            complaints: data.complaints,
-            onsetProgress: data.onsetProgress,
-            historyRaw: data.historyRaw,
-            dietDetails: data.dietDetails,
-            previousIllness: data.previousIllness,
-            reports: data.reports,
-            diagnosis: data.diagnosis,
-            treatmentPlan: data.treatmentPlan,
-            medicinesSummary: data.medicinesSummary,
-            medicinesDetails: data.medicinesDetails, // Save structured data
-            panchakarmaDetails: data.panchakarmaDetails,
+            ...buildCaseStudyFields(data),
             generalExam: general ? {
               create: {
                 heightCm: general.heightCm ?? undefined,
@@ -272,6 +311,7 @@ export async function POST(
                 localExam: systemic.localExam ?? undefined,
                 currentMeds: systemic.currentMeds ?? undefined,
                 diagnosis: systemic.diagnosis ?? undefined,
+                investigationAdvised: systemic.investigationAdvised ?? undefined,
               }
             } : undefined,
           },
@@ -319,17 +359,7 @@ export async function PUT(
       const updated = await tx.caseStudy.update({
         where: { id: existing.id },
         data: {
-          complaints: data.complaints ?? undefined,
-          onsetProgress: data.onsetProgress ?? undefined,
-          historyRaw: data.historyRaw ?? undefined,
-          dietDetails: data.dietDetails ?? undefined,
-          previousIllness: data.previousIllness ?? undefined,
-          reports: data.reports ?? undefined,
-          diagnosis: data.diagnosis ?? undefined,
-          treatmentPlan: data.treatmentPlan ?? undefined,
-          medicinesSummary: data.medicinesSummary ?? undefined,
-          medicinesDetails: data.medicinesDetails ?? undefined,
-          panchakarmaDetails: data.panchakarmaDetails ?? undefined,
+          ...buildCaseStudyFields(data),
           generalExam: general ? {
             upsert: {
               update: {
@@ -376,6 +406,7 @@ export async function PUT(
                 localExam: systemic.localExam ?? undefined,
                 currentMeds: systemic.currentMeds ?? undefined,
                 diagnosis: systemic.diagnosis ?? undefined,
+                investigationAdvised: systemic.investigationAdvised ?? undefined,
               },
               create: {
                 rs: systemic.rs ?? undefined,
@@ -387,6 +418,7 @@ export async function PUT(
                 localExam: systemic.localExam ?? undefined,
                 currentMeds: systemic.currentMeds ?? undefined,
                 diagnosis: systemic.diagnosis ?? undefined,
+                investigationAdvised: systemic.investigationAdvised ?? undefined,
               }
             }
           } : undefined,

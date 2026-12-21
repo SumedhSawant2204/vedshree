@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { X, Check } from "lucide-react";
+import { formatMedicineDisplayName } from "@/app/lib/medicine";
 
 export type DosageData = {
     morning: number;
@@ -16,6 +17,7 @@ interface DosageConfigurationModalProps {
     onClose: () => void;
     onSave: (data: DosageData) => void;
     medicineName: string;
+    medicineTitle?: string;
     initialData?: DosageData;
 }
 
@@ -26,6 +28,7 @@ export default function DosageConfigurationModal({
     onClose,
     onSave,
     medicineName,
+    medicineTitle,
     initialData,
 }: DosageConfigurationModalProps) {
     const [data, setData] = useState<DosageData>({
@@ -68,8 +71,8 @@ export default function DosageConfigurationModal({
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[60] p-4">
             <div className="bg-emerald-950 border border-emerald-400/30 rounded-xl p-6 max-w-sm w-full shadow-2xl animate-in fade-in zoom-in-95 duration-200">
                 <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-lg font-semibold text-emerald-100 truncate pr-2">
-                        Dosage: {medicineName}
+                    <h3 className="text-lg font-semibold text-emerald-100 truncate pr-2" title={medicineTitle || medicineName}>
+                        Dosage: {formatMedicineDisplayName(medicineName)}
                     </h3>
                     <button onClick={onClose} className="text-emerald-400 hover:text-white">
                         <X className="w-5 h-5" />

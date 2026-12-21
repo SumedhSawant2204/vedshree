@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import AdminMenuBar from "@/components/AdminMenuBar";
+import ReportDownloadMenu from "@/components/ReportDownloadMenu";
 import { 
   Plus, 
   Package, 
@@ -177,13 +178,23 @@ export default function EquipmentInventory() {
               <h1 className="text-3xl md:text-4xl font-bold mb-2 bg-gradient-to-r from-emerald-200 to-teal-200 bg-clip-text text-transparent">Equipment Inventory</h1>
               <p className="text-emerald-200/70 text-base md:text-lg">Manage and track your equipment inventory</p>
             </div>
-            <Link 
-              href="/admin/inventory/add"
-              className="px-6 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-emerald-950 font-bold rounded-xl hover:from-emerald-400 hover:to-teal-400 hover:shadow-lg hover:shadow-emerald-500/30 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2"
-            >
-              <Plus className="w-5 h-5" />
-              Add New Item
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <ReportDownloadMenu
+                endpoint="/api/equipment/export"
+                queryParams={{
+                  search: searchTerm.trim() || undefined,
+                  lowStock: showLowStockOnly,
+                }}
+                isFiltered={Boolean(searchTerm.trim() || showLowStockOnly)}
+              />
+              <Link 
+                href="/admin/inventory/add"
+                className="px-6 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-emerald-950 font-bold rounded-xl hover:from-emerald-400 hover:to-teal-400 hover:shadow-lg hover:shadow-emerald-500/30 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2"
+              >
+                <Plus className="w-5 h-5" />
+                Add New Item
+              </Link>
+            </div>
           </div>
 
           {/* Summary Cards */}

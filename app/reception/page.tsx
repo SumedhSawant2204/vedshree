@@ -1,5 +1,6 @@
 import { getSessionUser } from "@/app/lib/auth";
 import Link from "next/link";
+import ReceptionMenuBar from "@/components/ReceptionMenuBar";
 import ReceptionClient from "./client";
 
 export default async function ReceptionDashboard() {
@@ -18,11 +19,14 @@ export default async function ReceptionDashboard() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-emerald-950 via-teal-900 to-green-950 text-white p-8">
-      <div className="mx-auto max-w-7xl">
-        <ReceptionClient user={user} />
-      </div>
-    </main>
+    <div className="min-h-screen bg-gradient-to-br from-emerald-950 via-teal-900 to-green-950 text-white">
+      <ReceptionMenuBar userName={user.name} />
+      <main className="p-4 sm:p-6 md:p-8">
+        <div className="mx-auto max-w-7xl">
+          <ReceptionClient user={user} />
+        </div>
+      </main>
+    </div>
   );
 }
 

@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { X, Search, Pill, Settings } from "lucide-react";
 import DosageConfigurationModal, { DosageData } from "./DosageConfigurationModal";
+import { formatMedicineDisplayName } from "@/app/lib/medicine";
 
 interface Medicine {
   id: string;
@@ -79,13 +80,25 @@ export default function MedicineSelectionModal({
     return Array.from(types).sort();
   }, [medicines]);
 
+  // Track duplicate formatted base names for secondary disambiguation
+  const baseNameCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    medicines.forEach((med) => {
+      const key = formatMedicineDisplayName(med.name).toLowerCase();
+      counts.set(key, (counts.get(key) || 0) + 1);
+    });
+    return counts;
+  }, [medicines]);
+
   // Filter medicines based on search and type
   const filteredMedicines = useMemo(() => {
+    const query = searchTerm.toLowerCase();
     return medicines.filter((med) => {
+      const displayName = formatMedicineDisplayName(med.name).toLowerCase();
       const matchesSearch =
-        med.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        (med.codeName &&
-          med.codeName.toLowerCase().includes(searchTerm.toLowerCase()));
+        med.name.toLowerCase().includes(query) ||
+        displayName.includes(query) ||
+        (med.codeName && med.codeName.toLowerCase().includes(query));
       const matchesType = selectedType === "All" || med.type === selectedType;
       return matchesSearch && matchesType;
     });
@@ -199,6 +212,8 @@ export default function MedicineSelectionModal({
               filteredMedicines.map((medicine) => {
                 const isSelected = selectedMap.has(medicine.id);
                 const selectedData = selectedMap.get(medicine.id);
+                const displayName = formatMedicineDisplayName(medicine.name);
+                const isDuplicateBaseName = (baseNameCounts.get(displayName.toLowerCase()) || 0) > 1;
 
                 return (
                   <div
@@ -211,10 +226,15 @@ export default function MedicineSelectionModal({
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex-1">
-                        <div className="flex items-center gap-2">
-                          <h3 className="text-white font-medium">
-                            {medicine.name}
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h3 className="text-white font-medium" title={medicine.name}>
+                            {displayName}
                           </h3>
+                          {isDuplicateBaseName && medicine.name !== displayName && (
+                            <span className="text-[10px] bg-black/30 text-emerald-200/70 px-1.5 py-0.5 rounded border border-emerald-400/20" title={medicine.name}>
+                              {medicine.name}
+                            </span>
+                          )}
                           {isSelected && (
                             <div className="flex gap-2">
                               <span className="text-xs bg-emerald-500 text-white px-2 py-1 rounded">
@@ -282,7 +302,8 @@ export default function MedicineSelectionModal({
         isOpen={!!configuringMedicine}
         onClose={() => setConfiguringMedicine(null)}
         onSave={handleDosageSave}
-        medicineName={configuringMedicine?.name || ""}
+        medicineName={configuringMedicine ? formatMedicineDisplayName(configuringMedicine.name) : ""}
+        medicineTitle={configuringMedicine?.name || ""}
         initialData={configuringMedicine && selectedMap.has(configuringMedicine.id) ? selectedMap.get(configuringMedicine.id)?.dosage : undefined}
       />
     </>

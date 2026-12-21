@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import AdminMenuBar from "@/components/AdminMenuBar";
+import ReportDownloadMenu from "@/components/ReportDownloadMenu";
+import { formatMedicineDisplayName } from "@/app/lib/medicine";
 import { 
   Plus, 
   Package, 
@@ -143,9 +145,18 @@ export default function MedicinesInventory() {
     return diffDays <= 30 && diffDays > 0;
   }).length;
 
+  const baseNameCounts = medicines.reduce((map, med) => {
+    const key = formatMedicineDisplayName(med.name).toLowerCase();
+    map.set(key, (map.get(key) || 0) + 1);
+    return map;
+  }, new Map<string, number>());
+
   const filteredMedicines = medicines.filter(med => {
-    const matchesSearch = med.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         (med.type && med.type.toLowerCase().includes(searchTerm.toLowerCase()));
+    const searchLower = searchTerm.toLowerCase();
+    const displayName = formatMedicineDisplayName(med.name).toLowerCase();
+    const matchesSearch = med.name.toLowerCase().includes(searchLower) ||
+                         displayName.includes(searchLower) ||
+                         (med.type && med.type.toLowerCase().includes(searchLower));
     const matchesCategory = filterCategory === 'All' || (med.type && med.type.toLowerCase() === filterCategory.toLowerCase());
     const matchesLowStock = !showLowStockOnly || (med.reorderLevel && med.quantity <= med.reorderLevel);
     const matchesExpiringSoon = !showExpiringSoon || (med.expiryDate && isExpiringSoon(med.expiryDate));
@@ -207,13 +218,26 @@ export default function MedicinesInventory() {
               <h1 className="text-3xl md:text-4xl font-bold mb-2 bg-gradient-to-r from-emerald-200 to-teal-200 bg-clip-text text-transparent">Medicines Inventory</h1>
               <p className="text-emerald-200/70 text-base md:text-lg">Manage and track your medicine inventory</p>
             </div>
-            <Link 
-              href="/admin/medicines/add"
-              className="px-6 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-emerald-950 font-bold rounded-xl hover:from-emerald-400 hover:to-teal-400 hover:shadow-lg hover:shadow-emerald-500/30 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2"
-            >
-              <Plus className="w-5 h-5" />
-              Add New Item
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <ReportDownloadMenu
+                endpoint="/api/medicines/export"
+                queryParams={{
+                  search: searchTerm.trim() || undefined,
+                  lowStock: showLowStockOnly,
+                  expiringSoon: showExpiringSoon,
+                }}
+                isFiltered={Boolean(
+                  searchTerm.trim() || showLowStockOnly || showExpiringSoon
+                )}
+              />
+              <Link 
+                href="/admin/medicines/add"
+                className="px-6 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-emerald-950 font-bold rounded-xl hover:from-emerald-400 hover:to-teal-400 hover:shadow-lg hover:shadow-emerald-500/30 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2"
+              >
+                <Plus className="w-5 h-5" />
+                Add New Item
+              </Link>
+            </div>
           </div>
 
           {/* Summary Cards */}
@@ -380,9 +404,22 @@ export default function MedicinesInventory() {
                             )}
                           </div>
                           <div className="min-w-0 pr-2">
-                            <h3 className="text-lg font-bold text-emerald-100 truncate" title={medicine.name}>
-                              {medicine.name}
-                            </h3>
+                            {(() => {
+                              const displayName = formatMedicineDisplayName(medicine.name);
+                              const isDuplicate = (baseNameCounts.get(displayName.toLowerCase()) || 0) > 1;
+                              return (
+                                <>
+                                  <h3 className="text-lg font-bold text-emerald-100 truncate" title={medicine.name}>
+                                    {displayName}
+                                  </h3>
+                                  {isDuplicate && medicine.name !== displayName && (
+                                    <p className="text-[11px] text-emerald-300/60 truncate" title={medicine.name}>
+                                      {medicine.name}
+                                    </p>
+                                  )}
+                                </>
+                              );
+                            })()}
                             <div className="flex items-center gap-2 mt-0.5">
                               <span className="text-xs font-semibold text-emerald-400/80 truncate">
                                 {medicine.type || 'Uncategorized'}
@@ -519,7 +556,7 @@ export default function MedicinesInventory() {
                 {lowStockItems.map((medicine) => (
                   <div key={medicine.id} className="bg-emerald-950/50 border border-red-500/20 rounded-xl p-4 flex sm:flex-row flex-col sm:items-center justify-between gap-4">
                     <div>
-                      <p className="text-emerald-100 font-bold mb-1">{medicine.name}</p>
+                      <p className="text-emerald-100 font-bold mb-1" title={medicine.name}>{formatMedicineDisplayName(medicine.name)}</p>
                       <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
                         <span className="text-red-400 bg-red-500/10 px-2 py-0.5 rounded border border-red-500/20">
                           Stock: {medicine.quantity} {medicine.dosageUnit || 'units'}

@@ -7,14 +7,22 @@ const prisma = new PrismaClient();
 export async function GET() {
   try {
     const user = await getSessionUser();
-    
+    if (
+      !user ||
+      (user.role !== 'EMPLOYEE' &&
+        user.role !== 'ADMIN' &&
+        user.role !== 'RECEPTION')
+    ) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     // Base where clause
-    const whereClause: any = {
+    const whereClause: { deletedAt: null; assignedDoctorId?: string } = {
       deletedAt: null,
     };
 
     // If the user is a doctor/employee, only show their assigned patients
-    if (user?.role === 'EMPLOYEE') {
+    if (user.role === 'EMPLOYEE') {
       whereClause.assignedDoctorId = user.id;
     }
 
@@ -40,14 +48,27 @@ export async function GET() {
             createdAt: true,
             complaints: true,
             onsetProgress: true,
+            knownDiseases: true,
+            knownAllergies: true,
+            bowels: true,
+            hunger: true,
+            sleep: true,
+            urine: true,
+            addiction: true,
             historyRaw: true,
             dietDetails: true,
             previousIllness: true,
+            familyHistory: true,
+            menstrualHistory: true,
+            obstetricHistory: true,
             reports: true,
             diagnosis: true,
             treatmentPlan: true,
+            selectedDietPlan: true,
             medicinesSummary: true,
             panchakarmaDetails: true,
+            investigationText: true,
+            investigationFile: true,
             generalExam: {
               select: {
                 heightCm: true,
@@ -76,6 +97,7 @@ export async function GET() {
                 localExam: true,
                 currentMeds: true,
                 diagnosis: true,
+                investigationAdvised: true,
               }
             }
           },
@@ -83,10 +105,26 @@ export async function GET() {
             createdAt: 'desc',
           },
         },
+        appointments: {
+          select: {
+            createdAt: true,
+            updatedAt: true,
+            status: true,
+          },
+          orderBy: {
+            createdAt: 'desc',
+          },
+          take: 1,
+        },
         history: {
           select: {
             diseases: true,
+            bowels: true,
+            sleep: true,
+            addiction: true,
             allergies: true,
+            hunger: true,
+            urine: true,
             notes: true,
           }
         }

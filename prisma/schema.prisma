@@ -124,6 +124,7 @@ model User {
   processedPayrolls  Payroll[]
   appointments       Appointment[]
   assignedPatients   Patient[] @relation("PatientDoctor")
+  pettyCashEntries   PettyCashEntry[]
 
   @@index([role])
 }
@@ -254,14 +255,25 @@ model CaseStudy {
   // Clinical sections
   complaints         String?
   onsetProgress      String?
-  historyRaw         String? // e.g. disease, bowels, sleep, addiction, allergies, hunger, urine - free text or JSON
-  dietDetails        String? // free text or link to DietPlan
-  previousIllness    String?
+  knownDiseases      String?
+  knownAllergies     String?
+  bowels             String?
+  hunger             String?
+  sleep              String?
+  urine              String?
+  addiction          String?
+  historyRaw         String? // e.g. legacy free text or JSON notes
+  dietDetails        String? // plain text diet notes in History & Lifestyle
+  previousIllness    String? // Previous Illness / Accident / Surgeries
+  familyHistory      String?
+  menstrualHistory   String?
+  obstetricHistory   String?
   generalExam        GeneralExamination?
   systemicExam       SystemicExamination?
   reports            String? // list or summary - could be JSON/URL references
   diagnosis          String?
   treatmentPlan      String? // high level
+  selectedDietPlan   String? // selected diet plan from Clinical Summary modal
   medicinesSummary   String? // short summary
   medicinesDetails   Json?
   panchakarmaDetails Json?
@@ -306,10 +318,11 @@ model SystemicExamination {
   cns         String?
   ent         String?
   psy         String?
-  localExam   String?
-  currentMeds String?
-  diagnosis   String?
-  caseStudy   CaseStudy? @relation(fields: [caseStudyId], references: [id])
+  localExam            String?
+  currentMeds          String?
+  diagnosis            String?
+  investigationAdvised String?
+  caseStudy            CaseStudy? @relation(fields: [caseStudyId], references: [id])
   caseStudyId String?    @unique
 }
 
@@ -748,4 +761,18 @@ model Appointment {
   patient          Patient?      @relation(fields: [patientId], references: [id])
   createdAt        DateTime          @default(now())
   updatedAt        DateTime          @updatedAt
+}
+
+model PettyCashEntry {
+  id          String   @id @default(uuid())
+  date        DateTime @db.Date
+  description String
+  amount      Decimal  @db.Decimal(12, 2)
+  createdById String?
+  createdBy   User?    @relation(fields: [createdById], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([date])
+  @@index([createdAt])
 }

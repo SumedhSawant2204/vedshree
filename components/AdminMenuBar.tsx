@@ -1,8 +1,23 @@
 "use client";
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { Leaf, User, LogOut, ChevronDown, Pill, Package, Users, DollarSign, Sun, Moon } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import {
+  Leaf,
+  User,
+  LogOut,
+  ChevronDown,
+  Pill,
+  Package,
+  Users,
+  DollarSign,
+  Stethoscope,
+  Sun,
+  Moon,
+  Menu,
+  X,
+} from 'lucide-react';
 import { useTheme } from './ThemeProvider';
 
 interface AdminMenuBarProps {
@@ -11,7 +26,9 @@ interface AdminMenuBarProps {
 
 export default function AdminMenuBar({ userName }: AdminMenuBarProps) {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
 
   const handleLogout = () => {
@@ -29,6 +46,7 @@ export default function AdminMenuBar({ userName }: AdminMenuBarProps) {
   const navigationItems = [
     { name: 'Medicines', icon: Pill, href: '/admin/medicines' },
     { name: 'Inventory', icon: Package, href: '/admin/inventory' },
+    { name: 'Treatments', icon: Stethoscope, href: '/admin/treatments' },
     { name: 'Employees', icon: Users, href: '/admin/employees' },
     { name: 'Finances', icon: DollarSign, href: '/admin/finances' },
   ];
@@ -53,37 +71,41 @@ export default function AdminMenuBar({ userName }: AdminMenuBarProps) {
         <div className="hidden md:flex items-center gap-6 text-sm text-emerald-100/80">
           {navigationItems.map((item) => {
             const Icon = item.icon;
+            const isActive = pathname.startsWith(item.href);
             return (
-              <a 
+              <Link
                 key={item.name}
-                href={item.href} 
-                className="hover:text-emerald-200 transition-colors relative group flex items-center gap-2"
+                href={item.href}
+                className={`transition-colors relative group flex items-center gap-2 ${
+                  isActive
+                    ? 'text-emerald-200 font-semibold'
+                    : 'hover:text-emerald-200'
+                }`}
               >
                 <Icon className="w-4 h-4" />
                 {item.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-400 group-hover:w-full transition-all duration-300" />
-              </a>
+                <span
+                  className={`absolute -bottom-1 left-0 h-0.5 bg-emerald-400 transition-all duration-300 ${
+                    isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                  }`}
+                />
+              </Link>
             );
           })}
         </div>
 
-        {/* Mobile Navigation Menu */}
-        <div className="md:hidden">
-          <div className="flex items-center gap-4">
-            {navigationItems.slice(0, 2).map((item) => {
-              const Icon = item.icon;
-              return (
-                <a 
-                  key={item.name}
-                  href={item.href} 
-                  className="hover:text-emerald-200 transition-colors flex items-center gap-1"
-                >
-                  <Icon className="w-4 h-4" />
-                </a>
-              );
-            })}
-          </div>
-        </div>
+        {/* Mobile Navigation Toggle */}
+        <button
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          className="md:hidden flex items-center justify-center w-10 h-10 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-100 hover:bg-emerald-500/30 transition-colors"
+          aria-label="Toggle navigation menu"
+        >
+          {isMobileMenuOpen ? (
+            <X className="w-5 h-5" />
+          ) : (
+            <Menu className="w-5 h-5" />
+          )}
+        </button>
 
         {/* Theme Toggle */}
         <button
@@ -132,6 +154,31 @@ export default function AdminMenuBar({ userName }: AdminMenuBarProps) {
           )}
         </div>
       </nav>
+
+      {/* Mobile Navigation Drawer */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden border-t border-emerald-500/20 bg-emerald-950/95 px-6 py-4 space-y-2">
+          {navigationItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm transition-colors ${
+                  isActive
+                    ? 'bg-emerald-500/20 text-emerald-200 font-semibold border border-emerald-400/30'
+                    : 'text-emerald-100/80 hover:bg-emerald-500/10 hover:text-emerald-100'
+                }`}
+              >
+                <Icon className="w-4 h-4" />
+                {item.name}
+              </Link>
+            );
+          })}
+        </div>
+      )}
     </header>
   );
 }

@@ -7,16 +7,28 @@ import MedicineSelectionModal, { SelectedMedicine } from "@/components/MedicineS
 import DietSelectionModal, { DietData } from "@/components/DietSelectionModal";
 import TreatmentSelectionModal, { TreatmentData } from "@/components/TreatmentSelectionModal";
 import { Pill, Utensils } from "lucide-react";
+import { formatMedicineDisplayName } from "@/app/lib/medicine";
 
 type CaseStudyPayload = {
   complaints?: string;
   onsetProgress?: string;
+  knownDiseases?: string;
+  knownAllergies?: string;
+  bowels?: string;
+  hunger?: string;
+  sleep?: string;
+  urine?: string;
+  addiction?: string;
   historyRaw?: string;
   dietDetails?: string;
   previousIllness?: string;
+  familyHistory?: string;
+  menstrualHistory?: string;
+  obstetricHistory?: string;
   reports?: string;
   diagnosis?: string;
   treatmentPlan?: string;
+  selectedDietPlan?: string;
   medicinesSummary?: string;
   medicinesDetails?: any; // New field for structured data
   panchakarmaDetails?: any;
@@ -64,6 +76,7 @@ type SystemicExamPayload = {
   localExam?: string;
   currentMeds?: string;
   diagnosis?: string;
+  investigationAdvised?: string;
 };
 
 export default function CaseStudyFormPage() {
@@ -93,58 +106,89 @@ export default function CaseStudyFormPage() {
       try {
         const res = await fetch(`/api/patients/${patientId}/case-study`);
         const data = await res.json();
-        if (res.ok && data?.caseStudy && active) {
-          setIsExisting(true);
-          setForm({
-            complaints: data.caseStudy.complaints ?? "",
-            onsetProgress: data.caseStudy.onsetProgress ?? "",
-            historyRaw: data.caseStudy.historyRaw ?? "",
-            dietDetails: data.caseStudy.dietDetails ?? "",
-            previousIllness: data.caseStudy.previousIllness ?? "",
-            reports: data.caseStudy.reports ?? "",
-            diagnosis: data.caseStudy.diagnosis ?? "",
-            treatmentPlan: data.caseStudy.treatmentPlan ?? "",
-            medicinesSummary: data.caseStudy.medicinesSummary ?? "",
-            medicinesDetails: data.caseStudy.medicinesDetails ?? [], // Load structured data
-            panchakarmaDetails: data.caseStudy.panchakarmaDetails ?? [],
-            investigationText: data.caseStudy.investigationText ?? "",
-            investigationFile: data.caseStudy.investigationFile ?? null,
-          });
-
-          // Hydrate selected medicines from stored details if available
-          if (data.caseStudy.medicinesDetails && Array.isArray(data.caseStudy.medicinesDetails)) {
-            setSelectedMedicines(data.caseStudy.medicinesDetails);
-          }
-
-          if (data.caseStudy.generalExam) {
-            setGeneral({
-              heightCm: data.caseStudy.generalExam.heightCm ?? undefined,
-              weightKg: data.caseStudy.generalExam.weightKg ?? undefined,
-              pulse: data.caseStudy.generalExam.pulse ?? "",
-              bp: data.caseStudy.generalExam.bp ?? "",
-              pallor: data.caseStudy.generalExam.pallor ?? undefined,
-              tongue: data.caseStudy.generalExam.tongue ?? "",
-              icterus: data.caseStudy.generalExam.icterus ?? undefined,
-              edema: data.caseStudy.generalExam.edema ?? undefined,
-              temp: data.caseStudy.generalExam.temp ?? undefined,
-              prakruti: data.caseStudy.generalExam.prakruti ?? "",
-              dhatu: data.caseStudy.generalExam.dhatu ?? "",
-              guna: data.caseStudy.generalExam.guna ?? "",
-              notes: data.caseStudy.generalExam.notes ?? "",
+        if (res.ok && active) {
+          const ph = data?.patientHistory ?? null;
+          if (data?.caseStudy) {
+            const cs = data.caseStudy;
+            setIsExisting(true);
+            setForm({
+              complaints: cs.complaints ?? "",
+              onsetProgress: cs.onsetProgress ?? "",
+              knownDiseases: cs.knownDiseases ?? ph?.diseases ?? "",
+              knownAllergies: cs.knownAllergies ?? ph?.allergies ?? "",
+              bowels: cs.bowels ?? ph?.bowels ?? "",
+              hunger: cs.hunger ?? ph?.hunger ?? "",
+              sleep: cs.sleep ?? ph?.sleep ?? "",
+              urine: cs.urine ?? ph?.urine ?? "",
+              addiction: cs.addiction ?? ph?.addiction ?? "",
+              historyRaw: cs.historyRaw ?? "",
+              dietDetails: cs.dietDetails ?? "",
+              previousIllness: cs.previousIllness ?? "",
+              familyHistory: cs.familyHistory ?? "",
+              menstrualHistory: cs.menstrualHistory ?? "",
+              obstetricHistory: cs.obstetricHistory ?? "",
+              reports: cs.reports ?? "",
+              diagnosis: cs.diagnosis ?? "",
+              treatmentPlan: cs.treatmentPlan ?? "",
+              selectedDietPlan: cs.selectedDietPlan ?? "",
+              medicinesSummary: cs.medicinesSummary ?? "",
+              medicinesDetails: cs.medicinesDetails ?? [], // Load structured data
+              panchakarmaDetails: cs.panchakarmaDetails ?? [],
+              investigationText: cs.investigationText ?? "",
+              investigationFile: cs.investigationFile ?? null,
             });
-          }
-          if (data.caseStudy.systemicExam) {
-            setSystemic({
-              rs: data.caseStudy.systemicExam.rs ?? "",
-              csv: data.caseStudy.systemicExam.csv ?? "",
-              pa: data.caseStudy.systemicExam.pa ?? "",
-              cns: data.caseStudy.systemicExam.cns ?? "",
-              ent: data.caseStudy.systemicExam.ent ?? "",
-              psy: data.caseStudy.systemicExam.psy ?? "",
-              localExam: data.caseStudy.systemicExam.localExam ?? "",
-              currentMeds: data.caseStudy.systemicExam.currentMeds ?? "",
-              diagnosis: data.caseStudy.systemicExam.diagnosis ?? "",
-            });
+
+            if (cs.investigationFile && !cs.investigationText) {
+              setInvestigationMode('file');
+            }
+
+            // Hydrate selected medicines from stored details if available
+            if (cs.medicinesDetails && Array.isArray(cs.medicinesDetails)) {
+              setSelectedMedicines(cs.medicinesDetails);
+            }
+
+            if (cs.generalExam) {
+              setGeneral({
+                heightCm: cs.generalExam.heightCm ?? undefined,
+                weightKg: cs.generalExam.weightKg ?? undefined,
+                pulse: cs.generalExam.pulse ?? "",
+                bp: cs.generalExam.bp ?? "",
+                pallor: cs.generalExam.pallor ?? undefined,
+                tongue: cs.generalExam.tongue ?? "",
+                icterus: cs.generalExam.icterus ?? undefined,
+                edema: cs.generalExam.edema ?? undefined,
+                temp: cs.generalExam.temp ?? undefined,
+                prakruti: cs.generalExam.prakruti ?? "",
+                dhatu: cs.generalExam.dhatu ?? "",
+                guna: cs.generalExam.guna ?? "",
+                notes: cs.generalExam.notes ?? "",
+              });
+            }
+            if (cs.systemicExam) {
+              setSystemic({
+                rs: cs.systemicExam.rs ?? "",
+                csv: cs.systemicExam.csv ?? "",
+                pa: cs.systemicExam.pa ?? "",
+                cns: cs.systemicExam.cns ?? "",
+                ent: cs.systemicExam.ent ?? "",
+                psy: cs.systemicExam.psy ?? "",
+                localExam: cs.systemicExam.localExam ?? "",
+                currentMeds: cs.systemicExam.currentMeds ?? "",
+                diagnosis: cs.systemicExam.diagnosis ?? "",
+                investigationAdvised: cs.systemicExam.investigationAdvised ?? "",
+              });
+            }
+          } else if (ph) {
+            setForm(prev => ({
+              ...prev,
+              knownDiseases: ph.diseases ?? "",
+              knownAllergies: ph.allergies ?? "",
+              bowels: ph.bowels ?? "",
+              hunger: ph.hunger ?? "",
+              sleep: ph.sleep ?? "",
+              urine: ph.urine ?? "",
+              addiction: ph.addiction ?? "",
+            }));
           }
         }
       } catch { }
@@ -166,7 +210,7 @@ export default function CaseStudyFormPage() {
     // Create a formatted summary string from selected medicines
     const summary = medicines
       .map((med) => {
-        let line = med.name;
+        let line = formatMedicineDisplayName(med.name);
         if (med.dosage) {
           const d = med.dosage;
           line += ` (${d.morning}-${d.afternoon}-${d.evening} ${d.unit} for ${d.days} days)`;
@@ -203,9 +247,8 @@ export default function CaseStudyFormPage() {
       });
     }
 
-    // Append to existing or replace? Usually replace or append. Let's append if not empty but allow user to clear. 
-    // Actually, simpler to just set it, logic can be edited by user.
-    update("dietDetails", details);
+    // Save selected diet plan into Clinical Summary field without overwriting History & Lifestyle plain text diet
+    update("selectedDietPlan", details);
   };
 
   const handleTreatmentSelect = (t: TreatmentData) => {
@@ -266,15 +309,85 @@ export default function CaseStudyFormPage() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-8">
                 <section>
-                  <h2 className="text-lg font-medium mb-4">Chief Complaints</h2>
+                  <h2 className="text-lg font-medium mb-4">Onset &amp; Progress</h2>
                   <div className="grid gap-4">
                     <div className="grid gap-2">
-                      <label className="text-sm">Complaints</label>
+                      <label className="text-sm">Chief Complaints</label>
                       <textarea value={form.complaints ?? ""} onChange={(e) => update("complaints", e.target.value)} className="min-h-24 rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 outline-none focus:border-emerald-400" />
                     </div>
                     <div className="grid gap-2">
-                      <label className="text-sm">Onset & Progress</label>
+                      <label className="text-sm">Onset &amp; Progress</label>
                       <textarea value={form.onsetProgress ?? ""} onChange={(e) => update("onsetProgress", e.target.value)} className="min-h-20 rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 outline-none focus:border-emerald-400" />
+                    </div>
+                  </div>
+                </section>
+
+                <section>
+                  <h2 className="text-lg font-medium mb-4">History and Lifestyle</h2>
+                  <div className="space-y-4">
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="grid gap-2">
+                        <label className="text-sm">Known Diseases</label>
+                        <input type="text" value={form.knownDiseases ?? ""} onChange={(e) => update("knownDiseases", e.target.value)} className="h-11 rounded-md bg-black/30 border border-emerald-400/20 px-3 outline-none focus:border-emerald-400" placeholder="Enter known diseases" />
+                      </div>
+                      <div className="grid gap-2">
+                        <label className="text-sm">Known Allergies</label>
+                        <input type="text" value={form.knownAllergies ?? ""} onChange={(e) => update("knownAllergies", e.target.value)} className="h-11 rounded-md bg-black/30 border border-emerald-400/20 px-3 outline-none focus:border-emerald-400" placeholder="Enter known allergies" />
+                      </div>
+                      <div className="grid gap-2">
+                        <label className="text-sm">Bowels</label>
+                        <input type="text" value={form.bowels ?? ""} onChange={(e) => update("bowels", e.target.value)} className="h-11 rounded-md bg-black/30 border border-emerald-400/20 px-3 outline-none focus:border-emerald-400" placeholder="Enter bowel habits" />
+                      </div>
+                      <div className="grid gap-2">
+                        <label className="text-sm">Hunger</label>
+                        <input type="text" value={form.hunger ?? ""} onChange={(e) => update("hunger", e.target.value)} className="h-11 rounded-md bg-black/30 border border-emerald-400/20 px-3 outline-none focus:border-emerald-400" placeholder="Enter appetite/hunger pattern" />
+                      </div>
+                      <div className="grid gap-2">
+                        <label className="text-sm">Sleep</label>
+                        <input type="text" value={form.sleep ?? ""} onChange={(e) => update("sleep", e.target.value)} className="h-11 rounded-md bg-black/30 border border-emerald-400/20 px-3 outline-none focus:border-emerald-400" placeholder="Enter sleep pattern/issues" />
+                      </div>
+                      <div className="grid gap-2">
+                        <label className="text-sm">Urine</label>
+                        <input type="text" value={form.urine ?? ""} onChange={(e) => update("urine", e.target.value)} className="h-11 rounded-md bg-black/30 border border-emerald-400/20 px-3 outline-none focus:border-emerald-400" placeholder="Enter urinary habits/issues" />
+                      </div>
+                      <div className="grid gap-2">
+                        <label className="text-sm">Addiction</label>
+                        <input type="text" value={form.addiction ?? ""} onChange={(e) => update("addiction", e.target.value)} className="h-11 rounded-md bg-black/30 border border-emerald-400/20 px-3 outline-none focus:border-emerald-400" placeholder="e.g., smoking, alcohol, none" />
+                      </div>
+                    </div>
+
+                    <div className="grid gap-4 pt-2">
+                      <div className="grid gap-2">
+                        <label className="text-sm">Diet</label>
+                        <textarea
+                          value={form.dietDetails ?? ""}
+                          onChange={(e) => update("dietDetails", e.target.value)}
+                          className="min-h-20 w-full rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 outline-none focus:border-emerald-400"
+                          placeholder="Enter patient diet and lifestyle notes..."
+                        />
+                      </div>
+                      <div className="grid gap-2">
+                        <label className="text-sm">Previous Illness / Accident / Surgeries</label>
+                        <textarea value={form.previousIllness ?? ""} onChange={(e) => update("previousIllness", e.target.value)} className="min-h-20 rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 outline-none focus:border-emerald-400" placeholder="Enter previous illness, accidents, or surgeries" />
+                      </div>
+                      <div className="grid md:grid-cols-2 gap-4">
+                        <div className="grid gap-2 md:col-span-2">
+                          <label className="text-sm">Family History</label>
+                          <textarea value={form.familyHistory ?? ""} onChange={(e) => update("familyHistory", e.target.value)} className="min-h-20 rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 outline-none focus:border-emerald-400" placeholder="Enter family history" />
+                        </div>
+                        <div className="grid gap-2">
+                          <label className="text-sm">Menstrual History</label>
+                          <textarea value={form.menstrualHistory ?? ""} onChange={(e) => update("menstrualHistory", e.target.value)} className="min-h-20 rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 outline-none focus:border-emerald-400" placeholder="Enter menstrual history" />
+                        </div>
+                        <div className="grid gap-2">
+                          <label className="text-sm">Obstetric History</label>
+                          <textarea value={form.obstetricHistory ?? ""} onChange={(e) => update("obstetricHistory", e.target.value)} className="min-h-20 rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 outline-none focus:border-emerald-400" placeholder="Enter obstetric history" />
+                        </div>
+                      </div>
+                      <div className="grid gap-2">
+                        <label className="text-sm">Additional History Notes (free text or JSON)</label>
+                        <textarea value={form.historyRaw ?? ""} onChange={(e) => update("historyRaw", e.target.value)} className="min-h-20 rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 outline-none focus:border-emerald-400" />
+                      </div>
                     </div>
                   </div>
                 </section>
@@ -311,114 +424,7 @@ export default function CaseStudyFormPage() {
                     <div className="grid gap-2 md:col-span-2"><label className="text-sm">Local Examination</label><textarea value={systemic.localExam ?? ""} onChange={(e) => setSystemic({ ...systemic, localExam: e.target.value })} className="min-h-20 rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 outline-none focus:border-emerald-400" /></div>
                     <div className="grid gap-2"><label className="text-sm">Current Medicines</label><textarea value={systemic.currentMeds ?? ""} onChange={(e) => setSystemic({ ...systemic, currentMeds: e.target.value })} className="min-h-20 rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 outline-none focus:border-emerald-400" /></div>
                     <div className="grid gap-2"><label className="text-sm">Diagnosis (Systemic)</label><textarea value={systemic.diagnosis ?? ""} onChange={(e) => setSystemic({ ...systemic, diagnosis: e.target.value })} className="min-h-20 rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 outline-none focus:border-emerald-400" /></div>
-                  </div>
-                </section>
-
-                <section>
-                  <h2 className="text-lg font-medium mb-4">History and Lifestyle</h2>
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <div className="grid gap-2 md:col-span-2">
-                      <label className="text-sm">History (free text or JSON)</label>
-                      <textarea value={form.historyRaw ?? ""} onChange={(e) => update("historyRaw", e.target.value)} className="min-h-24 rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 outline-none focus:border-emerald-400" />
-                    </div>
-                    <div className="grid gap-2">
-                      <label className="text-sm">Diet Details</label>
-                      <div className="relative">
-                        <textarea
-                          value={form.dietDetails ?? ""}
-                          onChange={(e) => update("dietDetails", e.target.value)}
-                          onClick={() => {
-                            // Only open if empty or user specifically clicks icon? 
-                            // User said "On clicking the diet details box".
-                            // To avoid annoyance during editing, maybe we only open if they click the icon OR if it's empty?
-                            // Strict interpretation: Clicking box opens popup.
-                            setIsDietModalOpen(true);
-                          }}
-                          className="min-h-20 w-full rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 pr-10 outline-none focus:border-emerald-400 cursor-pointer hover:bg-black/40 transition-colors"
-                          placeholder="Click to select a diet plan..."
-                        />
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setIsDietModalOpen(true);
-                          }}
-                          className="absolute right-2 top-2 p-2 text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10 rounded transition-colors"
-                          title="Select Diet"
-                        >
-                          <Utensils className="w-5 h-5" />
-                        </button>
-                      </div>
-                    </div>
-                    <div className="grid gap-2">
-                      <label className="text-sm">Previous Illness</label>
-                      <textarea value={form.previousIllness ?? ""} onChange={(e) => update("previousIllness", e.target.value)} className="min-h-20 rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 outline-none focus:border-emerald-400" />
-                    </div>
-                  </div>
-                </section>
-
-                <section>
-                  <h2 className="text-lg font-medium mb-4">Clinical Summary</h2>
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <div className="grid gap-2">
-                      <label className="text-sm">Reports (JSON/URLs/summary)</label>
-                      <textarea value={form.reports ?? ""} onChange={(e) => update("reports", e.target.value)} className="min-h-20 rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 outline-none focus:border-emerald-400" />
-                    </div>
-                    <div className="grid gap-2">
-                      <label className="text-sm">Diagnosis</label>
-                      <textarea value={form.diagnosis ?? ""} onChange={(e) => update("diagnosis", e.target.value)} className="min-h-20 rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 outline-none focus:border-emerald-400" />
-                    </div>
-                    <div className="grid gap-2">
-                      <label className="text-sm">Treatment Plan</label>
-                      <div className="relative">
-                        <textarea
-                          value={form.treatmentPlan ?? ""}
-                          onChange={(e) => update("treatmentPlan", e.target.value)}
-                          onClick={() => setIsTreatmentModalOpen(true)}
-                          className="min-h-20 w-full rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 pr-10 outline-none focus:border-emerald-400 cursor-pointer hover:bg-black/40 transition-colors"
-                          placeholder="Click to select a treatment plan..."
-                        />
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setIsTreatmentModalOpen(true);
-                          }}
-                          className="absolute right-2 top-2 p-2 text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10 rounded transition-colors"
-                          title="Select Treatment"
-                        >
-                          <Utensils className="w-5 h-5" />
-                        </button>
-                      </div>
-                    </div>
-                    <div className="grid gap-2">
-                      <label className="text-sm">Medicines Summary</label>
-                      <div className="relative">
-                        <textarea
-                          value={form.medicinesSummary ?? ""}
-                          onChange={(e) => update("medicinesSummary", e.target.value)}
-                          className="min-h-20 rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 pr-10 outline-none focus:border-emerald-400"
-                          placeholder="Click the pill icon to select medicines..."
-                        />
-                        <button
-                          type="button"
-                          onClick={() => setIsMedicineModalOpen(true)}
-                          className="absolute right-2 top-2 p-2 text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10 rounded transition-colors"
-                          title="Select medicines"
-                        >
-                          <Pill className="w-5 h-5" />
-                        </button>
-                      </div>
-                    </div>
-                    <section>
-                      <h2 className="text-lg font-medium mb-4">Treatment Per Day</h2>
-                      <div className="grid gap-2 md:col-span-2">
-                        <TreatmentPerDayGrid
-                          value={form.panchakarmaDetails}
-                          onChange={(val) => update("panchakarmaDetails", val)}
-                        />
-                      </div>
-                    </section>
+                    <div className="grid gap-2 md:col-span-2"><label className="text-sm">Investigation Advised</label><textarea value={systemic.investigationAdvised ?? ""} onChange={(e) => setSystemic({ ...systemic, investigationAdvised: e.target.value })} className="min-h-20 rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 outline-none focus:border-emerald-400" placeholder="Enter advised investigations..." /></div>
                   </div>
                 </section>
 
@@ -528,6 +534,95 @@ export default function CaseStudyFormPage() {
                         </div>
                       )}
                     </div>
+                  </div>
+                </section>
+
+                <section>
+                  <h2 className="text-lg font-medium mb-4">Clinical Summary</h2>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="grid gap-2">
+                      <label className="text-sm">Reports (JSON/URLs/summary)</label>
+                      <textarea value={form.reports ?? ""} onChange={(e) => update("reports", e.target.value)} className="min-h-20 rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 outline-none focus:border-emerald-400" />
+                    </div>
+                    <div className="grid gap-2">
+                      <label className="text-sm">Diagnosis</label>
+                      <textarea value={form.diagnosis ?? ""} onChange={(e) => update("diagnosis", e.target.value)} className="min-h-20 rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 outline-none focus:border-emerald-400" />
+                    </div>
+                    <div className="grid gap-2">
+                      <label className="text-sm">Treatment Plan</label>
+                      <div className="relative">
+                        <textarea
+                          value={form.treatmentPlan ?? ""}
+                          onChange={(e) => update("treatmentPlan", e.target.value)}
+                          onClick={() => setIsTreatmentModalOpen(true)}
+                          className="min-h-20 w-full rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 pr-10 outline-none focus:border-emerald-400 cursor-pointer hover:bg-black/40 transition-colors"
+                          placeholder="Click to select a treatment plan..."
+                        />
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setIsTreatmentModalOpen(true);
+                          }}
+                          className="absolute right-2 top-2 p-2 text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10 rounded transition-colors"
+                          title="Select Treatment"
+                        >
+                          <Utensils className="w-5 h-5" />
+                        </button>
+                      </div>
+                    </div>
+                    <div className="grid gap-2">
+                      <label className="text-sm">Medicines Summary</label>
+                      <div className="relative">
+                        <textarea
+                          value={form.medicinesSummary ?? ""}
+                          onChange={(e) => update("medicinesSummary", e.target.value)}
+                          className="min-h-20 w-full rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 pr-10 outline-none focus:border-emerald-400"
+                          placeholder="Click the pill icon to select medicines..."
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setIsMedicineModalOpen(true)}
+                          className="absolute right-2 top-2 p-2 text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10 rounded transition-colors"
+                          title="Select medicines"
+                        >
+                          <Pill className="w-5 h-5" />
+                        </button>
+                      </div>
+                    </div>
+                    <div className="grid gap-2 md:col-span-2">
+                      <label className="text-sm">Diet Plan</label>
+                      <div className="relative">
+                        <textarea
+                          value={form.selectedDietPlan ?? ""}
+                          onChange={(e) => update("selectedDietPlan", e.target.value)}
+                          onClick={() => setIsDietModalOpen(true)}
+                          className="min-h-20 w-full rounded-md bg-black/30 border border-emerald-400/20 px-3 py-2 pr-10 outline-none focus:border-emerald-400 cursor-pointer hover:bg-black/40 transition-colors"
+                          placeholder="Click to select a diet plan..."
+                        />
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setIsDietModalOpen(true);
+                          }}
+                          className="absolute right-2 top-2 p-2 text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10 rounded transition-colors"
+                          title="Select Diet"
+                        >
+                          <Utensils className="w-5 h-5" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section>
+                  <h2 className="text-lg font-medium mb-4">Treatment Per Day Plan</h2>
+                  <div className="grid gap-2">
+                    <TreatmentPerDayGrid
+                      value={form.panchakarmaDetails}
+                      onChange={(val) => update("panchakarmaDetails", val)}
+                    />
                   </div>
                 </section>
 

@@ -2,20 +2,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Search, Filter, Stethoscope } from "lucide-react";
-
-type TreatmentData = {
-    id: string;
-    title: string;
-    description: string | null;
-    code: string | null;
-    price: number;
-    durationDays: number | null;
-    mode: string;
-};
+import { Search, Filter } from "lucide-react";
+import TreatmentCard, { TreatmentRecord } from "@/components/TreatmentCard";
 
 export default function TreatmentClient({ userName }: { userName?: string }) {
-    const [treatments, setTreatments] = useState<TreatmentData[]>([]);
+    const [treatments, setTreatments] = useState<TreatmentRecord[]>([]);
     const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState("");
     const [filterMode, setFilterMode] = useState<string>("All");
@@ -94,45 +85,11 @@ export default function TreatmentClient({ userName }: { userName?: string }) {
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-20">
                         {filtered.map((t, index) => (
-                            <div
+                            <TreatmentCard
                                 key={t.id}
-                                className="group relative bg-white/5 hover:bg-white/10 border border-emerald-500/20 rounded-2xl p-6 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-emerald-900/20 flex flex-col animate-fade-in-up"
-                                style={{ animationDelay: `${index * 0.05}s` }}
-                            >
-                                <div className="flex justify-between items-start mb-3">
-                                    <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-300">
-                                        <Stethoscope className="w-5 h-5" />
-                                    </div>
-                                    {t.durationDays && t.durationDays > 0 && (
-                                        <span className="text-xs font-medium px-2 py-1 rounded bg-black/20 text-emerald-400/80 border border-emerald-500/10">
-                                            {t.durationDays} Days
-                                        </span>
-                                    )}
-                                </div>
-
-                                <h3 className="text-lg font-bold text-emerald-50 mb-2 group-hover:text-white transition-colors">
-                                    {t.title}
-                                </h3>
-
-                                {t.code && (
-                                    <div className="mb-2">
-                                        <span className="text-[10px] tracking-wider uppercase font-semibold text-emerald-500/60 bg-emerald-950/30 px-1.5 py-0.5 rounded">
-                                            {t.code}
-                                        </span>
-                                    </div>
-                                )}
-
-                                <p className="text-emerald-200/60 text-sm mb-4 line-clamp-3">
-                                    {t.description || "No description available."}
-                                </p>
-
-                                <div className="mt-auto pt-4 border-t border-emerald-500/10 flex justify-between items-center text-sm">
-                                    <span className="text-emerald-400/60">Price</span>
-                                    <span className="font-semibold text-emerald-100">
-                                        ₹ {t.price.toLocaleString()}
-                                    </span>
-                                </div>
-                            </div>
+                                treatment={t}
+                                animationDelay={`${index * 0.05}s`}
+                            />
                         ))}
                         {filtered.length === 0 && (
                             <div className="col-span-full text-center py-20 text-emerald-400/40">
